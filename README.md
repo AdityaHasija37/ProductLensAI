@@ -16,7 +16,7 @@ Aditya Hasija · final project for INFO 7375 *Prompt Engineering for Generative 
 |---|---|---|
 | [proposal/BUILD-PROPOSAL.md](proposal/BUILD-PROPOSAL.md) | What will be built, how, and how it will be evaluated | Claude Code (proposal for review) |
 | [DECISIONS.md](DECISIONS.md) | Every scope decision: who made it, how, when | Aditya's decisions, logged |
-| [packet/brief.md](packet/brief.md) | Need, owner, success, non-purposes | Outline: Claude Code · answers: Aditya (pending) |
+| [packet/brief.md](packet/brief.md) | Need, owner, success, non-purposes | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
 | [packet/data-boundary.md](packet/data-boundary.md) | Every data source, labelled, with retention | Outline: Claude Code · answers: Aditya (pending) |
 | [packet/action-surface-map.md](packet/action-surface-map.md) | What it can read, write, send, and on whose authority | Outline: Claude Code · answers: Aditya (pending) |
 | [packet/plan.md](packet/plan.md) | Steps, budgets, stop and refusal paths, evaluation plan | Outline: Claude Code · answers: Aditya (pending) |
