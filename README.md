@@ -19,8 +19,8 @@ Aditya Hasija · final project for INFO 7375 *Prompt Engineering for Generative 
 | [packet/brief.md](packet/brief.md) | Need, owner, success, non-purposes | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
 | [packet/data-boundary.md](packet/data-boundary.md) | Every data source, labelled, with retention | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
 | [packet/action-surface-map.md](packet/action-surface-map.md) | What it can read, write, send, and on whose authority | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
-| [packet/plan.md](packet/plan.md) | Steps, budgets, stop and refusal paths, evaluation plan | Outline: Claude Code · answers: Aditya (pending) |
-| [packet/gates.md](packet/gates.md) | Human approvals, each tied to exactly what was seen | Outline: Claude Code · answers: Aditya (pending) |
+| [packet/plan.md](packet/plan.md) | Steps, budgets, stop and refusal paths, evaluation plan | Headings: Claude Code · answers: Aditya, word for word (2026-12-15) |
+| [packet/gates.md](packet/gates.md) | Human approvals, each tied to exactly what was seen | Headings: Claude Code · answers: Aditya, word for word (2026-12-15) |
 | [packet/pre-mortem.md](packet/pre-mortem.md) | Predicted failures, written before the build | Outline: Claude Code · answers: Aditya (pending) |
 | [CONTRACT.md](CONTRACT.md) | Must do, must refuse, test list (written before the build) | Outline: Claude Code · answers: Aditya (pending) |
 | [FRICTIONAL.md](FRICTIONAL.md) | Honest build log, in Aditya's words | Aditya |

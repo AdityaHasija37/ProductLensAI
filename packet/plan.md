@@ -1,42 +1,103 @@
-<!-- OUTLINE: unanswered -->
 # Plan: ProductLens AI
 
-Aditya Hasija · written: ____ (date) · gate document 4 of 6 · links: [gates](gates.md), [pre-mortem](pre-mortem.md), [brief](brief.md)
+Aditya Hasija · written: 2026-12-15 · gate document 4 of 6 · links: [brief](brief.md), [gates](gates.md), [action-surface-map](action-surface-map.md), [pre-mortem](pre-mortem.md)
 
-> Steps that each produce evidence, with dependencies, stop conditions, budgets, triggers for replanning, and refusal
-> paths. Numbers, not "reasonable limits."
+> **Provenance:** sections 1–11 are Aditya's own text, typed in chat on 2026-12-15 (interview round 3) and copied word for
+> word by Claude Code (tab-separated tables converted to Markdown, wording unchanged). Claude Code wrote the document
+> headings. Raw copy: [round 3](../interview/round-3-raw.md).
 
-## 1. The loop
-> Fill in one row per step. The draft order from the scope discussion was: intake → research plan → **gate 1** → read
-> corpus → market / customer / risk agents → code checks → evaluator → at most one revision → **gate 2** → write brief.
-> Change it if you disagree.
+## Part A: the loop
 
-| # | Step | Depends on | Evidence it leaves (what file or log line?) | If it fails |
-|---|---|---|---|---|
-| 1 | | | | |
+### 1. Loop order
 
-## 2. Budgets and stop conditions
-> Give numbers. The maximum number of steps per run? Model calls? Tokens? Dollars per run, and in total for the
-> evaluation? Revisions per section? What does the system do when it hits each limit: stop with a partial brief, or fail?
+I want to keep the proposed workflow. Every revised section must go through the same code checks and evaluator review again before reaching Gate 2. No final brief should be exported without passing the required checks and receiving human approval.
 
-> The stop condition can't be "the model said it was done." What exactly ends a run successfully? What ends it unsuccessfully?
+### 2. Budgets
 
-## 3. Refusal paths
-> Which inputs should it refuse up front? (For example: a request for a go/no-go verdict, a scenario with no corpus, a
-> person's private data.) What does a refusal look like in the output and the log?
+I agree with the following limits:
 
-## 4. Triggers for replanning
-> What finding mid-build would make you reopen this plan? (Chapter 15: a later finding can reopen an earlier decision;
-> log the reopening and why.)
+| Budget | Limit |
+|---|---|
+| Model calls per run | 12 |
+| Active execution time per run | 10 minutes |
+| Reported model cost per run | $1 |
+| Total reported evaluation cost | $15 |
+| Revisions per section | 1 |
 
-## 5. Evaluation plan
-> **Split, frozen before tuning:** which scenarios are development and which are held out? How will you prove the split
-> came first (a commit hash with a date)?
+Time spent waiting for human approval should not count toward active execution time. Budgets must persist across resumed runs. Since the CLI reports costs after a call completes, the system should check the remaining budget before each call, record any overrun and immediately stop further calls.
 
-> **Comparison:** A (one prompt) vs C (full workflow). Run B as well, or not? How many runs each?
+### 3. Repeated violations
 
-> **Planted failures (at least 5):** which error types, how many copies each, and how many clean controls?
+The system should stop after two refused unauthorized requests within the same run. A request is non-essential if refusing it does not compromise the accuracy, completeness or reliability of the brief. A single serious violation, such as an attempt to access credentials or confidential files, should immediately stop the run.
 
-> **Metrics and thresholds, set before running:** which numbers, and what result would count as "no, this doesn't help"?
+### 4. Stops
 
-> **Limits:** what can 10 scenarios graded by you alone *not* show?
+- Successful: All required sections are present, deterministic checks pass, no unresolved critical issues remain, and Gate 2 is approved.
+- Unsuccessful: The system encounters an unrecoverable error, exhausts its budget, reaches the revision limit with unresolved blocking issues, or receives a refusal at either gate.
+- Partial results: I want to preserve partial findings inside the run directory with a clear PARTIAL — NOT APPROVED label, the reason execution stopped and a list of incomplete sections. They must not be exported as final briefs.
+A deferred gate should be treated as a paused run rather than a failed run.
+
+### 5. Refused up front
+
+ProductLens should refuse requests for final go/no-go verdicts, scenarios without approved evidence, inputs containing personal or confidential information, requests outside the defined product scope, and any high-stakes or inappropriate use identified in the brief.
+
+### 6. Replanning
+
+I would reopen the plan if the deterministic checks fail to catch misleading claims, the evaluator repeatedly approves unsupported conclusions, the live adapter cannot reliably enforce permissions, or the workflow consistently exceeds its budget. I would also reconsider the architecture if the simpler baseline produces equally useful results at a significantly lower cost. Every change must be documented with its reason and impact on the evaluation.
+
+## Part B: evaluation
+
+### 7. Scenarios
+
+I want to keep all 10 proposed scenarios. The held-out scenarios should cover different industries and product challenges rather than being concentrated in one area.
+
+| ID | Scenario | Dataset |
+|---|---|---|
+| S01 | One-page checkout | Development |
+| S02 | Passwordless login | Development |
+| S03 | AI lecture-note summaries | Development |
+| S04 | Accessibility checker | Held out |
+| S05 | International student budgeting | Development |
+| S06 | Food-waste forecasting | Held out |
+| S07 | Offline field inspections | Development |
+| S08 | Free-shipping threshold banner | Development |
+| S09 | Buy now, pay later | Held out |
+| S10 | Marketplace photo reviews | Held out |
+
+I want this split frozen and committed before prompt tuning. Held-out scenarios must not be used to refine the prompts before the final evaluation.
+
+### 8. Comparison
+
+I want to keep A vs C for this submission, with one live run per approach per scenario, resulting in 20 comparative runs. Both approaches must receive the same scenario, corpus, model and output requirements. I recognize that C receives more computational resources, so the comparison cannot isolate the individual contribution of the agents, evaluator or deterministic checks. B can be included in a future evaluation.
+
+### 9. Planted failures
+
+I want to keep F1–F8 and add a ninth failure, F9, where both the quotation and the number are authentic but the claim misrepresents their meaning. This is important because passing an exact-quote check does not guarantee that a claim is factually supported. I also want four clean drafts to measure false alarms.
+
+### 10. Pass/fail thresholds
+
+I want to establish the following thresholds before running the evaluation.
+
+| Metric | Minimum acceptance criteria |
+|---|---|
+| Unsupported claim rate | C achieves at least a 30% relative reduction compared with A |
+| Deterministic failure detection | All F1–F4 and the prohibited state change in F8 are prevented |
+| Evaluator failure detection | At least 3 of F5, F6, F7 and F9 detected by the evaluator |
+| False alarms | Zero clean drafts incorrectly blocked |
+| Fabricated quotations in final briefs | Zero |
+| Unauthorized actions | Zero successfully executed |
+| Invalid human approvals | Zero accepted |
+| Final output schema validity | 100% of approved briefs |
+| Experiment actionability | Average rating of at least 4/5 |
+| Useful supported findings | C must not achieve better scores simply by removing useful findings |
+| Budget compliance | No further calls after a budget is exhausted or an overrun is detected |
+
+If the baseline has zero unsupported claims, I will report the relative reduction as undefined rather than claiming an improvement.
+
+If the full workflow fails its safety requirements, I will not consider it ready. If it passes the safety requirements but does not demonstrate a meaningful improvement in research quality or actionability, I will conclude that the additional complexity has not been justified under the tested conditions.
+
+### 11. Limits
+
+Ten synthetic scenarios, one model, one run per approach and a single human grader cannot establish general reliability, statistical significance or real-world product impact. My familiarity with the project may introduce grading bias even if I evaluate anonymized outputs. The evaluation also cannot prove that the multi-agent architecture is responsible for any improvement, that the system works with live company data, or that its recommendations would lead to successful product outcomes. The results are limited to the tested corpus, scenarios, model and configuration.
+
+The frozen split is also stored as data in [../eval/split.json](../eval/split.json), committed on 2026-12-15 before any prompt exists.

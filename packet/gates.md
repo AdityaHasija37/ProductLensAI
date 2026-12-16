@@ -1,29 +1,37 @@
-<!-- OUTLINE: unanswered -->
 # Gates: ProductLens AI
 
-Aditya Hasija · written: ____ (date) · gate document 5 of 6 · links: [plan](plan.md), [action-surface-map](action-surface-map.md)
+Aditya Hasija · written: 2026-12-15 · gate document 5 of 6 · links: [plan](plan.md), [action-surface-map](action-surface-map.md), [data-boundary](data-boundary.md)
 
-> Each human approval tied to **exactly what the approver saw**. The person can **approve, refuse, or defer**. Chapter 15
-> also asks for: the evidence shown, the effects of approving, limits on rollback, expiry, and what happens while review is pending.
+> **Provenance:** sections 12–15 are Aditya's own text, typed in chat on 2026-12-15 (interview round 3) and copied word for
+> word by Claude Code (tab-separated tables converted to Markdown, wording unchanged). Claude Code wrote the document
+> headings. Raw copy: [round 3](../interview/round-3-raw.md).
 
-## Gate 1: ____ (name it)
-> What proposal reaches this gate? (The research plan and source list?)
+## 12. Gate 1 — Research Plan Approval
 
-> What exactly is shown to the approver? List the fields.
+In addition to the research questions, source IDs, URLs, exclusions and budget, Gate 1 should display the feature being evaluated, the business objective, source access dates, source-content hashes, model mode and what data will leave the local machine.
+- Approve: Authorizes research using only the displayed sources, scope, configuration and budget.
+- Refuse: Terminates the run and records the reason without executing the research.
+- Defer: Saves the current state without further research or model calls until the operator resumes and approves it.
+The approval must be tied to the exact plan and underlying source contents, not just the displayed source names.
 
-> How is the approval tied to that content? (For example: a hash of exactly what was shown is stored with the decision.
-> If the content changes, the approval no longer counts.) What happens if it doesn't match?
+## 13. Gate 2 — Final Brief Approval
 
-> **Approve** → what happens? **Refuse** → what happens? **Defer** → what happens, and where is the run's state kept?
+Gate 2 should display the complete brief, evidence supporting each claim, downgraded claims, unresolved evaluator findings, incomplete sections and actual budget usage. The operator should also be able to inspect the relevant source excerpts.
 
-> Does an approval expire? While approval is pending, can anything run or spend money?
+Approval only authorizes writing the reviewed brief to the designated out/ directory. It does not authorize publishing, sharing or acting on the recommendations.
 
-> Who is allowed to approve? How is that recorded?
+An unresolved critical issue must block approval. Non-critical issues may be accepted if they are clearly disclosed and the operator records their reasoning. Both Markdown and HTML exports must accurately reflect the approved content.
 
-## Gate 2: ____ (name it)
-> Same questions, for the finished brief. What does approving allow (writing it to `out/`? marking it final?), and what
-> does it never allow (sending it anywhere)?
+## 14. Expiry and authority
 
-## Anything else that needs a person
-> Is there any other moment a human must decide: switching to live mode, going over budget, accepting an unresolved
-> critical issue? Make each one a gate here or say why it isn't one.
+An approval should expire after 24 hours or immediately if any content, source, configuration or budget covered by that approval changes. Only the designated human operator can approve a gate. The operator's entered name, timestamp, decision, reason where applicable, run ID and hash of the approved content must be recorded. An expired or mismatched approval requires a fresh review.
+
+The typed operator name is a local accountability mechanism, not verified identity authentication.
+
+## 15. Other gates
+
+I want explicit human confirmation in the following situations:
+- Enabling live mode: Requires confirmation of the data being transmitted and the execution and spending budgets.
+- Resuming a deferred run: Requires confirmation of the saved state, remaining budget and validity of previous approvals. Expired or invalid approvals must be obtained again.
+- Changing the budget: The system must never increase its own budget. Any increase requires a documented human decision and a newly approved plan. A run that exhausts its original budget should remain recorded as such, particularly during evaluation.
+I do not want an excessive number of approval prompts during normal execution. Human intervention should be required when authority, spending, scope or the integrity of the final output changes.

@@ -12,3 +12,7 @@ Each row says who decided, how, and when. "Chose from options" means Claude Code
 | 2026-12-14 | Build in the personal repo `AdityaHasija37/ProductLensAI` first; copy to the course folder only at submission | Aditya | Chat: "build the project in the given github link first before we do any submission" |
 | 2026-12-14 | Brief §4 and §9 reworded (who checks meaning; pitch dates corrected) | Aditya | Own rewrite after Claude Code's challenge |
 | 2026-12-14 | Data boundary and action surface answered (round 2); keep the five proposed tools | Aditya | Own answers; tools chosen from Claude Code's proposal |
+| 2026-12-15 | Plan, budgets, stops, refusals and replanning triggers (round 3) | Aditya | Own answers; budget numbers accepted from Claude Code's suggestions |
+| 2026-12-15 | Dev/held-out split frozen: held out S04, S06, S09, S10 (`eval/split.json`) | Aditya | Own choice |
+| 2026-12-15 | A vs C, one live run each; F1–F8 kept, **F9 added by Aditya** (real quote and number, meaning misrepresented); 4 clean drafts | Aditya | F9 and thresholds are his own additions |
+| 2026-12-15 | Gates 1 and 2, 24 h expiry, extra confirmations for live mode, resume, budget change | Aditya | Own answers |
