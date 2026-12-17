@@ -22,3 +22,11 @@ $ python3 tools/mutation_check.py
 ```
 
 Correction logged: on the first run, T02 failed because the test (written by Claude Code) lowercased an excerpt that was already lowercase, so the 'altered' quote was identical. The test was fixed to use upper-case; the code was not changed. The first mutation for 'evaluator failure read as a pass' broke the file instead of changing behaviour, so its 'catch' meant nothing; it was replaced with a behavioural mutation and T44 was tightened so it would approve at Gate 2 if the code let it.
+
+## Later the same day (Claude Code)
+- Fresh clone from GitHub: `python3 -m unittest discover -s tests -t .` OK; mock run of S04 succeeded and `verify` matched;
+  corpus verifier 0 failures. (S04 is held out. A mock run involves no model and changes no prompt.)
+- The A vs C runner was tested end to end in **mock** mode in a scratch copy (6 C runs paused at Gate 2, 6 A records).
+- **Bug found and fixed:** `evaluation score` accepted an empty grading sheet and reported 0 briefs instead of refusing.
+  It now refuses unless every blinded brief is graded. Regression tests: `tests/test_evaluation.py`.
+  The scratch pipeline test used made-up grades and was deleted; no numbers from it are results.

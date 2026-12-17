@@ -323,7 +323,10 @@ def blind(seed=None):
 def score():
     bdir = EVAL / "blind"
     key = json.loads((bdir / ".key.json").read_text())
-    rows = list(csv.DictReader(open(bdir / "grades.csv")))
+    with open(bdir / "grades.csv", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    if not rows or set(r["brief_id"] for r in rows) != set(key):
+        raise SystemExit("grades.csv does not list every blinded brief; nothing was unblinded")
     if any(not r["actionability_1to5"] for r in rows):
         raise SystemExit("grades.csv is not complete; finish grading before unblinding")
     by = {"A": [], "C": []}
