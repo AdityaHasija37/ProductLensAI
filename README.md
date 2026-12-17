@@ -1,35 +1,110 @@
 # ProductLens AI
 
-A research assistant that helps a product manager decide whether to build a **feature in a product that already
-exists**, and what to test first. It returns a one-page decision brief: the biggest risks, the numbers to watch and the
-first experiment to run. Every claim is labelled as backed by a verified source quote or as an assumption, and a person
-approves the plan and the final brief at two human gates.
+**Evidence-checked research briefs for product managers, with two human gates.**
 
-Aditya Hasija · final project for INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026
+A PM describes a feature for a product that already exists (for example, a one-page checkout for an online shoe store)
+and the goal (more completed purchases). ProductLens:
+1. shows a research plan and the exact sources it may use, and waits for approval (**Gate 1**);
+2. runs three research agents (market, customer, risk), which choose and read only the approved sources;
+3. has **code**, not the model, decide which claims count as *supported*: the quote must appear word for word in the
+   cited source, and every number in the claim must appear in that quote;
+4. sends the findings to an evaluator agent and allows **at most one revision** per failed section;
+5. shows the finished brief and waits for approval (**Gate 2**). Each approval is bound to the sha256 of exactly what
+   the operator saw and expires after 24 hours.
 
-> **Status (2026-12-14): design under review. Nothing is built or run yet.** This repository has the build proposal
-> and the planning documents. The planning documents are outlines of questions that Aditya will answer before any code
-> is written.
+It never makes the build/no-build decision. That stays with the PM.
 
-## What's here
-| File | What it is | Written by |
-|---|---|---|
-| [proposal/BUILD-PROPOSAL.md](proposal/BUILD-PROPOSAL.md) | What will be built, how, and how it will be evaluated | Claude Code (proposal for review) |
-| [DECISIONS.md](DECISIONS.md) | Every scope decision: who made it, how, when | Aditya's decisions, logged |
-| [packet/brief.md](packet/brief.md) | Need, owner, success, non-purposes | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
-| [packet/data-boundary.md](packet/data-boundary.md) | Every data source, labelled, with retention | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
-| [packet/action-surface-map.md](packet/action-surface-map.md) | What it can read, write, send, and on whose authority | Headings: Claude Code · answers: Aditya, word for word (2026-12-14) |
-| [packet/plan.md](packet/plan.md) | Steps, budgets, stop and refusal paths, evaluation plan | Headings: Claude Code · answers: Aditya, word for word (2026-12-15) |
-| [packet/gates.md](packet/gates.md) | Human approvals, each tied to exactly what was seen | Headings: Claude Code · answers: Aditya, word for word (2026-12-15) |
-| [packet/pre-mortem.md](packet/pre-mortem.md) | Predicted failures, written before the build | Headings: Claude Code · answers: Aditya, word for word (2026-12-17) |
-| [CONTRACT.md](CONTRACT.md) | Must do, must refuse, test list (written before the build) | Headings: Claude Code · answers: Aditya, word for word (2026-12-17) |
-| [FRICTIONAL.md](FRICTIONAL.md) | Honest build log, in Aditya's words | Aditya |
+Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
-Files still to be answered start with `<!-- OUTLINE: unanswered -->`. To list them:
+> **Status (2026-12-17):** built and tested offline. The 50 contract tests pass. One-off development calls to live Claude
+> (Haiku) work. **The live A vs C evaluation, the live planted-failure suite and the controlled failure have not been run
+> yet.** Their results will be added here only once they exist.
+
+---
+
+## Quick start (offline, no account needed)
+Needs **Python 3.11+**. Nothing to install: standard library only.
 ```bash
-grep -rl "OUTLINE: unanswered" .
+git clone https://github.com/AdityaHasija37/ProductLensAI.git
 ```
+```bash
+cd ProductLensAI
+```
+```bash
+python3 -m unittest discover -s tests -t .
+```
+```bash
+python3 -m productlens run S01
+```
+The run stops at Gate 1 and again at Gate 2. At each one, type `a` (approve), `r` (refuse) or `d` (defer), then your
+name. The approved brief is written to `out/<run-id>/brief.md` and `brief.html`. Mock mode is the default, and every
+mock output is stamped **MOCK: not a model output**.
 
-## Planned (not built)
-Python 3.11+, standard library only. Offline mock model by default; live runs through the Claude Code CLI (`claude -p`).
-Details in [the proposal](proposal/BUILD-PROPOSAL.md).
+## Live mode (optional, uses your Claude Code login)
+Needs the Claude Code CLI installed and signed in.
+```bash
+python3 -m productlens run S01 --model claude-cli
+```
+Before anything is sent, ProductLens shows what data will leave the machine and the budget (12 calls, 10 min active
+time, $1 reported cost per run), and you must type `yes` and your name. It calls `claude -p --model haiku` with Claude
+Code's own tools switched off (`--tools ""`).
+
+## Commands
+| Command | What it does |
+|---|---|
+| `python3 -m productlens scenarios` | List the 10 scenarios (S01–S10) |
+| `python3 -m productlens run S01 [--model claude-cli] [--plant F9\|F3] [--no-prompt]` | Start a run. `--plant` inserts one labelled planted error (a seeded run). `--no-prompt` pauses at gates instead of prompting |
+| `python3 -m productlens resume <run-id>` | Continue a paused run. Approvals are re-checked against current content and expiry |
+| `python3 -m productlens gate <run-id> --gate 1 --decision approve --operator NAME --seen <sha256>` | Record a gate decision without the prompt (the hash must match what is shown now) |
+| `python3 -m productlens status <run-id>` | State, budget, steps done |
+| `python3 -m productlens verify <run-id>` | Check the exported files against the Gate 2 approval |
+| `python3 -m productlens.evaluation suite [--model claude-cli]` | Planted failures F1–F9 plus clean drafts |
+| `python3 -m productlens.evaluation ab --split development\|held_out` | A (one prompt) vs C (full workflow), live |
+| `python3 -m productlens.evaluation blind` / `score` | Randomly labelled briefs for blind grading, then unblind and score |
+| `python3 tools/mutation_check.py` | Ten deliberately wrong versions of the code: does the test suite catch each one? |
+| `python3 corpus/verify_corpus.py` | Re-check every corpus excerpt (≤25 words, fields present, and matches the page if the local copy exists) |
+
+## Where the agentic parts live
+| Requirement | Where | How you can see it |
+|---|---|---|
+| **Loop**: observe, decide, act, record, stop | [`productlens/loop.py`](productlens/loop.py) `Run._drive` | `runs/<id>/events.jsonl`, one line per step |
+| **Exits and budget** | `loop.py`, [`budget.py`](productlens/budget.py) | 12 calls, 600 s active, $1 per run, 1 revision per section, checked before every call. Hitting a limit gives a labelled `partial.md`, never an export |
+| **Tools and a permission policy in code** | [`policy.py`](productlens/policy.py) | Agents can only call `list_sources` and `read_source`, and only for sources approved at Gate 1. Two refusals, or one serious violation, stop the run |
+| **State** | [`state.py`](productlens/state.py) | `runs/<id>/state.json`. Resume never repeats finished steps; a lock file stops two processes driving one run; missing or corrupt state is an error, never a fresh start |
+| **Stop condition** (not "the model said done") | `loop.py` `success_problems` | A run succeeds only when every section passes the code checks, no critical issue is open, both gates are approved, and the export matches |
+| **Human gates** | [`gates.py`](productlens/gates.py) | Each decision record stores operator, time, decision, reason and the sha256 of what was shown. A content change or an approval older than 24 h voids it |
+
+## What is in the repository
+| Path | What |
+|---|---|
+| `packet/` | The gate documents (brief, data boundary, action-surface map, plan, gates, pre-mortem), written by Aditya before implementation |
+| `CONTRACT.md` | Must do, must refuse, what "done" means, tests T01–T50, and Aditya's gate sign-off |
+| `interview/` | Aditya's raw answers, word for word |
+| `DECISIONS.md` | Every decision: who made it, how, when |
+| `productlens/` | The system (Python standard library); `prompts/` holds the versioned prompts |
+| `tests/` | The T01–T50 contract tests, offline |
+| `corpus/` | 43 public sources for S01–S10: URL, title, access date, and one verbatim excerpt of at most 25 words each |
+| `eval/split.json` | Development vs held-out scenarios, frozen on 2026-12-15 before any prompt or code existed |
+| `evidence/` | Commands and observed results, labelled by who ran them and what kind of evidence they are |
+| `proposal/` | Claude Code's original build proposal |
+
+## What ran and what did not (as of 2026-12-17)
+**Ran (by Claude Code, during development):**
+- the 50 contract tests (all pass);
+- the mutation check (all 10 wrong versions caught);
+- the corpus verifier (43 sources, 0 failures);
+- mock end-to-end runs;
+- 7 one-off live Haiku calls to check the adapter and the prompt formats on S01, a development scenario (`evidence/`).
+
+**Not yet run:**
+- the live planted-failure suite;
+- the live A vs C evaluation;
+- the F9 and F3 controlled failures in live mode;
+- blind grading;
+- the stranger run.
+
+## Limits (from [packet/plan.md](packet/plan.md) §11)
+- **Small sample:** ten synthetic scenarios, one model, one run per approach and one grader can't establish general
+  reliability or real product impact.
+- **"Supported" has a narrow meaning:** the quote and its numbers were found in the source. It does not mean the
+  conclusion is right. That is the job of the evaluator and the human at Gate 2, and both can miss things.
