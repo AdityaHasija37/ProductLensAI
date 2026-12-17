@@ -113,4 +113,6 @@ Claude Code turns each test line above into one or more automated tests (`tests/
 
 ## 8. Gate sign-off
 
-*To be completed by Aditya before any implementation code is written.*
+*Aditya's own words, typed in chat on 2026-12-17, copied word for word. No implementation code existed when this was signed (see the git history: this commit comes before the first file under `productlens/`).*
+
+> Signed: Aditya Hasija, 2026-12-17. I wrote the six gate documents and the contract (T01–T50) before implementation; Claude Code wrote the headings and questions.

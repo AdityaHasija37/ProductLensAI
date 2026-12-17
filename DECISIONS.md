@@ -21,3 +21,4 @@ Each row says who decided, how, and when. "Chose from options" means Claude Code
 | 2026-12-17 | Useful-findings guard: C keeps ≥80% of A's useful supported claims; ≥80% reference-fact coverage | Aditya | Own numbers |
 | 2026-12-17 | Live model: Haiku-class first, Sonnet-class only if schema fails in development; fixed before held-out runs | Aditya | Own choice |
 | 2026-12-17 | Blind grading with random IDs; scores saved before unblinding | Aditya | Accepted Claude Code's suggestion, own conditions added |
+| 2026-12-17 | Gate signed (six documents + CONTRACT T01–T50) | Aditya | Typed sign-off in chat |
