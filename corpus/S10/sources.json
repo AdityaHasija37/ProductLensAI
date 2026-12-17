@@ -1,0 +1,60 @@
+{
+  "scenario": "S10",
+  "name": "Marketplace photo reviews",
+  "feature": "Add customer photo uploads to reviews in an existing online marketplace.",
+  "objective": "Increase buyer trust and conversion while keeping reviews authentic and compliant.",
+  "sources": [
+    {
+      "id": "S10-S1",
+      "publisher": "Medill Spiegel Research Center (Northwestern University)",
+      "title": "How Online Reviews Influence Sales - Medill Spiegel Research Center",
+      "url": "https://spiegel.medill.northwestern.edu/how-online-reviews-influence-sales/",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "research",
+      "excerpt": "The purchase likelihood for a product with five reviews is 270% greater than the purchase likelihood of a product with no reviews.",
+      "excerpt_words": 22,
+      "page_sha256": "3e82afa821a629188383c79e3a89f11272c1b956bafc037c1f95b52331ebe252",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S10-B1",
+      "publisher": "Baymard Institute",
+      "title": "Allow Users to Upload Images with Their Review (34% of Sites Don’t) – Baymard",
+      "url": "https://baymard.com/blog/allow-reviewers-to-upload-images",
+      "accessed": "2026-12-17",
+      "published": "2020-08-04",
+      "type": "research",
+      "excerpt": "our e-commerce UX benchmark reveals that 34% of e-commerce sites don’t allow users to upload an image along with their review",
+      "excerpt_words": 21,
+      "page_sha256": "dcdc1b09ff38d0647e4c3828313ce7faf2d6bd6a7a8199d0fc37de208972917b",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S10-F1",
+      "publisher": "US Federal Trade Commission (Federal Register)",
+      "title": "Federal Register, Volume 89 Issue 163 (Thursday, August 22, 2024)",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-08-22/html/2024-18519.htm",
+      "accessed": "2026-12-17",
+      "published": "2024-08-22",
+      "type": "official",
+      "excerpt": "This final rule, among other things, prohibits selling or purchasing fake consumer reviews or testimonials",
+      "excerpt_words": 15,
+      "page_sha256": "e38b5362ef81f6c959d2425fff976b65bb2651225ea6db8d43c89951544a3daa",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    },
+    {
+      "id": "S10-E1",
+      "publisher": "European Commission",
+      "title": "Sweeps - European Commission",
+      "url": "https://commission.europa.eu/live-work-travel-eu/consumer-rights-and-complaints/enforcement-consumer-protection/sweeps_en",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "In 144 out of the 223 websites checked, authorities could not confirm that these traders were doing enough to ensure that reviews are authentic",
+      "excerpt_words": 24,
+      "page_sha256": "cdcf6ffc376ac63d2d4f6943f739615fad638016de668dd53ab64d4c5b64d4e8",
+      "terms_note": "not checked"
+    }
+  ]
+}

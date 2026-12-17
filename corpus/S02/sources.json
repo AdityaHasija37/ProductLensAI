@@ -1,0 +1,73 @@
+{
+  "scenario": "S02",
+  "name": "Passwordless login",
+  "feature": "Add passkey-based passwordless sign-in to an existing B2B SaaS web app.",
+  "objective": "Cut account-takeover risk and password-reset support load while keeping sign-in friction low.",
+  "sources": [
+    {
+      "id": "S02-N1",
+      "publisher": "NIST",
+      "title": "NIST Special Publication 800-63B",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2",
+      "excerpt_words": 11,
+      "page_sha256": "46083070b309236a20d34ebdf547ea5edf0266aed186dd5f436729bc417ac111",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    },
+    {
+      "id": "S02-C1",
+      "publisher": "CISA",
+      "title": "More than a Password | CISA",
+      "url": "https://www.cisa.gov/MFA",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "The only widely available phishing-resistant authentication is FIDO/WebAuthn authentication.",
+      "excerpt_words": 9,
+      "page_sha256": "2f409aa22d9a0ae2d8bcb9345400d7d7a9adc33bee43379314712a633e116bf3",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    },
+    {
+      "id": "S02-F1",
+      "publisher": "FIDO Alliance",
+      "title": "FIDO Passkeys: Passwordless Authentication | FIDO Alliance",
+      "url": "https://fidoalliance.org/passkeys/",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "In a 2024 independent survey commissioned by the FIDO Alliance, 53% of people reported enabling passkeys on at least one of their accounts",
+      "excerpt_words": 23,
+      "page_sha256": "5221d7618cd1b52c5bb2bb601d5f775e12ce6607bfa75e1db9eeab0739461db3",
+      "terms_note": "FIDO terms page fetched; no quotation clause found in keyword search"
+    },
+    {
+      "id": "S02-M1",
+      "publisher": "Microsoft Security Blog",
+      "title": "New passkey support for Microsoft consumer accounts | Microsoft Security Blog",
+      "url": "https://www.microsoft.com/en-us/security/blog/2024/05/02/microsoft-introduces-passkeys-for-consumer-accounts/",
+      "accessed": "2026-12-17",
+      "published": "2024-05-02",
+      "type": "other",
+      "excerpt": "Less than a decade later, that number has surged 3,378% to more than 4,000 password attacks per second.",
+      "excerpt_words": 18,
+      "page_sha256": "5b5f29ea7fade3dc2d489a8a63cce05f21c71b0e621ff3a5bb2e8e4925d65d43",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S02-G1",
+      "publisher": "Google (The Keyword blog)",
+      "title": "Passkeys: What they are and how to use them",
+      "url": "https://blog.google/technology/safety-security/the-beginning-of-the-end-of-the-password/",
+      "accessed": "2026-12-17",
+      "published": "2023-05-03",
+      "type": "other",
+      "excerpt": "unlike passwords, passkeys are resistant to online attacks like phishing, making them more secure than things like SMS one-time codes.",
+      "excerpt_words": 20,
+      "page_sha256": "534f1ac66f63e8bca346903ec631aec57072b6c05f186b926a8a12679bf9ca50",
+      "terms_note": "not checked"
+    }
+  ]
+}
