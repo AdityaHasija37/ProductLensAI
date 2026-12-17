@@ -1,0 +1,60 @@
+{
+  "scenario": "S05",
+  "name": "International student budgeting",
+  "feature": "Add a budgeting feature for international students to an existing banking app.",
+  "objective": "Attract and retain international-student customers by helping them manage tuition, living costs and transfers.",
+  "sources": [
+    {
+      "id": "S05-I1",
+      "publisher": "Institute of International Education (Open Doors)",
+      "title": "IIE Open Doors / International Students",
+      "url": "https://opendoorsdata.org/annual-release/international-students/",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "research",
+      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
+      "excerpt_words": 21,
+      "page_sha256": "c856690dec6a52482ede2cde45c11048ae76f238f18d3e209ca4b20af9a3a186",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S05-N1",
+      "publisher": "NAFSA: Association of International Educators",
+      "title": "NAFSA International Student Economic Value Tool | NAFSA",
+      "url": "https://www.nafsa.org/policy-and-advocacy/policy-resources/nafsa-international-student-economic-value-tool-v2",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "research",
+      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
+      "excerpt_words": 19,
+      "page_sha256": "0919e20742883778aeff6c7b68af2a630234635bbcdb6e263c11ab29334fd854",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S05-F1",
+      "publisher": "Federal Reserve Board",
+      "title": "The Fed - Report on the Economic Well-Being of U.S. Households in 2023 - May 2024",
+      "url": "https://www.federalreserve.gov/publications/2024-economic-well-being-of-us-households-in-2023-executive-summary.htm",
+      "accessed": "2026-12-17",
+      "published": "2024-05",
+      "type": "official",
+      "excerpt": "Sixty-three percent of adults said they would cover a hypothetical $400 emergency expense exclusively using cash or its equivalent",
+      "excerpt_words": 19,
+      "page_sha256": "ce73fb8a112f9e75e628a6c279aeb00d0f719b19d3bd3f3d97cd4e475af15d26",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    },
+    {
+      "id": "S05-C1",
+      "publisher": "Consumer Financial Protection Bureau",
+      "title": "Problems sending money to another country? | Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/consumer-tools/sending-money/",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "Before sending money, you generally see: The total cost for the transfer, including taxes and fees The exchange rate, if applicable",
+      "excerpt_words": 21,
+      "page_sha256": "709e461b3f2ca9d28df14e0838d527042752e9ae4d6f8e6ac8fb24616bafb98f",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    }
+  ]
+}

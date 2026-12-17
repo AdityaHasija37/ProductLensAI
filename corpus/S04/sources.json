@@ -1,0 +1,73 @@
+{
+  "scenario": "S04",
+  "name": "Accessibility checker",
+  "feature": "Add a built-in accessibility checker to an existing e-commerce store builder.",
+  "objective": "Help merchants publish more accessible storefronts and reduce their legal and usability risk.",
+  "sources": [
+    {
+      "id": "S04-W1",
+      "publisher": "WebAIM",
+      "title": "WebAIM: The WebAIM Million - The 2026 report on the accessibility of the top 1,000,000 home pages",
+      "url": "https://webaim.org/projects/million/",
+      "accessed": "2026-12-17",
+      "published": "2026 (annual report)",
+      "type": "research",
+      "excerpt": "95.9% of home pages had detected WCAG 2 failures.",
+      "excerpt_words": 9,
+      "page_sha256": "03d6ec81a4b5f80b40f775f5bc4e7c40463cced0e620edb4c97e5913430b0ccd",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S04-A1",
+      "publisher": "US Department of Justice (ADA.gov)",
+      "title": "Guidance on Web Accessibility and the ADA | ADA.gov",
+      "url": "https://www.ada.gov/resources/web-guidance/",
+      "accessed": "2026-12-17",
+      "published": "2022-03-18",
+      "type": "official",
+      "excerpt": "A “clean” report does not necessarily mean everything is accessible.",
+      "excerpt_words": 10,
+      "page_sha256": "d74d9586044010bdfb950bbae9efe9cff283e24b6e981c8f2fb1c28df611dd22",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    },
+    {
+      "id": "S04-G1",
+      "publisher": "UK Government Digital Service (Accessibility in government blog)",
+      "title": "What we found when we tested tools on the world’s least-accessible webpage – Accessibility in government",
+      "url": "https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/",
+      "accessed": "2026-12-17",
+      "published": "2017-02-24",
+      "type": "official",
+      "excerpt": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
+      "excerpt_words": 23,
+      "page_sha256": "a69d956fa5d6330ec6908064f8b20fe0a9875f53568af31162ed7ed0a806bc00",
+      "terms_note": "UK gov blog; Open Government Licence typical (not verified on page)"
+    },
+    {
+      "id": "S04-H1",
+      "publisher": "World Health Organization",
+      "title": "Disability",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+      "accessed": "2026-12-17",
+      "published": "2026-12-01",
+      "type": "official",
+      "excerpt": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
+      "excerpt_words": 21,
+      "page_sha256": "0f6810751a1bc10febfca2adf2c221c0844e4a02212348bab360ffa7378cef0e",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S04-S1",
+      "publisher": "GSA Section508.gov",
+      "title": "Overview of Testing Methods for 508 Conformance | Section508.gov",
+      "url": "https://www.section508.gov/test/testing-overview/",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
+      "excerpt_words": 25,
+      "page_sha256": "9035fea04916d7deb81d7aecc8c6c83e79ee72373e8223f2b6055bbed6b5b272",
+      "terms_note": "US federal government work (public domain); no quotation restriction found"
+    }
+  ]
+}

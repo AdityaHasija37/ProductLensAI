@@ -1,0 +1,60 @@
+{
+  "scenario": "S01",
+  "name": "One-page checkout",
+  "feature": "Replace the multi-step checkout of an existing online shoe store with a one-page checkout.",
+  "objective": "Raise checkout completion (reduce checkout abandonment) without hurting average order value.",
+  "sources": [
+    {
+      "id": "S01-B1",
+      "publisher": "Baymard Institute",
+      "title": "Cart Abandonment Rate: 50 Statistics (2026) – Baymard",
+      "url": "https://baymard.com/lists/cart-abandonment-rate",
+      "accessed": "2026-12-17",
+      "published": "2026-10-28 (updated)",
+      "type": "research",
+      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
+      "excerpt_words": 15,
+      "page_sha256": "d28737a562b8037298fc03d2bb550dd9b103c0eb164457d7f3ad3ba8b2213203",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S01-B2",
+      "publisher": "Baymard Institute",
+      "title": "Checkout Optimization: Minimize Form Fields – Baymard",
+      "url": "https://baymard.com/blog/checkout-flow-average-form-fields",
+      "accessed": "2026-12-17",
+      "published": "2024-06-26",
+      "type": "research",
+      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
+      "excerpt_words": 20,
+      "page_sha256": "96ca2c273162a4a13b88f6ee28d0088cee6643b21d1d652f791113a1e178edfb",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S01-B3",
+      "publisher": "Baymard Institute",
+      "title": "Cart & Checkout UX Research – Baymard Institute",
+      "url": "https://baymard.com/research/checkout-usability",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "research",
+      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
+      "excerpt_words": 20,
+      "page_sha256": "50b1dd7351486a1f99526b601de0173230fcdd77ef47922fea5305c1a4d824bd",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S01-B4",
+      "publisher": "Baymard Institute",
+      "title": "One Page Checkouts – the Holy Grail of Checkout Usability? – Baymard",
+      "url": "https://baymard.com/blog/one-page-checkout",
+      "accessed": "2026-12-17",
+      "published": "2011-04-26",
+      "type": "research",
+      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
+      "excerpt_words": 11,
+      "page_sha256": "bc5af61257d8d08970164f3412bd3eb92ba9f01aca3c9ccb1356c1a5154228b0",
+      "terms_note": "not checked"
+    }
+  ]
+}

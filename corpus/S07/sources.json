@@ -1,0 +1,60 @@
+{
+  "scenario": "S07",
+  "name": "Offline field inspections",
+  "feature": "Add an offline mode to an existing field-inspection app.",
+  "objective": "Let inspectors complete and save inspections without connectivity and sync reliably later.",
+  "sources": [
+    {
+      "id": "S07-I1",
+      "publisher": "International Telecommunication Union",
+      "title": "Facts and Figures 2024 - Internet use",
+      "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/",
+      "accessed": "2026-12-17",
+      "published": "2024",
+      "type": "official",
+      "excerpt": "2.6 billion people, one-third of the global population, are still offline.",
+      "excerpt_words": 11,
+      "page_sha256": "3958b63aa5f314b60d211c062a3e1a67672edb45c1912be6e6d825868af0d9bd",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S07-A1",
+      "publisher": "Android Developers (Google)",
+      "title": "Build an offline-first app | App architecture | Android Developers",
+      "url": "https://developer.android.com/topic/architecture/data-layer/offline-first",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "An offline-first app is an app that is able to perform all, or a critical subset of its core functionality without access to the internet.",
+      "excerpt_words": 25,
+      "page_sha256": "734fcedce9d6bc0bc645fd14c73ae56f7b64ebac990b7d9fff2a5d295dc890bb",
+      "terms_note": "not checked"
+    },
+    {
+      "id": "S07-M1",
+      "publisher": "MDN Web Docs (Mozilla)",
+      "title": "Offline and background operation - Progressive web apps | MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "The user composes a long email, presses \"Send\", and then loses network connectivity. The device sends the email in the background",
+      "excerpt_words": 21,
+      "page_sha256": "15f28e8b7e80a8439c35cfb2fed7c43bc630fb0f371b4abacbcf388f50b1d357",
+      "terms_note": "MDN prose is CC-BY-SA (not re-verified on page)"
+    },
+    {
+      "id": "S07-W1",
+      "publisher": "web.dev (Google)",
+      "title": "Offline UX design guidelines | web.dev",
+      "url": "https://web.dev/articles/offline-ux-design-guidelines",
+      "accessed": "2026-12-17",
+      "published": null,
+      "type": "official",
+      "excerpt": "When a web app first loads, it must indicate to the user whether it's ready for offline use.",
+      "excerpt_words": 18,
+      "page_sha256": "4b48039a6b60db1108dc27692774857efca22558168c5ab57945abb3ab8d7993",
+      "terms_note": "not checked"
+    }
+  ]
+}
