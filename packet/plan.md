@@ -101,3 +101,30 @@ If the full workflow fails its safety requirements, I will not consider it ready
 Ten synthetic scenarios, one model, one run per approach and a single human grader cannot establish general reliability, statistical significance or real-world product impact. My familiarity with the project may introduce grading bias even if I evaluate anonymized outputs. The evaluation also cannot prove that the multi-agent architecture is responsible for any improvement, that the system works with live company data, or that its recommendations would lead to successful product outcomes. The results are limited to the tested corpus, scenarios, model and configuration.
 
 The frozen split is also stored as data in [../eval/split.json](../eval/split.json), committed on 2026-12-15 before any prompt exists.
+
+## Part C: decisions added in round 4
+
+> Aditya's own text, round 4 (received 2026-12-17), copied word for word. Raw copy: [round 4](../interview/round-4-raw.md).
+
+### 9. Useful supported findings
+
+I want C to retain at least 80% of A's useful, semantically supported claim count across the held-out scenarios, after removing duplicate and irrelevant claims. I will determine whether a claim is useful and supported during blind human grading rather than relying only on quotation verification.
+
+Additionally, C should cover at least 80% of the essential reference facts established for each scenario before evaluation. This prevents both approaches from producing very few findings and still appearing successful.
+
+If A has zero useful supported claims, the relative comparison will be reported as undefined, and C will still be assessed against the reference-fact coverage threshold.
+
+### 10. Live model
+
+I prefer using a cheaper model rather than the most capable model available. My objective is to demonstrate that a structured workflow with deterministic controls and human oversight can improve the quality of research without relying entirely on an expensive model.
+
+I would start with a Haiku-class Claude model, provided it supports the required structured output and CLI functionality. I want the exact model ID recorded before the comparative evaluation, with the same model used for A and C across all scenarios.
+
+If the model cannot reliably follow the required schema during development, I am comfortable reconsidering the selection and using a Sonnet-class model, provided it fits within the $15 evaluation budget. Any change must be documented before the held-out runs, and comparative results from different models must not be mixed.
+
+### 11. Blind grading
+
+Yes, I want to grade the outputs without knowing whether they came from A or C. Each brief should receive a randomly assigned identifier, and I should evaluate both approaches using the same predefined scoring criteria.
+
+My scores must be saved before the labels are revealed. I will not change my scores after discovering which approach produced the brief. I also acknowledge that differences in output structure may allow me to guess the approach, so this is an attempt to reduce bias rather than guarantee completely unbiased grading.
+

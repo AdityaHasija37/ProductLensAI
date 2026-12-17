@@ -16,3 +16,8 @@ Each row says who decided, how, and when. "Chose from options" means Claude Code
 | 2026-12-15 | Dev/held-out split frozen: held out S04, S06, S09, S10 (`eval/split.json`) | Aditya | Own choice |
 | 2026-12-15 | A vs C, one live run each; F1–F8 kept, **F9 added by Aditya** (real quote and number, meaning misrepresented); 4 clean drafts | Aditya | F9 and thresholds are his own additions |
 | 2026-12-15 | Gates 1 and 2, 24 h expiry, extra confirmations for live mode, resume, budget change | Aditya | Own answers |
+| 2026-12-17 | Pre-mortem: F9 is the primary controlled failure, F3 secondary (prediction dated Dec 15) | Aditya | Own choice (F9 is his addition) |
+| 2026-12-17 | Contract: must do, must refuse, done, wrong version, may/may not claim, tests T01–T50 | Aditya | Own answers |
+| 2026-12-17 | Useful-findings guard: C keeps ≥80% of A's useful supported claims; ≥80% reference-fact coverage | Aditya | Own numbers |
+| 2026-12-17 | Live model: Haiku-class first, Sonnet-class only if schema fails in development; fixed before held-out runs | Aditya | Own choice |
+| 2026-12-17 | Blind grading with random IDs; scores saved before unblinding | Aditya | Accepted Claude Code's suggestion, own conditions added |

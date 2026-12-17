@@ -7,3 +7,4 @@ runs/
 out/
 *.mp4
 .DS_Store
+corpus_raw/
