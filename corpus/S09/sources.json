@@ -15,7 +15,8 @@
       "excerpt": "Late fees are becoming more common: 10.5% of unique users were charged at least one late fee in 2021, up from 7.8% in 2020.",
       "excerpt_words": 24,
       "page_sha256": "33d5b242e82d0fd1d133cbf8f12801e40c021d867ec7a944ce0c30f5794fcdcc",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
+      "terms_note": "US federal government work (public domain); no quotation restriction found",
+      "caveat": "Data from the five BNPL firms in the CFPB's market inquiry, 2020 to 2021."
     },
     {
       "id": "S09-C2",
@@ -41,7 +42,8 @@
       "excerpt": "about 64 percent of respondents in the June 2023 survey have ever been offered a BNPL payment option",
       "excerpt_words": 18,
       "page_sha256": "2ff00e1776b11e50042546826bc8ab3ac2f24f09d7156a3303868f3ddeb72efb",
-      "terms_note": "not checked"
+      "terms_note": "PERMITTED with conditions: licence to use, copy, distribute; link to post, keep notices, credit named authors, per https://www.newyorkfed.org/privacy/termsofuse (checked 2026-12-19)",
+      "caveat": "NY Fed survey respondents, June 2023; measures being offered BNPL, not using it."
     },
     {
       "id": "S09-F1",
@@ -54,7 +56,7 @@
       "excerpt": "Fourteen percent of people used BNPL in the prior 12 months, up 2 percentage points from 2022.",
       "excerpt_words": 17,
       "page_sha256": "0a13c0b7c702fb537f39e697c696cb1de8757f780f4fc0b248f3c6f62aa81c82",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
+      "terms_note": "PUBLIC DOMAIN: 'information on Board's website is in the public domain and may be copied and distributed without permission' per https://www.federalreserve.gov/disclaimer.htm (checked 2026-12-19)"
     }
   ]
 }

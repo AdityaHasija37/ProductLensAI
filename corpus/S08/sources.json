@@ -5,32 +5,6 @@
   "objective": "Raise average order value and reduce cart abandonment caused by delivery costs.",
   "sources": [
     {
-      "id": "S08-B1",
-      "publisher": "Baymard Institute",
-      "title": "Product Pages: ‘Free Shipping’ Should Not Only Be in a Site-Wide Banner (32% Get It Wrong) – Baymard",
-      "url": "https://baymard.com/blog/avoid-banners-only-free-shipping",
-      "accessed": "2026-12-17",
-      "published": "2017-08-22",
-      "type": "research",
-      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
-      "excerpt_words": 25,
-      "page_sha256": "d28fd5dc4627bd340be7e1e8e11291cd968745d23f3ca6822f6927ed555ea75c",
-      "terms_note": "not checked"
-    },
-    {
-      "id": "S08-B2",
-      "publisher": "Baymard Institute",
-      "title": "Product Pages Need to Show 'Estimated Shipping Costs' (Yet 43% of Sites Don't) – Baymard",
-      "url": "https://baymard.com/blog/show-shipping-costs-on-product-pages",
-      "accessed": "2026-12-17",
-      "published": "2017-06-20",
-      "type": "research",
-      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
-      "excerpt_words": 18,
-      "page_sha256": "c1d11e14d9bf584b75e4a97991df4ac1e5bb6efc6f7cf616d09527ce62a3a214",
-      "terms_note": "not checked"
-    },
-    {
       "id": "S08-N1",
       "publisher": "Nielsen Norman Group",
       "title": "How to Display Taxes, Fees, and Shipping Charges on Ecommerce Sites - NN/G",
@@ -41,20 +15,7 @@
       "excerpt": "all additional fees and significant delivery charges should at least be acknowledged and estimated on the product page.",
       "excerpt_words": 18,
       "page_sha256": "d522950f39fd381fb95855c9564b1ea6e6815b909f873b022df6a509f360808d",
-      "terms_note": "not checked"
-    },
-    {
-      "id": "S08-B3",
-      "publisher": "Baymard Institute",
-      "title": "Cart Abandonment Rate: 50 Statistics (2026) – Baymard",
-      "url": "https://baymard.com/lists/cart-abandonment-rate",
-      "accessed": "2026-12-17",
-      "published": "2026-10-28 (updated)",
-      "type": "research",
-      "excerpt": "[excerpt removed 2026-12-19: publisher terms do not permit quotation; see evidence/history-remediation-record.md]",
-      "excerpt_words": 8,
-      "page_sha256": "d28737a562b8037298fc03d2bb550dd9b103c0eb164457d7f3ad3ba8b2213203",
-      "terms_note": "not checked"
+      "terms_note": "PERMITTED: 'You can quote Nielsen Norman Group content with proper citation and link to the original source' per https://www.nngroup.com/terms-and-conditions/ (checked 2026-12-19)"
     },
     {
       "id": "S08-U1",
@@ -67,7 +28,36 @@
       "excerpt": "The third quarter 2026 e-commerce estimate increased 10.4 percent (±0.9 percent) from the third quarter",
       "excerpt_words": 15,
       "page_sha256": "444645a791c8316ddadabeac3686f111650da2d725dd24f87d79c3b004efaec7",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
+      "terms_note": "US federal government work (public domain); no quotation restriction found",
+      "caveat": "All US retail e-commerce; indirect evidence, not grocery-specific."
+    },
+    {
+      "id": "S08-N2",
+      "publisher": "Nielsen Norman Group",
+      "title": "Communicating Ecommerce Discounts and Promotions - NN/G",
+      "url": "https://www.nngroup.com/articles/communicating-discounts/",
+      "accessed": "2026-12-19",
+      "published": null,
+      "type": "research",
+      "excerpt": "The promise of free shipping frequently made shoppers add more items to their carts.",
+      "excerpt_words": 14,
+      "page_sha256": "494c0535351ca358ce432273905455f639712d2153ce75f4cc9ad2d333abb349",
+      "terms_note": "PERMITTED: 'You can quote Nielsen Norman Group content with proper citation and link to the original source' per https://www.nngroup.com/terms-and-conditions/ (checked 2026-12-19)",
+      "caveat": "General e-commerce usability research (qualitative); not grocery-specific and no effect size."
+    },
+    {
+      "id": "S08-A1",
+      "publisher": "USDA Economic Research Service",
+      "title": "Eating and Health Module (ATUS) - Summary Findings | Economic Research Service",
+      "url": "https://www.ers.usda.gov/data-products/eating-and-health-module-atus/summary-findings",
+      "accessed": "2026-12-19",
+      "published": null,
+      "type": "official",
+      "excerpt": "almost 2 in 10 (19.5 percent) reported buying groceries online at least once in the last 30 days.",
+      "excerpt_words": 18,
+      "page_sha256": "6b666ddedf619ee07313a2bd4c9aa553b0541fcba98d2df5881536bb32502e04",
+      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)",
+      "caveat": "Among US individuals who do some of their household's grocery shopping; measures online grocery buying, not the effect of delivery fees or banners."
     }
   ]
 }

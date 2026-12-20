@@ -15,7 +15,9 @@
       "excerpt": "95.9% of home pages had detected WCAG 2 failures.",
       "excerpt_words": 9,
       "page_sha256": "03d6ec81a4b5f80b40f775f5bc4e7c40463cced0e620edb4c97e5913430b0ccd",
-      "terms_note": "not checked"
+      "terms_note": "PERMITTED (conditional): WebAIM Copyright & Terms of Use: content \"may be reproduced and distributed in print or electronic format only if offered at no cost to recipients\" with full credit to WebAIM, a link to webaim.org, and the \"© WebAIM\" notice intact, per https://webaim.org/copyright (checked 2026-12-19). Keep this project free of charge and keep the attribution field with the excerpt.",
+      "attribution": "© WebAIM, https://webaim.org",
+      "caveat": "Automated detection on the home pages of the top million websites; automated tools cannot detect all failures, and these are not store-builder storefronts specifically."
     },
     {
       "id": "S04-A1",
@@ -31,6 +33,20 @@
       "terms_note": "US federal government work (public domain); no quotation restriction found"
     },
     {
+      "id": "S04-A2",
+      "publisher": "US Department of Justice (ADA.gov)",
+      "title": "Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments | ADA.gov",
+      "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      "accessed": "2026-12-19",
+      "published": "2024-03-08",
+      "type": "official",
+      "excerpt": "The Web Content Accessibility Guidelines (WCAG) Version 2.1, Level AA is the technical standard for state and local governments’ web content and mobile apps.",
+      "excerpt_words": 24,
+      "page_sha256": "a87a70ce897a9253fdd981aa2936164daf967ba9470dc7e0f587db14ad4ef7d0",
+      "terms_note": "US federal government work (public domain, 17 U.S.C. 105); no quotation restriction found (checked 2026-12-19)",
+      "caveat": "The rule covers US state and local governments (ADA Title II), not private online stores."
+    },
+    {
       "id": "S04-G1",
       "publisher": "UK Government Digital Service (Accessibility in government blog)",
       "title": "What we found when we tested tools on the world’s least-accessible webpage – Accessibility in government",
@@ -41,7 +57,8 @@
       "excerpt": "a large proportion of the barriers we created weren’t picked up by any of the 10 tools we tested – 29% in fact.",
       "excerpt_words": 23,
       "page_sha256": "a69d956fa5d6330ec6908064f8b20fe0a9875f53568af31162ed7ed0a806bc00",
-      "terms_note": "UK gov blog; Open Government Licence typical (not verified on page)"
+      "terms_note": "PERMITTED: the saved page states \"All content is available under the Open Government Licence v3.0, except where otherwise stated\"; OGL v3 lets users \"copy, publish, distribute and transmit the Information\" per https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (checked 2026-12-19). Attribution: Contains public sector information licensed under the Open Government Licence v3.0.",
+      "caveat": "A 2017 test of 10 tools on one deliberately inaccessible page built by GDS."
     },
     {
       "id": "S04-H1",
@@ -54,7 +71,8 @@
       "excerpt": "An estimated 1.3 billion people experience significant disability. This represents 16% of the world’s population, or 1 in 6 of us.",
       "excerpt_words": 21,
       "page_sha256": "0f6810751a1bc10febfca2adf2c221c0844e4a02212348bab360ffa7378cef0e",
-      "terms_note": "not checked"
+      "terms_note": "PERMITTED (conditional, non-commercial only): WHO copyright notice: \"Extracts of the information in the web site may be reviewed, reproduced or translated for research or private study but not for sale\" or commercial use; acknowledge WHO with the page URL; per https://www.who.int/about/policies/copyright-notice (checked 2026-12-19). Commercial use of this project would need WHO permission.",
+      "caveat": "Global estimate of all people with significant disability; not online shoppers specifically."
     },
     {
       "id": "S04-S1",

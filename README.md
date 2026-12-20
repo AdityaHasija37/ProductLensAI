@@ -99,7 +99,7 @@ Code's own tools switched off (`--tools ""`).
     (2026-12-19). They check that a source's caveat reaches the agents, Gate 1 and the export, and that changing a caveat
     voids an approval;
 - the mutation check (all 10 wrong versions caught);
-- the corpus verifier (43 sources, 0 failures);
+- the corpus verifier (44 sources after the 2026-12-19 terms review, 0 failures; see `corpus/CORPUS-REVIEW.md`);
 - mock end-to-end runs;
 - 7 one-off live Haiku calls to check the adapter and the prompt formats on S01, a development scenario (`evidence/`).
 

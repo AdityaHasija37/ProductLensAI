@@ -5,19 +5,6 @@
   "objective": "Let inspectors complete and save inspections without connectivity and sync reliably later.",
   "sources": [
     {
-      "id": "S07-I1",
-      "publisher": "International Telecommunication Union",
-      "title": "Facts and Figures 2024 - Internet use",
-      "url": "https://www.itu.int/itu-d/reports/statistics/2024/11/10/ff24-internet-use/",
-      "accessed": "2026-12-17",
-      "published": "2024",
-      "type": "official",
-      "excerpt": "2.6 billion people, one-third of the global population, are still offline.",
-      "excerpt_words": 11,
-      "page_sha256": "3958b63aa5f314b60d211c062a3e1a67672edb45c1912be6e6d825868af0d9bd",
-      "terms_note": "not checked"
-    },
-    {
       "id": "S07-A1",
       "publisher": "Android Developers (Google)",
       "title": "Build an offline-first app | App architecture | Android Developers",
@@ -28,7 +15,7 @@
       "excerpt": "An offline-first app is an app that is able to perform all, or a critical subset of its core functionality without access to the internet.",
       "excerpt_words": 25,
       "page_sha256": "734fcedce9d6bc0bc645fd14c73ae56f7b64ebac990b7d9fff2a5d295dc890bb",
-      "terms_note": "not checked"
+      "terms_note": "PERMITTED: footer cites Content License; non-code content CC BY 2.5 per https://developer.android.com/license (checked 2026-12-19)"
     },
     {
       "id": "S07-M1",
@@ -41,7 +28,8 @@
       "excerpt": "The user composes a long email, presses \"Send\", and then loses network connectivity. The device sends the email in the background",
       "excerpt_words": 21,
       "page_sha256": "15f28e8b7e80a8439c35cfb2fed7c43bc630fb0f371b4abacbcf388f50b1d357",
-      "terms_note": "MDN prose is CC-BY-SA (not re-verified on page)"
+      "terms_note": "PERMITTED: CC BY-SA 2.5 or later, attribute 'Mozilla Contributors', per https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license (checked 2026-12-19)",
+      "caveat": "General progressive-web-app guidance illustrated with an email example; not field inspections."
     },
     {
       "id": "S07-W1",
@@ -54,7 +42,21 @@
       "excerpt": "When a web app first loads, it must indicate to the user whether it's ready for offline use.",
       "excerpt_words": 18,
       "page_sha256": "4b48039a6b60db1108dc27692774857efca22558168c5ab57945abb3ab8d7993",
-      "terms_note": "not checked"
+      "terms_note": "PERMITTED: page footer licenses content under CC BY 4.0 per https://developers.google.com/site-policies (checked 2026-12-19)"
+    },
+    {
+      "id": "S07-F1",
+      "publisher": "US Federal Communications Commission",
+      "title": "5G Fund | Federal Communications Commission",
+      "url": "https://www.fcc.gov/5g-fund",
+      "accessed": "2026-12-19",
+      "published": "2023-09-25 (updated)",
+      "type": "official",
+      "excerpt": "bring 5G mobile broadband service to rural areas that would be unlikely to otherwise see deployment of 5G broadband service",
+      "excerpt_words": 20,
+      "page_sha256": "679ceb9fbb8f3e9cd1411d39b6d807535ea5f36b012992d6ef869115b12517dd",
+      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)",
+      "caveat": "US rural 5G coverage policy; gives no figure on how often field inspectors lack connectivity."
     }
   ]
 }

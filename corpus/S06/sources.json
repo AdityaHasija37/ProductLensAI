@@ -15,20 +15,8 @@
       "excerpt": "In 2019 alone, EPA estimates that about 66 million tons of wasted food were generated in the food retail, food service, and residential sectors",
       "excerpt_words": 24,
       "page_sha256": "967ca1f3c348f5f82f3e89c23e649565275005ef1ead2c299079312348b449ef",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
-    },
-    {
-      "id": "S06-C1",
-      "publisher": "Champions 12.3",
-      "title": "The Business Case for Reducing Food Loss and Waste: Restaurants | Champions 12.3",
-      "url": "https://champions123.org/publication/business-case-reducing-food-loss-and-waste-restaurants",
-      "accessed": "2026-12-17",
-      "published": "2019-02",
-      "type": "research",
-      "excerpt": "the average restaurant saving $7 for every $1 invested in reducing kitchen food waste",
-      "excerpt_words": 14,
-      "page_sha256": "4619e9363199e9636d75bde8b98b20118679ee9306ec451cf4260c5e5ed4223e",
-      "terms_note": "not checked"
+      "terms_note": "US federal government work (public domain); no quotation restriction found",
+      "caveat": "Covers food retail, food service and residential sectors combined; not restaurants alone."
     },
     {
       "id": "S06-E2",
@@ -55,6 +43,20 @@
       "excerpt_words": 14,
       "page_sha256": "b9e3eda6e7e34e1cbc954c2916459976351df58d2856d9f412e06e0668bbe9df",
       "terms_note": "US federal government work (public domain); no quotation restriction found"
+    },
+    {
+      "id": "S06-F1",
+      "publisher": "US Food and Drug Administration",
+      "title": "Food Loss and Waste | FDA",
+      "url": "https://www.fda.gov/food/consumers/food-loss-and-waste",
+      "accessed": "2026-12-19",
+      "published": null,
+      "type": "official",
+      "excerpt": "In the United States, food waste is estimated at between 30–40 percent of the food supply.",
+      "excerpt_words": 16,
+      "page_sha256": "c977982f49dac4c119afb7c78ea8fa06f8cc4d4c101dd0ecc190bf857336da85",
+      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)",
+      "caveat": "Share of the whole US food supply; not restaurant-specific."
     }
   ]
 }
