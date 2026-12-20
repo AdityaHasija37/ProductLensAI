@@ -320,6 +320,19 @@ class WebSafetyTests(unittest.TestCase):
         self.assertEqual(code, 403)
         self.assertEqual(json.loads(f.read_text())["status"], "paused_gate1")
 
+    def test_W30_public_server_rate_limits_by_forwarded_address(self):
+        srv = Server(self.root, public=True)
+        try:
+            for _ in range(10):
+                self.assertEqual(srv.post("/api/runs", {"scenario": "S01"}, headers={"X-Forwarded-For": "1.2.3.4, 198.51.100.7"})[0], 201)
+            self.assertEqual(srv.post("/api/runs", {"scenario": "S01"}, headers={"X-Forwarded-For": "198.51.100.7"})[0], 429)
+            self.assertEqual(srv.post("/api/runs", {"scenario": "S01"}, headers={"X-Forwarded-For": "198.51.100.8"})[0], 201)
+            code, body, _ = srv.post("/api/runs", {"scenario": "S01", "mode": "live"}, headers={"X-Forwarded-For": "198.51.100.9"})
+            self.assertEqual(code, 403, "public mode never runs live")
+            self.assertEqual(srv.get("/api/runs", headers={"Host": "demo.example"})[1], [], "any host, runs not listed")
+        finally:
+            srv.close()
+
     def test_W27_web_layer_never_writes_run_files_itself(self):
         src = (REPO / "productlens_web" / "backend.py").read_text() + (REPO / "productlens_web" / "server.py").read_text()
         for banned in ("write_text", "write_bytes", "open(", "os.replace", "shutil"):

@@ -98,6 +98,8 @@ class Backend:
             return [], ""
         if mode != "live":
             raise WebError("mode must be mock or live")
+        if self.public:
+            raise WebError("live mode is not available in the public demo; it runs only on your own machine", 403)
         if not self.allow_live:
             raise WebError("live mode is disabled on this server (start it locally with --allow-live)", 403)
         if not need_confirm:

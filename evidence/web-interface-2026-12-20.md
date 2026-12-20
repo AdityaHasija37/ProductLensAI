@@ -33,20 +33,21 @@ A presentation layer, standard library only (`http.server`), with one HTML page,
 | Host header | localhost names only | Blocks DNS-rebinding pages. Public mode accepts any host |
 | POST body | JSON only | A cross-site form cannot send JSON without a CORS preflight, which the server never grants (W23) |
 | Page headers | CSP `script-src 'self'`, `X-Frame-Options: DENY`, `nosniff`, `no-referrer` | W26 |
-| Public demo | mock only, runs not listed | At most 300 stored runs, and 10 new runs per visitor address per 10 minutes. Behind a proxy every visitor may share one address |
+| Public demo | mock only, runs not listed | At most 300 stored runs, and 10 new runs per visitor address per 10 minutes. The address is the last `X-Forwarded-For` entry, an assumption, since Render does not document the header |
 
 ## What ran (by Claude Code, 2026-12-20)
 In a scratch copy of the working tree, so no run touched the repository's `runs/` or `out/`:
 ```bash
 python3 -m unittest discover -s web_tests -t .
 ```
-Observed: `Ran 22 tests` and `OK`, on Python 3.13.3 and on Python 3.9.6.
+Observed: `Ran 23 tests` and `OK`, on Python 3.13.3 and on Python 3.9.6.
 
-The 22 tests (W01–W29, numbered with gaps) cover:
+The 23 tests (W01–W30, numbered with gaps) cover:
 - the full mock run through both gates, with the export checked and `verify` passing;
 - the wrong hash, refusal and deferral paths, refusing at Gate 2, and the F3 downgrade;
 - run listing and partial runs;
 - live mode refused when not enabled, and public mode staying mock-only;
+- the public server's rate limit by forwarded address, with live refused and no runs listed (W30);
 - the typed live confirmation, decisions on live runs refused by a mock-only server (W29), JSON-only POSTs, the Host check, id and path validation, and the page headers;
 - the landing page's links and assets;
 - the rule that the web layer writes no files (W27).
@@ -87,7 +88,7 @@ The test operator name was "Claude Code (web test)". These were Claude Code's te
 
 ## What did not run
 - **No live run through the web interface.** Live mode in the browser was tested only up to the confirmation check (W22). No model call was made.
-- **No public deployment.** `--public` mode exists and is tested, but nothing is hosted. Deploying needs Aditya's approval and an account with a hosting provider.
+- **No public deployment.** `--public` mode exists and is tested, and a Render Blueprint is prepared ([DEPLOY.md](../DEPLOY.md)), but nothing is hosted. Deploying needs Aditya's approval and his own Render account. The exact start command, `PORT=8790 python3 -m productlens_web --public`, was run locally in the scratch copy: landing page and health check 200, live refused, a mock run through both gates `succeeded` with `verify` passing, and an empty run list.
 - **Not checked:** use by Aditya or by anyone other than Claude Code; a stranger run on the web interface; screen-reader testing or a formal accessibility audit; load testing; browsers other than the in-app one.
 
 ## Limits that stay as they were

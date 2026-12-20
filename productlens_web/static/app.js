@@ -453,7 +453,8 @@ function gatePanel(v, readOnly) {
       </div>
       ${blocked ? '<div class="alert a-bad"><b>Approval is not available</b>There is an unresolved critical issue or an incomplete section.</div>' : ""}
       <div class="grid g2">
-        <div class="field"><label for="g-op">Your name (recorded with this decision)</label><input type="text" id="g-op" name="operator" required></div>
+        <div class="field"><label for="g-op">Your name (recorded with this decision)</label><input type="text" id="g-op" name="operator" required>
+          ${S.config.public ? '<span class="hint">Public demo: any name will do, and anyone with this run\'s link can see it. Do not enter personal information.</span>' : ""}</div>
         <div class="field"><label for="g-reason">Reason <span class="muted" id="reason-need">(optional)</span></label><textarea id="g-reason" name="reason" rows="2"></textarea>
           <span class="hint">${g === 2 && openIssues.length ? "Required to refuse, or to approve with the open evaluator findings listed above." : "Required to refuse."}</span></div>
       </div>

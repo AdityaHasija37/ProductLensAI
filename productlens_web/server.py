@@ -38,6 +38,15 @@ def make_handler(backend, allowed_hosts=None):
             host = raw[:raw.index("]") + 1] if raw.startswith("[") and "]" in raw else raw.split(":")[0]
             return host in LOCAL_HOSTS or host in allowed
 
+        def _client(self):
+            """Visitor address for the public demo's rate limit. Behind a hosting proxy the socket address is the
+            proxy's, so use the last X-Forwarded-For entry (the one the proxy itself appended). An assumption:
+            Render does not document this header's format. Local mode ignores the header."""
+            xff = self.headers.get("X-Forwarded-For") if backend.public else None
+            if xff:
+                return xff.split(",")[-1].strip()[:64]
+            return self.client_address[0]
+
         def _send(self, status, body, ctype="application/json; charset=utf-8", extra=None):
             data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False, default=str).encode("utf-8")
             self.send_response(status)
@@ -109,7 +118,7 @@ def make_handler(backend, allowed_hosts=None):
                 body = self._body()
                 return self._send(201, b.start_run(body.get("scenario"), body.get("mode", "mock"),
                                                    body.get("plant") or None, body.get("live_confirm"),
-                                                   client=self.client_address[0]))
+                                                   client=self._client()))
             if len(p) >= 2 and p[0] == "runs":
                 rid = p[1]
                 if method == "GET" and len(p) == 2:

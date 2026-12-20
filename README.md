@@ -78,8 +78,8 @@ and every mock screen and export is labelled **MOCK**.
 | `python3 -m productlens_web` | Local, mock only, http://127.0.0.1:8765/ |
 | `--port 8800` | Another port |
 | `--allow-live` | Also allow live runs, local only. The page asks for the same typed `yes` and name as the terminal |
-| `--public` | Mock-only demo mode for hosting: binds 0.0.0.0, never allows live runs, does not list runs, and caps new runs. **Not deployed** |
-| `python3 -m unittest discover -s web_tests -t .` | The interface's 22 integration tests (separate from the 67 backend tests) |
+| `--public` | Mock-only demo mode for hosting: binds 0.0.0.0 on `$PORT` (default 10000), never allows live runs, does not list runs, and caps new runs. A Render configuration is prepared ([DEPLOY.md](DEPLOY.md), [render.yaml](render.yaml)). **Not deployed** |
+| `python3 -m unittest discover -s web_tests -t .` | The interface's 23 integration tests (separate from the 67 backend tests) |
 
 What ran, what did not, and the interface's own limits: [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
 
@@ -137,10 +137,11 @@ Code's own tools switched off (`--tools ""`).
 | `evidence/` | Commands and observed results, labelled by who ran them and what kind of evidence they are |
 | `proposal/` | Claude Code's original build proposal |
 | `productlens_web/` | The web interface (added 2026-12-20, after the evaluation): a presentation layer that drives the unchanged CLI |
-| `web_tests/` | 22 integration tests for the web interface, separate from `tests/` |
+| `web_tests/` | 23 integration tests for the web interface, separate from `tests/` |
+| `DEPLOY.md`, `render.yaml` | A prepared, not deployed, mock-only public demo on Render |
 
 ## What ran and what did not (as of 2026-12-20)
-**Web interface (added after the evaluation, by Claude Code, 2026-12-20):** 22 integration tests pass, and Claude Code walked through the whole journey in a browser in mock mode. No live run has gone through it, it is not deployed, and Aditya has not yet used it. See [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
+**Web interface (added after the evaluation, by Claude Code, 2026-12-20):** 23 integration tests pass, and Claude Code walked through the whole journey in a browser in mock mode. No live run has gone through it, it is not deployed, and Aditya has not yet used it. See [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
 
 **Ran (by Claude Code, during development):**
 - **67 tests, all passing** (`python3 -m unittest discover -s tests -t .`):

@@ -139,11 +139,11 @@ The interface is a separate package, `productlens_web/`, standard library only:
 
 Between model calls, the page shows progress from `events.jsonl`. The CLI itself still prints nothing during a call.
 
-Integration tests (22, separate from the 67 backend tests):
+Integration tests (23, separate from the 67 backend tests):
 ```bash
 python3 -m unittest discover -s web_tests -t .
 ```
-Observed by Claude Code, 2026-12-20: `Ran 22 tests`, `OK`.
+Observed by Claude Code, 2026-12-20: `Ran 23 tests`, `OK`.
 
 **Not checked:**
 - no live run through the interface;
