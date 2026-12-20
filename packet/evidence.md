@@ -93,4 +93,11 @@ Full threshold table, rates and limits: [evaluation results](../evidence/evaluat
 - **Gate 2 binding of the whole export.** The Gate 2 hash does not cover exported sources and caveats, and a model can forge a "[supported]" line. Both were shown with the mock model ([reviewer report](../evidence/audit/reviewer-report.md), findings 2 and 4).
 - **A statistically meaningful difference.** A versus C differ by one or two claims, and the actionability sign test gives p ≈ 0.38.
 
+## E. Web interface, added after the evaluation (Claude Code, 2026-12-20)
+Not part of the evaluation above. Its evidence is recorded separately, by the same four kinds, in [evidence/web-interface-2026-12-20.md](../evidence/web-interface-2026-12-20.md).
+- **Code inspection:** every action goes through the CLI (`run --no-prompt`, `gate --seen`, `verify`), and test W27 checks that `backend.py` and `server.py` contain no file-writing calls (a source check, not a runtime one).
+- **Fixture output:** 23 web integration tests (`python3 -m unittest discover -s web_tests -t .`) and mock runs through both gates, locally and on the hosted demo (https://productlens-ai-demo.onrender.com/).
+- **Model output:** none. No live run went through the web interface.
+- **Human observation:** Aditya deployed and redeployed the hosted demo. Its behaviour was checked by Claude Code.
+
 Code defects still open: [ROADMAP.md](../ROADMAP.md).

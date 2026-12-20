@@ -59,3 +59,15 @@ spending limit is measured under `claude -p`.
 > interview round 3. "Repeated" means two refused unauthorised requests in one run, and "non-essential" is defined there
 > too ([plan.md](plan.md) §3, Part A). Spending is measured as the cost the CLI reports after each call ([plan.md](plan.md)
 > §2). Aditya did not separately confirm the summary table in section 6 in a recorded answer.
+
+> **Addendum by Claude Code, 2026-12-20, after the evaluation: the web interface.** Not in Aditya's interview answers above. Recorded so that the map covers what was added.
+> - **New surface:** an HTTP server (`productlens_web/`), bound to 127.0.0.1 by default, and a public mock-only copy at https://productlens-ai-demo.onrender.com/.
+> - **What its endpoints can do:** start a run, record a gate decision, and run `verify`. Each one only by starting the existing CLI command, so the authority each needs (a hash-bound gate decision, a typed live confirmation) is unchanged.
+> - **What it reads:** only the files the backend writes. Its server code contains no file-writing calls (test W27, a source check).
+> - **What it never does:**
+>   - no live mode unless started locally with `--allow-live`, and never in `--public` mode;
+>   - no listing of runs in public mode;
+>   - no requests to other sites.
+> - **New risk:** anyone who can reach the server can record a decision under any typed name. On the public demo, that covers anyone who knows or guesses a run id. Only mock data is at stake ([DEPLOY.md](../DEPLOY.md), ROADMAP W2–W3).
+> - Details: [evidence/web-interface-2026-12-20.md](../evidence/web-interface-2026-12-20.md).
+

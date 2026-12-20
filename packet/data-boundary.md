@@ -60,3 +60,18 @@ Individual customer and reviewer names, usernames, contact information and other
 - Whether `claude -p` loads the user's or project's `CLAUDE.md`, settings or MCP servers in live mode.
 - ProductLens passes `--tools ""` and checks only the prompt it builds itself. Anything the CLI adds from local configuration is outside that check.
 - This is recorded as not checked, not assumed safe.
+
+## 7. Addition after the evaluation: the web interface (Claude Code, 2026-12-20)
+Not in Aditya's interview answers. Recorded so that the boundary covers the hosted demo.
+
+| Item | Label | Where it goes | Retention and deletion |
+|---|---|---|---|
+| Local web interface (`python3 -m productlens_web`) | as for the CLI | Reads and writes the same `runs/` and `out/` on this machine. Binds 127.0.0.1 | as for the CLI |
+| Hosted demo (https://productlens-ai-demo.onrender.com/) | **public** code; **synthetic** mock output | Render (hosting) and Cloudflare (in front of it). No key, no Claude login, no evaluation runs; only what is in the GitHub repository | Runs are lost whenever the free service restarts, redeploys or spins down. Deleted by deleting the service ([DEPLOY.md](../DEPLOY.md)) |
+| Names and reasons typed by visitors at the demo's gates | **personal** if a visitor types a real name, otherwise **unknown** | Stored in that run's files on Render; visible to anyone with the run's link | As above. The page asks visitors not to enter personal information |
+| Visitor IP addresses | **personal** | Held in the demo server's memory for 10 minutes for the rate limit, never written to disk. Render and Cloudflare also see request metadata under their own policies, which were not reviewed | Memory: 10 minutes or until restart. Their logs: not checked |
+
+**Not checked:**
+- Render's and Cloudflare's own retention of request logs;
+- any privacy notice for visitors to the hosted demo, which has none.
+

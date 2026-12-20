@@ -35,3 +35,10 @@ I want explicit human confirmation in the following situations:
 - Resuming a deferred run: Requires confirmation of the saved state, remaining budget and validity of previous approvals. Expired or invalid approvals must be obtained again.
 - Changing the budget: The system must never increase its own budget. Any increase requires a documented human decision and a newly approved plan. A run that exhausts its original budget should remain recorded as such, particularly during evaluation.
 I do not want an excessive number of approval prompts during normal execution. Human intervention should be required when authority, spending, scope or the integrity of the final output changes.
+
+> **Addendum by Claude Code, 2026-12-20, after the evaluation:** the web interface records Gate 1 and Gate 2 decisions through the CLI's own `gate --seen <sha256>` command.
+> - It shows the exact gate text that the hash covers, so the binding, expiry and reason rules above apply unchanged.
+> - On a mock-only server, the gates of live runs are shown read-only, and decisions on them are refused (test W29).
+> - The hash covers the gate text, not the page layout.
+> - Details: [evidence/web-interface-2026-12-20.md](../evidence/web-interface-2026-12-20.md).
+
