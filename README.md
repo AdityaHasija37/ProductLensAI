@@ -17,8 +17,9 @@ It never makes the build/no-build decision. That stays with the PM.
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
-> controlled failures, the live planted-failure suite, and the development and held-out A vs C runs (results below).
-> **Blind grading has not been done yet**, so no quality comparison of A and C exists yet. It will be added only once it does.
+> controlled failures, the live planted-failure suite, and the development and held-out A vs C runs, and has blind-graded
+> all 20 briefs. **C met every safety threshold but did not meet the actionability threshold, and did not show a
+> meaningful quality gain over A** (results below).
 
 ---
 
@@ -147,13 +148,22 @@ Code's own tools switched off (`--tools ""`).
   read as statistics (5 accurate claims downgraded across both splits). See
   [evidence/ab-held-out-2026-12-20.md](evidence/ab-held-out-2026-12-20.md) (blind-safe).
 
+- **blind-graded A vs C results** (graded by Aditya; key committed only after the grades, the failure cases and the
+  analysis script, so the grading and the analysis were fixed before anyone saw the key). All 20: unsupported claims presented as supported
+  A 2, C 1 (50% reduction, but that is **one claim**; held out 1 vs 1 = 0%); useful supported claims A 40, C 38
+  (held-out retention 94.1%); actionability A 3.2, C 3.5 (**bar 4.0: not met**); risk relevance A 4.4, C 4.6;
+  reference-fact coverage A 93.2%, C 88.6% (C at or above 80% in 6 of 10 scenarios). C cost 5.4× and used 9.3× the calls;
+  3 of 10 C runs stopped `partial`. All safety thresholds met. By the plan's own rule, the extra complexity is
+  not justified for research quality under these conditions. Five held-out failure cases (3 from A, 2 from C) have
+  root causes in [eval/FAILURE-CASES.md](eval/FAILURE-CASES.md). See
+  [evidence/evaluation-results-2026-12-20.md](evidence/evaluation-results-2026-12-20.md).
+
 - **prompts and configuration frozen** (2026-12-20, before any held-out run): `eval/PROMPT-CONFIG-FREEZE.json`, checked
   with `shasum -a 256 -c eval/PROMPT-CONFIG-FREEZE.sha256`; tag `prompts-config-freeze-2026-12-20`.
 
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
 **Not yet done:**
-- blind grading;
 - the stranger run.
 
 ## Limits (from [packet/plan.md](packet/plan.md) §11)

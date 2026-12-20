@@ -1,6 +1,6 @@
 # Submission checklist (INFO 7375 final project, due Sun 2026-12-20, 11:59 pm ET)
 
-Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 points: implementation and explanation 150, FRICTIONAL 25, GitHub posting 25, relative quartile 50). Updated 2026-12-20 (early morning ET), after the blind packet was prepared. **Aditya** marks work that must be his own words, actions or decisions. Times are estimates.
+Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 points: implementation and explanation 150, FRICTIONAL 25, GitHub posting 25, relative quartile 50). Updated 2026-12-20, after unblinding and the evaluation write-up (`evidence/evaluation-results-2026-12-20.md`). **Aditya** marks work that must be his own words, actions or decisions. Times are estimates.
 
 ---
 
@@ -8,10 +8,10 @@ Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 po
 
 | # | Item | Rubric line | Owner | Est. |
 |---|---|---|---|---|
-| 1 | [ ] **Blind grading** of all 20 briefs in `eval/blind/grades.csv`, using `eval/GRADING-GUIDE.md`. No blanks, nothing excluded | Evaluation (30) | **Aditya** | 2–3 h |
-| 2 | [ ] **At least 5 failure cases** from held-out briefs in `eval/FAILURE-CASES.md` | Evaluation: "at least five deliberate failure cases" | **Aditya** | in 1 |
-| 3 | [ ] Commit the completed grades **before** unblinding; then Aditya runs `score`; then commit the key, checked against its hash `4a11ff37…` | Evaluation; honesty | Claude Code / **Aditya** (runs `score`) | 10 min |
-| 4 | [ ] Results against `packet/plan.md` §10, unchanged: held-out and all-20 views; partial runs reported; fill in the after-unblinding failure-case fields from the logs | Evaluation: "claims no stronger than the evidence" | Claude Code drafts, **Aditya** checks | 45 min |
+| 1 | [x] **Blind grading** of all 20 briefs in `eval/blind/grades.csv`, using `eval/GRADING-GUIDE.md`. No blanks, nothing excluded | Evaluation (30) | **Aditya** | 2–3 h |
+| 2 | [x] **At least 5 failure cases** from held-out briefs in `eval/FAILURE-CASES.md` | Evaluation: "at least five deliberate failure cases" | **Aditya** | in 1 |
+| 3 | [x] Commit the completed grades **before** unblinding; then Aditya runs `score`; then commit the key, checked against its hash `4a11ff37…` | Evaluation; honesty | Claude Code / **Aditya** (runs `score`) | 10 min |
+| 4 | [x] Results against `packet/plan.md` §10, unchanged: held-out and all-20 views; partial runs reported; fill in the after-unblinding failure-case fields from the logs | Evaluation: "claims no stronger than the evidence" | Claude Code drafts, **Aditya** checks | 45 min |
 | 5 | [ ] **Audit predictions**, written *before* the review | Controlled failure and audit (20) | **Aditya** | 15 min |
 | 6 | [ ] Independent review by a fresh reviewer subagent that is not given those predictions | same | Claude Code | 30 min |
 | 7 | [ ] **Judge each finding** (genuine or false positive) and write the **Gap Account** (what a reviewer of that kind could never reach) | same | **Aditya** | 30–45 min |
@@ -62,8 +62,9 @@ Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 po
 - [x] Held-out A vs C, 8/8 runs recorded: `evidence/ab-held-out-2026-12-20.md`
 - [x] Blind packet prepared, 20/20 briefs including the 3 partial runs: `evidence/blind-packet-2026-12-20.md`
 - [x] Grading rules confirmed by Aditya (2026-12-20): `eval/GRADING-GUIDE.md`
+- [x] Blind grading by Aditya, failure cases (3 A, 2 C) with root causes, unblinded results against every threshold: `evidence/evaluation-results-2026-12-20.md`. Actionability **not met** (C 3.5 against 4.0); per-scenario coverage not met (6/10); unsupported-claim reduction met as written (2 → 1), but 0% on held out
 
 **Repository documents**
 - [x] `DECISIONS.md` kept current; `SOURCES.md` corpus credits and licences; `README.md` kept current
 
-**Do not open before grading is finished:** `eval/blind/.key.json`, `eval/results/ab-*-live.json`, `evidence/ab-development/`, `evidence/ab-held-out/`, `runs/`.
+Grading is finished and unblinded, so every file may now be opened.
