@@ -28,7 +28,7 @@ Each item gives the finding number from [evidence/audit/reviewer-report.md](evid
 Added as a presentation layer over the frozen backend ([evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md)). Not yet done:
 - **W1 Custom intake.** Let a PM enter their own product, feature and objective, with a source-approval and licence step before Gate 1. Today the 10 reviewed scenarios fix all three.
 - **W2 Real accountability at the gates.** Sign-in, so the recorded operator is an authenticated person rather than a typed name.
-- **W3 Public demo hardening.** On the live site the `X-Forwarded-For` limit was bypassable. The fix reads `CF-Connecting-IP` and needs confirming on the site after redeploy. Still to add: clean-up of old runs, so the 300-run cap cannot lock the demo until it restarts.
+- **W3 Public demo hardening.** The per-visitor limit now reads `CF-Connecting-IP`, confirmed on the live site on 2026-12-20. Still to do: clean-up of old runs, so the 300-run cap cannot lock the demo until it restarts; unguessable run links; and a limit that does not group everyone behind one shared address.
 - **W4 Evaluate the interface itself.** A stranger run and a usability test on the web journey, an accessibility audit, and a check that live runs behave as in the CLI.
 - **Live mode publicly:** Aditya decided not to expose live execution publicly "until the relevant audit vulnerabilities have been addressed". Which ones count is his call; Claude Code's suggestion is R1–R4 and R8.
 

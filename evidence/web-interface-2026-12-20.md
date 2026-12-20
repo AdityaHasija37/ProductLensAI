@@ -128,10 +128,23 @@ The interface does not fix any documented limitation; see [ROADMAP.md](../ROADMA
   - runs are not listed, live mode is disabled, and the About page says live runs are impossible in the public demo;
   - at 375 px there is no horizontal overflow on any page, and the menu opens and closes.
 
-**Failed, then fixed in code (not yet on the site):**
+**Failed on 27ebb28, then fixed (647b9b2):**
 - **The per-visitor rate limit did not hold on Render.** Twelve run starts with different `X-Forwarded-For` values all returned 201. So the last entry of that header is set by the client, not appended by Render, as DEPLOY.md had warned was unverified.
 - **The fix:** read Cloudflare's `CF-Connecting-IP` (then `True-Client-IP`) first, with W30 extended to cover it.
-- **Status:** the fix and a landing-page wording change ("Runs offline" became "Mock mode: …", plus a footer link to the hosted demo) need a manual redeploy before they are live.
-- **Effect until then:** the 300-run cap still bounds the disk, but one visitor could reach it and keep the demo "full" until Render restarts it.
+- **Status:** live since Aditya's redeploy of 647b9b2; confirmed on the site (below).
+
+**After Aditya's redeploy of 647b9b2 (checked by Claude Code at about 22:45–22:48 UTC):**
+- **Same files:** `/` matches 647b9b2 byte for byte (`/app.css` and `/app.js` were unchanged by that commit). The page now says "Mock mode" rather than "Runs offline" and links the hosted demo.
+- **Rate limit, checked through the public endpoint:**
+  - a request carrying a client-supplied `CF-Connecting-IP` is rejected by Cloudflare itself (HTTP 403, "error code: 1000");
+  - requests faking `True-Client-IP` and `X-Forwarded-For`, with a different value on every request, were still counted as one visitor: runs 4–10 from Claude Code's address returned 201 and the 11th returned 429 ("too many new runs from this address");
+  - a plain request then also returned 429. **The vulnerability is resolved on the live site.**
+- **Final smoke test:**
+  - all six routes returned 200, `public: true`, `allow_live: false`, and no runs listed;
+  - an S03 mock run passed both gates: 12 claims, 9 supported, all verified, every quote in its source, mode `mock`, $0;
+  - it `succeeded`, with "export matches the Gate 2 approval"; both exports returned 200, and the Markdown carries "MOCK: not a model output";
+  - a gate decision on the finished run was refused by the CLI ("run is succeeded, not waiting at Gate 1");
+  - live refusal was checked on the site before the redeploy. `backend.py`, which refuses live mode, is unchanged between 27ebb28 and 647b9b2.
+- **Remaining hosting limitations** are listed in [DEPLOY.md](../DEPLOY.md#hosting-limitations-that-remain-not-fixed-development-is-frozen).
 
 **Left on the site:** about 20 mock test runs from these checks. The free tier's filesystem is wiped when the service restarts or spins down.
