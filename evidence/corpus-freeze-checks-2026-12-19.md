@@ -53,3 +53,5 @@ Run by Claude Code on 2026-12-19 (ET). Aditya has not re-run these himself.
 **Counts at freeze:** 10 scenarios, 44 sources, 44 reference facts, 67 tests, 12 mutations. The corpus went from 43 sources (12-17) to 44: 18 removed, 19 added.
 
 **Freeze:** `corpus/FREEZE.json`, `frozen_at` 2026-12-20T03:44:32+00:00 (10:44 pm ET, 2026-12-19). It holds the SHA-256 of 15 files: the 10 `sources.json` files, `REFERENCE-FACTS.md`, the split, the plan, the pre-mortem and the contract. The verifier fails if any of them changes.
+
+**Freeze commit:** `2913ebf12f8e5be11cbda47d4151bc4ed6e16da6` (tag `corpus-freeze-2026-12-19`).
