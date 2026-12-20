@@ -32,6 +32,18 @@ Added as a presentation layer over the frozen backend ([evidence/web-interface-2
 - **W4 Evaluate the interface itself.** A stranger run and a usability test on the web journey, an accessibility audit, and a check that live runs behave as in the CLI.
 - **Live mode publicly:** Aditya decided not to expose live execution publicly "until the relevant audit vulnerabilities have been addressed". Which ones count is his call; Claude Code's suggestion is R1–R4 and R8.
 
+## From the stranger run (2026-12-20)
+Found by an outside tester, and confirmed by Claude Code in a scratch copy ([STRANGER-RUN.md](STRANGER-RUN.md)). The README now documents each one and its workaround.
+
+| # | Defect | Proposed fix | Test to add first |
+|---|---|---|---|
+| S1 | When input ends at a gate prompt (Ctrl-D, or piped input running out), the CLI stops with a Python `EOFError` traceback. | Catch end of input in `prompt_gate`, treat it as a deferral (no decision recorded), and print how to resume. | Gate prompt with input that ends after the choice: the run is `paused_gate1` and no decision is recorded. |
+| S2 | A run interrupted at a gate is left `running`, and `resume` refuses it. The frozen code cannot recover it. Related to R4. | Write the paused status before prompting, or mark a `running` run whose process has gone as interrupted and resumable at its last completed step. | Kill a run at Gate 1, then `resume` it and reach Gate 1 again with the same hash. |
+| S3 | `brief.html` leaves out each experiment's method and cohort, and the list of all approved sources (S01-G1, which argues against one page, appears only in `brief.md`). `packet/gates.md` requires both exports to reflect the approved content. Related to R3. | Render both exports from one structure, and include the full sources list in the HTML. | Every experiment field and every approved source in `brief.md` also appears in `brief.html`. |
+| S4 | The mock fixtures reuse the same three quotes in Market, Customer and Risk, which a first-time reader takes for a bug. | Give each section its own fixture quotes from the scenario's sources, still verified by the same code check. | No supported claim's quote repeats across sections in a mock brief. |
+| S5 | Mock runs show `$0.0000/$1.0 reported cost`, though the cost cap applies only to live runs. | Show "no cost (mock)" in mock mode, and the cap only in live mode. | A mock gate and brief contain no dollar cap. |
+| S6 | Never run on Windows. The README's Windows commands are untested. | Run the tests and one mock run on Windows, or add a Windows CI job. | The 67 tests and the 23 web tests pass on Windows. |
+
 ## Evaluation work, if the project continues
 - **Held-out plants:** paraphrased, model-generated planted errors on held-out scenarios, with an evaluator prompt that does not name them (finding 8).
 - **A second grader:** a grader who did not build the system, with briefs normalised in length and id style to reduce separability. Record a note for every unsupported judgement (finding 6).

@@ -41,7 +41,7 @@ See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why
 ---
 
 ## Quick start (offline, no account needed)
-Needs **Python 3.11+** (tested on 3.13). Nothing to install: standard library only. The same files are in the course
+Needs **Python 3.11+** (tested on 3.13 on macOS; the stranger run used 3.12 on Linux). Nothing to install: standard library only. The same files are in the course
 repository folder `fall-2026/aditya-h/final-project/`; to use that copy, `cd` into it instead of cloning.
 ```bash
 git clone https://github.com/AdityaHasija37/ProductLensAI.git
@@ -55,9 +55,52 @@ python3 -m unittest discover -s tests -t .
 ```bash
 python3 -m productlens run S01
 ```
-The run stops at Gate 1 and again at Gate 2. At each one, type `a` (approve), `r` (refuse) or `d` (defer), then your
-name. The approved brief is written to `out/<run-id>/brief.md` and `brief.html`. Mock mode is the default, and every
-mock output is stamped **MOCK: not a model output**.
+The run stops at Gate 1 and again at Gate 2. Mock mode is the default, and every mock output is stamped **MOCK: not a
+model output**. 67 tests should pass. The web interface has its own tests (see below).
+
+**What a gate asks.** Each gate prints the full text you are deciding on and its SHA-256, then asks three questions.
+Gate 1 (the research plan) looks like this:
+```text
+sha256 of what you just saw: <64 hex characters, different for every run>
+[a]pprove  [r]efuse  [d]efer > a
+Your name (recorded with this decision) > Your Name
+Reason (optional) >
+```
+Gate 2 (the brief) asks the same three questions. The reason is **required** when you refuse, and when you approve a
+Gate 2 brief that lists open issues. Press Return to leave an optional reason blank. Whatever name you type is recorded
+as the operator; it is not checked against anything.
+
+| Choice | What happens |
+|---|---|
+| `a` approve | Gate 1: research starts. Gate 2: the brief is written to `out/<run-id>/brief.md` and `brief.html`. An approval is bound to the hash you were shown and expires after 24 hours |
+| `r` refuse | The run ends (`REFUSED_GATE1` or `REFUSED_GATE2`) with your reason. Nothing is exported |
+| `d` defer | The run pauses with nothing exported and no further model calls. It prints `resume with: python3 -m productlens resume <run-id>`; resuming shows the gate again |
+
+**Open and check the brief.** Open the HTML in a browser, or use `open out/<run-id>/brief.html` on macOS,
+`xdg-open out/<run-id>/brief.html` on Linux, or `start out\<run-id>\brief.html` on Windows. Then check the export:
+```bash
+python3 -m productlens verify <run-id>
+```
+It should print `export matches the Gate 2 approval`.
+
+**Things that look odd in mock mode, and are expected:**
+- **Repeated findings.** The mock fixtures reuse the same three quotes in Market, Customer and Risk (M1 = C1 = K1). They
+  show how the workflow behaves; they are not research.
+- **The `$1.0` budget.** `$0.0000/$1.0 reported cost` shows the live-run cost cap. Mock runs never spend anything.
+- **HTML and Markdown differ.** `brief.html` leaves out each experiment's method and cohort, and the list of all approved
+  sources. Use `brief.md` for the full record ([ROADMAP](ROADMAP.md) S3).
+
+**Troubleshooting:**
+- **`EOFError` at a gate.** The input ended (Ctrl-D, or piped input that ran out) before the gate questions were
+  answered. Answer all three questions at each gate.
+- **A run stuck in `running` that `resume` refuses.** This happens after an `EOFError` or an interrupted run. The frozen
+  code cannot resume it ([ROADMAP](ROADMAP.md) S2). Start a new run; the stuck one does nothing and you can delete its
+  folder under `runs/`.
+- **Git reports an SSL certificate problem when cloning.** This comes from your machine's certificate setup. Point Git
+  at your system's certificate bundle (`git config --global http.sslCAInfo <path-to-bundle>`), or download the ZIP from
+  GitHub. Do not turn off certificate checks.
+- **Windows (not tested on Windows).** Use `py` instead of `python3`, for example
+  `py -m unittest discover -s tests -t .` and `py -m productlens run S01`, and backslashes in paths.
 
 ## Web interface (added 2026-12-20, after the evaluation)
 A browser interface over the same backend. **The evaluation results in this repository were measured on the CLI before
@@ -144,6 +187,10 @@ Code's own tools switched off (`--tools ""`).
 
 ## What ran and what did not (as of 2026-12-20)
 **Web interface (added after the evaluation, by Claude Code, 2026-12-20):** 23 integration tests pass, and Claude Code walked through the whole journey in a browser in mock mode. Aditya deployed the mock-only demo on Render (https://productlens-ai-demo.onrender.com/), and Claude Code checked it on the live site. No live run has gone through the interface. See [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
+
+**Stranger run (2026-12-20):** an outside tester cloned the repository on Linux (Python 3.12), passed the 67 backend
+tests and the web tests, ran S01 through both gates and checked the export. What they hit and what changed:
+[STRANGER-RUN.md](STRANGER-RUN.md).
 
 **Ran (by Claude Code, during development):**
 - **67 tests, all passing** (`python3 -m unittest discover -s tests -t .`):
