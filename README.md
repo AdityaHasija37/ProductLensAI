@@ -17,8 +17,8 @@ It never makes the build/no-build decision. That stays with the PM.
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
-> controlled failures and the live planted-failure suite (results below). **The live A vs C evaluation and blind
-> grading have not been run yet.** Their results will be added here only once they exist.
+> controlled failures, the live planted-failure suite and the development A vs C runs (results below). **The held-out
+> A vs C runs and blind grading have not been run yet.** Their results will be added here only once they exist.
 
 ---
 
@@ -131,10 +131,18 @@ Code's own tools switched off (`--tools ""`).
   faults, one model family, one run, and for code faults the evaluator partly relied on the code's flags. See
   [evidence/live-suite-2026-12-20.md](evidence/live-suite-2026-12-20.md).
 
+- **the development A vs C runs** (run by Aditya, 2026-12-20 UTC; S01, S02, S03, S05, S07, S08; one batch Gate 1
+  approval bound to sha256 `9fd1a91f…`). All 12 runs finished in a recorded state: 6 A, and 6 C, of which 5 reached
+  Gate 2 and 1 stopped as `partial` on an unresolved critical issue after the revision limit (the stop rule working).
+  63 calls, $0.1505. No fabricated quote reached a C brief, and no budget was exhausted. No blocking problem was found.
+  Two non-blocking limits were recorded: digits in document identifiers are read as statistics (2 accurate claims
+  downgraded), and claim ids are reused across sections. Quality comparisons wait for blind grading. See
+  [evidence/ab-development-2026-12-20.md](evidence/ab-development-2026-12-20.md) (blind-safe summary).
+
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
 **Not yet run:**
-- the live A vs C evaluation;
+- the held-out A vs C runs;
 - blind grading;
 - the stranger run.
 

@@ -1,6 +1,6 @@
 # Submission checklist (INFO 7375 final project, due 2026-12-20, 11:59 pm ET)
 
-Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the project. Updated 2026-12-20 UTC (evening of 2026-12-19 ET), after the live suite. "Aditya" means the item must be his own work or decision.
+Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the project. Updated 2026-12-20 UTC (evening of 2026-12-19 ET), after the development A vs C runs. "Aditya" means the item must be his own work or decision.
 
 ## Built system (rubric: loop, tools, state, stop condition, human gate)
 
@@ -17,7 +17,7 @@ Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the pro
 - [x] Live F9 controlled failure: `evidence/live-f9-2026-12-20.md`
 - [x] Live F3 controlled failure: `evidence/live-f3-2026-12-20.md`; combined in `evidence/controlled-failures.md`
 - [x] Live planted-failure suite (F1–F9 plus clean controls), run by Aditya: code 24/36, evaluator 36/36 (checked by wording), 0/4 false alarms for each; `evidence/live-suite-2026-12-20.md`
-- [ ] Development A vs C (S01, S02, S03, S05, S07, S08): run by Aditya
+- [x] Development A vs C (S01, S02, S03, S05, S07, S08), run by Aditya: 12/12 runs recorded (1 C run `partial` by the stop rule), $0.1505, no blocking problem; `evidence/ab-development-2026-12-20.md`. **Do not open the raw A vs C files before blind grading**
 - [ ] Freeze prompts and configuration, before the held-out runs
 - [ ] Held-out A vs C (S04, S06, S09, S10): run by Aditya
 - [ ] Blind grading (`blind`, then grading by Aditya, then `score`). At least 5 documented failure cases on held-out runs
