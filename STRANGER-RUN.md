@@ -10,30 +10,31 @@ Aditya Hasija · INFO 7375 final project · links: [README](README.md), [artifac
 Claude Code drafted this page from those three sources.
 
 ## Who
-- **Tester:** Aryan Singh, a Master's student in Cybersecurity at Northeastern University. They have a bachelor's degree in Electronics and Telecommunication Engineering.
-- **What they already knew:** Python, GitHub, Linux, command-line tools, cybersecurity testing and software development.
-- **Involvement:** none before this run. They did not help build ProductLens AI.
+- **Tester:** Aryan Singh, a Master's student in Cybersecurity at Northeastern University. He has a bachelor's degree in Electronics and Telecommunication Engineering.
+- **What he already knew:** Python, GitHub, Linux, command-line tools, cybersecurity testing and software development.
+- **Consent:** Aditya confirmed on 2026-12-20 that Aryan explicitly agreed to have his full name in this public repository.
+- **Involvement:** none before this run. He did not help build ProductLens AI.
 
 ## Setup
 - **Date:** 2026-12-20.
 - **Machine:** a Linux desktop with Python 3.12.16 and Git 2.56.1.
 - **Mode and cost:** offline mock mode, so the cost was $0.00.
-- **What they worked from:** the public repository and its README.
-- **Help:** no direct help from Aditya. They consulted AI tools during the run.
+- **What he worked from:** the public repository and its README.
+- **Help:** no direct help from Aditya. He consulted AI tools during the run.
 - **Duration:** one run took about five minutes; the whole session was not timed.
 
-**Which version they tested (Claude Code checked).** They reported **22** web interface tests; today's repository has **23**.
+**Which version he tested (Claude Code checked).** He reported **22** web interface tests; today's repository has **23**.
 - Commit [2341f9d](https://github.com/AdityaHasija37/ProductLensAI/commit/2341f9d) is the only commit with 22 web tests. It was pushed at 21:48:09 UTC on 2026-12-20.
-- The next commit, 27ebb28, was pushed at 22:23:16 UTC. It added the 23rd test, W30: a rate-limit test for the hosted demo, which did not exist when they cloned.
-- So they most likely cloned 2341f9d. Their 22 is the full count for that commit, not a failure or a skipped test.
+- The next commit, 27ebb28, was pushed at 22:23:16 UTC. It added the 23rd test, W30: a rate-limit test for the hosted demo, which did not exist when he cloned.
+- So he most likely cloned 2341f9d. His 22 is the full count for that commit, not a failure or a skipped test.
 - The backend, corpus and tests are identical in 2341f9d and in every later commit. The difference is only the web layer.
-- One detail does not fit: their exported run is stamped 21:48:22 UTC, 13 seconds after that push. Cloning, running both test suites and starting a run in 13 seconds is unlikely.
-- The run's timestamps come from their machine's clock, which Claude Code cannot check. A clock difference is the likeliest explanation, but it is **not checked**.
+- One detail does not fit: his exported run is stamped 21:48:22 UTC, 13 seconds after that push. Cloning, running both test suites and starting a run in 13 seconds is unlikely.
+- The run's timestamps come from his machine's clock, which Claude Code cannot check. A clock difference is the likeliest explanation, but it is **not checked**.
 
 ## What they did
 As reported in the feedback:
-1. Cloned the repository. A Git SSL certificate error came first, which they fixed by pointing Git at their environment's certificate bundle.
-2. Ran the backend tests: **67 passed**. They also ran the web interface tests: **22 passed**.
+1. Cloned the repository. A Git SSL certificate error came first, which he fixed by pointing Git at his environment's certificate bundle.
+2. Ran the backend tests: **67 passed**. He also ran the web interface tests: **22 passed**.
 3. Ran scenario S01 in mock mode and decided both gates.
 4. Got the final brief, opened the Markdown and HTML exports, and checked them with `verify`.
 
@@ -54,23 +55,23 @@ As reported in the feedback:
 **Claude Code checked that the exports are genuine.** It made a fresh mock S01 run of commit 2341f9d, approving both gates.
 - Both exports matched the tester's files exactly, apart from the run id, timestamps and hashes.
 - `verify` on that run printed "export matches the Gate 2 approval".
-- The tester's own run directory is on their machine, so its hash binding could not be checked here.
+- The tester's own run directory is on his machine, so its hash binding could not be checked here.
 
 **What the record shows about timing:**
 - Gate 1 was decided 11 seconds after the run started.
 - Gate 2 was decided 6 seconds after the brief was assembled.
-- Their feedback times "one execution", so this export may not be from their first run. That is not known.
+- His feedback times "one execution", so this export may not be from his first run. That is not known.
 - The system cannot tell how carefully a gate was read; that limit is already recorded as ROADMAP R9.
 
-**How they described the gates, in their feedback:**
+**How he described the gates, in his feedback:**
 - Gate 1 lets the user review the research objectives, permitted sources, budget and restrictions before research begins.
 - Gate 2 lets the user review the findings, supporting evidence, risks and experiments before approving the export.
 - The product decision stays with the product manager.
 
-**Their overall rating:** 8/10. They found the main workflow straightforward, and it completed successfully. In their summary, the project is well structured, easy to set up and takes a thoughtful approach to human approval. Better documentation, error handling and export consistency would make it smoother for first-time users.
+**His overall rating:** 8/10. He found the main workflow straightforward, and it completed successfully. In his summary, the project is well structured, easy to set up and takes a thoughtful approach to human approval. Better documentation, error handling and export consistency would make it smoother for first-time users.
 
 ## Where they got stuck
-Their eight points are listed in their order. Under each one, Claude Code says what it confirmed in a scratch copy and what kind of fix it needs.
+His eight points are listed in his order. Under each one, Claude Code says what it confirmed in a scratch copy and what kind of fix it needs.
 
 1. **The README did not mention the reason prompt at both gates.**
    - Confirmed. After the name, every gate asks `Reason (optional) >`, or `Reason (required) >` for a refusal, or for a Gate 2 approval with open issues.
@@ -100,10 +101,10 @@ Their eight points are listed in their order. Under each one, Claude Code says w
    - Aditya's gate design says "Both Markdown and HTML exports must accurately reflect the approved content" ([packet/gates.md](packet/gates.md)). The HTML falls short of that.
    - *Fix: code (S3); the README now tells readers to use `brief.md` for the full record.*
 8. **A Git SSL certificate error.**
-   - This came from their environment, not the project, and they fixed it with their environment's certificate bundle.
+   - This came from his environment, not the project, and he fixed it with his environment's certificate bundle.
    - *Fix: a README troubleshooting note, which does not suggest turning off certificate checks.*
 
-**They also suggested:**
+**He also suggested:**
 - full examples of both gate prompts;
 - an explanation of approve, refuse and defer;
 - troubleshooting instructions;
@@ -133,5 +134,5 @@ Their eight points are listed in their order. Under each one, Claude Code says w
 **Not checked:**
 - whether the new README wording works for a new reader, because no second stranger run was done;
 - the Windows commands, on Windows;
-- the tester's run directory and gate records, which stayed on their machine;
-- their machine's clock.
+- the tester's run directory and gate records, which stayed on his machine;
+- his machine's clock.
