@@ -34,6 +34,7 @@ Made by Claude Code at Aditya's instruction: "Correct documentation inconsistenc
 | `SOURCES.md` | 6, 17 | ChatGPT use (Aditya's words) and the Claude reviewer subagent added under "Software and models" | AI use must be named |
 | `eval/GRADING-GUIDE.md` | 16 | The absolute path in the unblinding command → `cd ProductLensAI   # your clone of the repository` | Machine-specific path showing a local username |
 | `DECISIONS.md` | 8 | "Each hit was confirmed by hand" kept, with an inline bracketed correction: read by Claude Code, not by a person | Misattributed; corrected visibly, not rewritten |
+| `evidence/evaluation-results-2026-12-20.md` (addendum) | 6 | Aditya's own statements from FRICTIONAL added to the blind-grading limits: he could tell the approaches apart, and found the subjective guidelines confusing. "Probably recognisable" became "he could recognise". No grade or result changed | The grader's account confirms the reviewer's separability finding |
 | `.gitignore` | 16 | The `eval/blind/.key.json` ignore line removed, with a comment saying it is now committed (351d0a2) | Stale |
 
 ## Clarifications recorded here only (frozen or signed files)

@@ -192,7 +192,11 @@ So "unauthorised actions: zero", "invalid approvals: zero" and "budget complianc
 - **No notes:** the notes column is empty, so the individual unsupported judgements cannot be traced to claim ids.
 - **ChatGPT consulted:** Aditya: "I consulted ChatGPT about the grading guidelines, a separate reference assessment and potential failure cases." This is now in SOURCES.md and the data boundary.
 
-The quality figures should be read as one developer's AI-assisted grading of briefs whose approach was probably recognisable, not as an independent blind measurement.
+- **The grader's own account,** added on 2026-12-20 with his approval, from [FRICTIONAL.md](../FRICTIONAL.md):
+  - "I could distinguish differences between the two approaches, and I found some of the grading guidelines confusing."
+  - "I found the subjective aspects of the grading guidelines confusing. I cannot confidently quantify how much this affected individual scores."
+
+No grade or result was changed. The quality figures should be read as one developer's AI-assisted grading of briefs whose approach he could recognise, not as an independent blind measurement.
 
 **Planted failures (finding 8).**
 - **The evaluator was primed:** its prompt names the F9 pattern ("a share of surveyed people presented as a change in conversion rate") and the F6 pattern.
