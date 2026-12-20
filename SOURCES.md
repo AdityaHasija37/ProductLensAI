@@ -179,7 +179,8 @@ The full split is in [SIGN-OFF.md §5](SIGN-OFF.md) (driver's seat) and [DECISIO
 - **Aditya's own words:**
   - the six gate documents (`packet/brief.md`, `data-boundary.md`, `action-surface-map.md`, `plan.md`, `gates.md`, `pre-mortem.md`) and `CONTRACT.md` §1–6, including the test list T01–T50, all copied word for word from his interview answers in `interview/`;
   - the audit predictions, finding judgements and Gap Account in `packet/audit-note.md`;
-  - `FRICTIONAL.md`, `STRANGER-RUN.md`, `packet/transfer-reflection.md` §2–4 and the sign-off in `SIGN-OFF.md`.
+  - `FRICTIONAL.md`, `packet/transfer-reflection.md` §2–4 and the sign-off in `SIGN-OFF.md`.
+- **`STRANGER-RUN.md`:** the observations are the tester's (Aryan Singh), as Aditya forwarded them. Claude Code drafted the page and added its own checks, each marked as such, and Aditya approved it on 2026-12-20. The tester consulted AI tools during his run.
 - **Aditya's decisions:** every threshold, the held-out split, F9, the grading rules, the corpus approvals, every live run and gate decision, the blind grades and the failure cases.
 - **Written by Claude Code (Anthropic), under Aditya's direction:**
   - all code in `productlens/`, `tests/`, `tools/` and `eval/analyze_results.py`;
