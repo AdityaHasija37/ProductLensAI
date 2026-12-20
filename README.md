@@ -116,10 +116,16 @@ Code's own tools switched off (`--tools ""`).
   (`r-20261220-035852-73a8`) was interrupted with Ctrl+C after 5 calls and is kept as an interrupted run, not a result.
   See [evidence/live-f9-2026-12-20.md](evidence/live-f9-2026-12-20.md).
 
+- **the live F3 controlled failure** (run by Aditya, 2026-12-20 UTC, `r-20261220-041452-ce50`): the number check
+  downgraded the planted claim (`number_not_in_quote:35%`), the evaluator also flagged it critical, and the revision
+  removed it. Aditya approved both gates; he did not independently detect it. 9 calls, 92.4 s, $0.0165. F9 and F3
+  compared: [evidence/controlled-failures.md](evidence/controlled-failures.md).
+
+Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
+
 **Not yet run:**
 - the live planted-failure suite;
 - the live A vs C evaluation;
-- the F3 controlled failure in live mode;
 - blind grading;
 - the stranger run.
 
@@ -146,3 +152,7 @@ Code's own tools switched off (`--tools ""`).
 - **No progress output, and Ctrl+C not recorded:** the CLI prints nothing while a model call runs (waits of up to
   ~21 s in the live F9 run), so the terminal can look stuck. Ctrl+C is not caught, so an interrupted run stays marked
   `running` and the cost of the call in flight is not recorded. Found in the live F9 run; recorded, not fixed.
+- **Claim ids can collide across sections:** in the live F3 run the revised risk section reused C1–C5, the customer
+  section's ids. Schema checks run per section, so this is not caught. Recorded, not fixed.
+- **Evaluator variability:** in both live controlled-failure runs, the second evaluation raised major issues the first
+  did not. A single evaluator pass is not a stable measure.
