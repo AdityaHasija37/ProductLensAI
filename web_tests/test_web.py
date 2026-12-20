@@ -330,6 +330,10 @@ class WebSafetyTests(unittest.TestCase):
             code, body, _ = srv.post("/api/runs", {"scenario": "S01", "mode": "live"}, headers={"X-Forwarded-For": "198.51.100.9"})
             self.assertEqual(code, 403, "public mode never runs live")
             self.assertEqual(srv.get("/api/runs", headers={"Host": "demo.example"})[1], [], "any host, runs not listed")
+            # Behind Cloudflare, CF-Connecting-IP wins over a spoofed X-Forwarded-For
+            for i in range(10):
+                self.assertEqual(srv.post("/api/runs", {"scenario": "S01"}, headers={"CF-Connecting-IP": "192.0.2.50", "X-Forwarded-For": f"10.0.0.{i}"})[0], 201)
+            self.assertEqual(srv.post("/api/runs", {"scenario": "S01"}, headers={"CF-Connecting-IP": "192.0.2.50", "X-Forwarded-For": "10.9.9.9"})[0], 429)
         finally:
             srv.close()
 

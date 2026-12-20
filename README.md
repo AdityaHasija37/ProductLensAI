@@ -27,6 +27,8 @@ Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*
 
 See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why) (his words). A publicly deployed web app remains the post-submission plan ([ROADMAP.md](ROADMAP.md)).
 
+**Hosted demo (mock only):** https://productlens-ai-demo.onrender.com/ · added 2026-12-20, after the evaluation, and not covered by its results. A free Render service: the first visit after 15 idle minutes takes about a minute. Live runs are not available there.
+
 **Demo recording:** *link, filename and SHA-256 to be added after recording.*
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
@@ -78,7 +80,7 @@ and every mock screen and export is labelled **MOCK**.
 | `python3 -m productlens_web` | Local, mock only, http://127.0.0.1:8765/ |
 | `--port 8800` | Another port |
 | `--allow-live` | Also allow live runs, local only. The page asks for the same typed `yes` and name as the terminal |
-| `--public` | Mock-only demo mode for hosting: binds 0.0.0.0 on `$PORT` (default 10000), never allows live runs, does not list runs, and caps new runs. A Render configuration is prepared ([DEPLOY.md](DEPLOY.md), [render.yaml](render.yaml)). **Not deployed** |
+| `--public` | Mock-only demo mode for hosting: binds 0.0.0.0 on `$PORT` (default 10000), never allows live runs, does not list runs, and caps new runs. Deployed by Aditya on Render at https://productlens-ai-demo.onrender.com/ ([DEPLOY.md](DEPLOY.md), [render.yaml](render.yaml)) |
 | `python3 -m unittest discover -s web_tests -t .` | The interface's 23 integration tests (separate from the 67 backend tests) |
 
 What ran, what did not, and the interface's own limits: [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
@@ -138,10 +140,10 @@ Code's own tools switched off (`--tools ""`).
 | `proposal/` | Claude Code's original build proposal |
 | `productlens_web/` | The web interface (added 2026-12-20, after the evaluation): a presentation layer that drives the unchanged CLI |
 | `web_tests/` | 23 integration tests for the web interface, separate from `tests/` |
-| `DEPLOY.md`, `render.yaml` | A prepared, not deployed, mock-only public demo on Render |
+| `DEPLOY.md`, `render.yaml` | The mock-only public demo on Render (https://productlens-ai-demo.onrender.com/) |
 
 ## What ran and what did not (as of 2026-12-20)
-**Web interface (added after the evaluation, by Claude Code, 2026-12-20):** 23 integration tests pass, and Claude Code walked through the whole journey in a browser in mock mode. No live run has gone through it, it is not deployed, and Aditya has not yet used it. See [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
+**Web interface (added after the evaluation, by Claude Code, 2026-12-20):** 23 integration tests pass, and Claude Code walked through the whole journey in a browser in mock mode. Aditya deployed the mock-only demo on Render (https://productlens-ai-demo.onrender.com/), and Claude Code checked it on the live site. No live run has gone through the interface. See [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
 
 **Ran (by Claude Code, during development):**
 - **67 tests, all passing** (`python3 -m unittest discover -s tests -t .`):

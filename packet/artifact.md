@@ -132,6 +132,8 @@ python3 -m productlens_web
 ```
 Then open http://127.0.0.1:8765/. It is mock-only unless started with `--allow-live`.
 
+**Hosted, mock only:** https://productlens-ai-demo.onrender.com/. Aditya deployed it on Render on 2026-12-20; Claude Code checked it on the live site ([DEPLOY.md](../DEPLOY.md)).
+
 The interface is a separate package, `productlens_web/`, standard library only:
 - every run, gate decision and verification goes through the unchanged CLI (`run --no-prompt`, `gate --seen <sha256>`, `verify`), so the same checks, gates, budget and stop conditions apply;
 - the page reads only the files the backend writes;
@@ -147,7 +149,6 @@ Observed by Claude Code, 2026-12-20: `Ran 23 tests`, `OK`.
 
 **Not checked:**
 - no live run through the interface;
-- no public deployment;
 - not yet used by Aditya or by a stranger.
 
 Details: [evidence/web-interface-2026-12-20.md](../evidence/web-interface-2026-12-20.md).

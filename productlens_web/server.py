@@ -39,12 +39,18 @@ def make_handler(backend, allowed_hosts=None):
             return host in LOCAL_HOSTS or host in allowed
 
         def _client(self):
-            """Visitor address for the public demo's rate limit. Behind a hosting proxy the socket address is the
-            proxy's, so use the last X-Forwarded-For entry (the one the proxy itself appended). An assumption:
-            Render does not document this header's format. Local mode ignores the header."""
-            xff = self.headers.get("X-Forwarded-For") if backend.public else None
-            if xff:
-                return xff.split(",")[-1].strip()[:64]
+            """Visitor address for the public demo's rate limit (public mode only; local mode uses the socket).
+            Render serves through Cloudflare, which sets CF-Connecting-IP to the visitor's address and overwrites
+            any value a client sends. X-Forwarded-For is a last resort: checked on the live site on 2026-12-20,
+            a client could set its last entry freely, so it does not limit a determined visitor."""
+            if backend.public:
+                for name in ("CF-Connecting-IP", "True-Client-IP"):
+                    v = (self.headers.get(name) or "").strip()
+                    if v:
+                        return v[:64]
+                xff = self.headers.get("X-Forwarded-For")
+                if xff:
+                    return xff.split(",")[-1].strip()[:64]
             return self.client_address[0]
 
         def _send(self, status, body, ctype="application/json; charset=utf-8", extra=None):

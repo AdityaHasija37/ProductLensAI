@@ -88,7 +88,6 @@ The test operator name was "Claude Code (web test)". These were Claude Code's te
 
 ## What did not run
 - **No live run through the web interface.** Live mode in the browser was tested only up to the confirmation check (W22). No model call was made.
-- **No public deployment.** `--public` mode exists and is tested, and a Render Blueprint is prepared ([DEPLOY.md](../DEPLOY.md)), but nothing is hosted. Deploying needs Aditya's approval and his own Render account. The exact start command, `PORT=8790 python3 -m productlens_web --public`, was run locally in the scratch copy: landing page and health check 200, live refused, a mock run through both gates `succeeded` with `verify` passing, and an empty run list.
 - **Not checked:** use by Aditya or by anyone other than Claude Code; a stranger run on the web interface; screen-reader testing or a formal accessibility audit; load testing; browsers other than the in-app one.
 
 ## Limits that stay as they were
@@ -97,3 +96,42 @@ The interface does not fix any documented limitation; see [ROADMAP.md](../ROADMA
 - **Fixed by the scenario:** product, feature and objective come from the 10 reviewed scenarios. The page shows them read-only, because the backend has no custom intake.
 - **Stopping the server mid-run** stops the CLI child process, and the run stays marked `running`, as with Ctrl+C in the terminal.
 - **The typed operator name** is not authentication, on the web as in the terminal.
+
+## Deployed site checks (2026-12-20)
+**Who did what.** Aditya deployed the site on Render from his own account (https://productlens-ai-demo.onrender.com/), from commit 27ebb28. Claude Code ran these checks against the live site at about 22:38–22:41 UTC, with the test operator name "Claude Code (deploy check)". Those were test decisions on throwaway mock runs, not Aditya's approvals.
+
+**Passed:**
+- **Serving:** the landing page returned 200 in 0.49 s. The server reported `Python/3.13.5` behind Cloudflare.
+- **Same files:** `/`, `/app.css` and `/app.js` are byte-identical to `productlens_web/static/` at 27ebb28 (SHA-256 compared).
+- **Headers:** CSP `script-src 'self'`, `X-Frame-Options: DENY`, `nosniff` and `no-referrer` are present.
+- **Public and mock-only:** `/api/config` reports `public: true` and `allow_live: false`. A live start was refused with 403 ("live mode is not available in the public demo"), and every model call on the site reported mode `mock` and model `mock-fixtures-v1`.
+- **Data:** 10 scenarios and 44 sources load.
+- **Full seeded workflow (S01, F3), through the API:**
+  - the Gate 1 hash matched the sha256 of the gate text served;
+  - a wrong hash was refused ("hash mismatch"), with 0 model calls;
+  - after Gate 1: 7 calls at $0 and 12 tool calls, none refused;
+  - K9 was downgraded to `hypothesis` with `number_not_in_quote:35%`;
+  - all 9 supported claims are verified, and each quote is a substring of its source excerpt;
+  - after Gate 2, the run `succeeded` and `verify` printed "export matches the Gate 2 approval";
+  - `brief.html` returned 200 with no script. `brief.md` downloaded as an attachment with MOCK and SEEDED labels, 4 sources with licences, and the same approved hash as Gate 2.
+- **Refusal:** a run refused at Gate 1 ended `refused_gate1`, and its export returned 404.
+- **Isolation:**
+  - `/api/runs` returned `[]` throughout;
+  - a foreign `Host` is accepted, by design in public mode;
+  - unknown runs and export names returned 404, and a form-encoded POST returned 415;
+  - path traversal returned 400 or 404;
+  - `/eval/blind/grades.csv`, `/.env` and `/.git/config` returned 404.
+- **No credentials:** a scan of the page, script, config, scenarios and a run response for key, token, secret and password patterns, or server paths, found only corpus text about passwords and the word "Anthropic" in the live-mode description.
+- **Browser:** the deployed landing page rendered correctly. The in-app browser fell back to the local server partway through, so the interactive pass was rerun locally in the same `--public` mode, on files identical to the deployed ones:
+  - all page anchors and the 10 example cards work, and the public banner and the personal-information hint show;
+  - both gates pass, and export and `verify` succeed;
+  - runs are not listed, live mode is disabled, and the About page says live runs are impossible in the public demo;
+  - at 375 px there is no horizontal overflow on any page, and the menu opens and closes.
+
+**Failed, then fixed in code (not yet on the site):**
+- **The per-visitor rate limit did not hold on Render.** Twelve run starts with different `X-Forwarded-For` values all returned 201. So the last entry of that header is set by the client, not appended by Render, as DEPLOY.md had warned was unverified.
+- **The fix:** read Cloudflare's `CF-Connecting-IP` (then `True-Client-IP`) first, with W30 extended to cover it.
+- **Status:** the fix and a landing-page wording change ("Runs offline" became "Mock mode: …", plus a footer link to the hosted demo) need a manual redeploy before they are live.
+- **Effect until then:** the 300-run cap still bounds the disk, but one visitor could reach it and keep the demo "full" until Render restarts it.
+
+**Left on the site:** about 20 mock test runs from these checks. The free tier's filesystem is wiped when the service restarts or spins down.
