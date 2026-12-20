@@ -20,7 +20,11 @@ Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the pro
 - [x] Development A vs C (S01, S02, S03, S05, S07, S08), run by Aditya: 12/12 runs recorded (1 C run `partial` by the stop rule), $0.1505, no blocking problem; `evidence/ab-development-2026-12-20.md`. **Do not open the raw A vs C files before blind grading**
 - [x] Prompts and configuration frozen before the held-out runs: `eval/PROMPT-CONFIG-FREEZE.json` and `.sha256` (25 files; tag `prompts-config-freeze-2026-12-20`). Check with `shasum -a 256 -c eval/PROMPT-CONFIG-FREEZE.sha256` before running
 - [x] Held-out A vs C (S04, S06, S09, S10), run by Aditya after verifying the freezes: 8/8 runs recorded (2 C `partial` by the stop rule), $0.0969, within budget; `evidence/ab-held-out-2026-12-20.md`. **Do not open the raw A vs C files before blind grading**
-- [ ] Blind grading (`blind`, then grading by Aditya, then `score`). At least 5 documented failure cases on held-out runs
+- [ ] Blind grading. The packet was prepared on 2026-12-20: 20 briefs in `eval/blind/`, guide `eval/GRADING-GUIDE.md`, key hash in `evidence/blind-packet-2026-12-20.md`.
+  - [ ] Aditya grades all 20 rows of `eval/blind/grades.csv` (no blanks; nothing excluded).
+  - [ ] Aditya records at least 5 held-out failure cases in `eval/FAILURE-CASES.md`.
+  - [ ] Claude Code commits the completed grades **before** unblinding.
+  - [ ] Aditya runs `python3 -m productlens.evaluation score`; Claude Code commits the key (checked against its hash) and fills in the after-unblinding fields from the logs.
 - [ ] Results against the thresholds in `packet/plan.md` §10, unchanged, reported honestly
 
 ## Review (Aditya's judgement required)

@@ -8,3 +8,6 @@ out/
 *.mp4
 .DS_Store
 corpus_raw/
+
+# blind-grading key: committed only after grades are committed and scored
+eval/blind/.key.json
