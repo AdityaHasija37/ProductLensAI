@@ -168,6 +168,7 @@ Each source is stored as its URL, title, access date and an excerpt of 25 words 
 
 - **Python 3 standard library:** the whole program, including the web interface (`http.server`). There are no third-party packages. The web interface loads no external fonts, scripts, images or styles; its logo is a hand-written SVG.
 - **Web interface content:** the home page quotes one Eurostat excerpt from the frozen corpus (S01-E1, CC BY 4.0, credited on the page), as a mock-run claim shown verbatim. Its evaluation figures come from `evidence/evaluation-results-2026-12-20.md`.
+- **Render (free web service) and Cloudflare, which sits in front of Render:** host the mock-only public demo at https://productlens-ai-demo.onrender.com/, deployed by Aditya from `render.yaml` ([DEPLOY.md](DEPLOY.md)). No third-party code is added to the project.
 - **Claude Code CLI (`claude -p`, Anthropic):** the live model adapter. It ran `claude-haiku-5-5` in the development checks.
 - **Claude Code (Anthropic):** wrote the code, tests and drafts under Aditya's direction. Who decided what is recorded in `DECISIONS.md`, and which documents are Aditya's own words is stated in each document's provenance note.
 - **Claude subagent (Anthropic), independent reviewer:** a fresh Claude Code subagent audited the repository on 2026-12-20 without Aditya's predictions. Its report is in `evidence/audit/reviewer-report.md`.
