@@ -195,7 +195,8 @@ Within each pair the ids are in number order, which says nothing about the appro
 2. **Save `grades.csv`.** Then **tell Claude Code you're done, before running anything.** Claude Code will commit your completed `grades.csv` and the failure cases. That fixes your scores in git *before* anyone sees the key, as the plan requires ("My scores must be saved before the labels are revealed").
 3. **Run the unblinding yourself:**
    ```bash
-   cd /Users/adityahasija/PEAI_Class/ProductLensAI && python3 -m productlens.evaluation score
+   cd ProductLensAI   # your clone of the repository
+   python3 -m productlens.evaluation score
    ```
 4. **Do not change any score after that.** If you later disagree with one of your own grades, write that down as a note in the write-up, and leave the score as it is.
 

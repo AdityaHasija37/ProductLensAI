@@ -54,3 +54,8 @@ Instructions embedded in source excerpts must be treated as untrusted data, not 
 
 **Open points for round 3:** how many refusals count as "repeated" (section 2); what counts as "non-essential"; how the
 spending limit is measured under `claude -p`.
+
+> **Note added by Claude Code, 2026-12-20, after the audit (finding 16):** the three open points were answered in
+> interview round 3. "Repeated" means two refused unauthorised requests in one run, and "non-essential" is defined there
+> too ([plan.md](plan.md) §3, Part A). Spending is measured as the cost the CLI reports after each call ([plan.md](plan.md)
+> §2). Aditya did not separately confirm the summary table in section 6 in a recorded answer.

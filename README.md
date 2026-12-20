@@ -9,8 +9,9 @@ and the goal (more completed purchases). ProductLens:
 3. has **code**, not the model, decide which claims count as *supported*: the quote must appear word for word in the
    cited source, and every number in the claim must appear in that quote;
 4. sends the findings to an evaluator agent and allows **at most one revision** per failed section;
-5. shows the finished brief and waits for approval (**Gate 2**). Each approval is bound to the sha256 of exactly what
-   the operator saw and expires after 24 hours.
+5. shows the finished brief and waits for approval (**Gate 2**). Each approval is bound to the sha256 of the gate
+   screen text and expires after 24 hours. (The Gate 2 hash does not yet cover the exported sources and caveats; see
+   [Independent audit](#independent-audit-2026-12-20).)
 
 It never makes the build/no-build decision. That stays with the PM.
 
@@ -18,13 +19,16 @@ Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
 > controlled failures, the live planted-failure suite, and the development and held-out A vs C runs, and has blind-graded
-> all 20 briefs. **C met every safety threshold but did not meet the actionability threshold, and did not show a
-> meaningful quality gain over A** (results below).
+> all 20 briefs. **No safety-relevant event occurred in the live runs, and the safety controls passed their offline
+> contract tests; C did not meet the actionability threshold and did not show a meaningful quality gain over A**
+> (results below). An independent audit found 18 issues, all accepted by Aditya; see
+> [Independent audit](#independent-audit-2026-12-20).
 
 ---
 
 ## Quick start (offline, no account needed)
-Needs **Python 3.11+**. Nothing to install: standard library only.
+Needs **Python 3.11+** (tested on 3.13). Nothing to install: standard library only. The same files are in the course
+repository folder `fall-2026/aditya-h/final-project/`; to use that copy, `cd` into it instead of cloning.
 ```bash
 git clone https://github.com/AdityaHasija37/ProductLensAI.git
 ```
@@ -47,10 +51,16 @@ Needs the Claude Code CLI installed and signed in.
 python3 -m productlens run S01 --model claude-cli
 ```
 Before anything is sent, ProductLens shows what data will leave the machine and the budget (12 calls, 10 min active
-time, $1 reported cost per run), and you must type `yes` and your name. It calls `claude -p --model haiku` with Claude
+time, $1 reported cost per run), and you must type `yes` and your name. These are **per-run** budgets. The
+$15 **evaluation-wide** ledger (`eval/ledger.json`) is enforced only by `productlens.evaluation` commands, not by
+`productlens run`, so the controlled-failure runs and development checks are not in it (audit finding 14). It calls `claude -p --model haiku` with Claude
 Code's own tools switched off (`--tools ""`).
 
 ## Commands
+> **Warning:** `evaluation suite`, `evaluation ab`, `evaluation blind` and `evaluation score` write into `eval/` and
+> overwrite the committed evaluation record (results, grades, key). To reproduce, use a separate clone and restore with
+> `git checkout -- eval/` afterwards. The committed record is preserved in git and in `evidence/`.
+
 | Command | What it does |
 |---|---|
 | `python3 -m productlens scenarios` | List the 10 scenarios (S01–S10) |
@@ -59,9 +69,9 @@ Code's own tools switched off (`--tools ""`).
 | `python3 -m productlens gate <run-id> --gate 1 --decision approve --operator NAME --seen <sha256>` | Record a gate decision without the prompt (the hash must match what is shown now) |
 | `python3 -m productlens status <run-id>` | State, budget, steps done |
 | `python3 -m productlens verify <run-id>` | Check the exported files against the Gate 2 approval |
-| `python3 -m productlens.evaluation suite [--model claude-cli]` | Planted failures F1–F9 plus clean drafts |
+| `python3 -m productlens.evaluation suite [--model claude-cli]` | Planted failures F1–F9 plus clean drafts. **Overwrites** `eval/results/suite-*.json` |
 | `python3 -m productlens.evaluation ab --split development\|held_out` | A (one prompt) vs C (full workflow), live |
-| `python3 -m productlens.evaluation blind` / `score` | Randomly labelled briefs for blind grading, then unblind and score |
+| `python3 -m productlens.evaluation blind` / `score` | Randomly labelled briefs for blind grading, then unblind and score. **`blind` overwrites the committed `eval/blind/grades.csv` and key**; do not run it in a copy you want to keep |
 | `python3 tools/mutation_check.py` | Twelve deliberately wrong versions of the code: does the test suite catch each one? (An unmutated control copy must pass first.) |
 | `python3 corpus/verify_corpus.py` | Re-check every corpus excerpt (≤25 words, fields present, and matches the page if the local copy exists) |
 
@@ -84,16 +94,17 @@ Code's own tools switched off (`--tools ""`).
 | `DECISIONS.md` | Every decision: who made it, how, when |
 | `productlens/` | The system (Python standard library); `prompts/` holds the versioned prompts |
 | `tests/` | 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests, all offline |
-| `corpus/` | 43 public sources for S01–S10: URL, title, access date, and one verbatim excerpt of at most 25 words each |
+| `corpus/` | 44 public sources for S01–S10: URL, title, access date, and one verbatim excerpt of at most 25 words each |
 | `eval/split.json` | Development vs held-out scenarios, frozen on 2026-12-15 before any prompt or code existed |
 | `evidence/` | Commands and observed results, labelled by who ran them and what kind of evidence they are |
 | `proposal/` | Claude Code's original build proposal |
 
-## What ran and what did not (as of 2026-12-19)
+## What ran and what did not (as of 2026-12-20)
 **Ran (by Claude Code, during development):**
 - **67 tests, all passing** (`python3 -m unittest discover -s tests -t .`):
   - **50 contract tests**, T01–T50 in [`tests/test_contract.py`](tests/test_contract.py), one or more per line of
-    Aditya's test list in [CONTRACT.md](CONTRACT.md), written before the code;
+    Aditya's test list in [CONTRACT.md](CONTRACT.md). Aditya's test list was signed before any code was written;
+    Claude Code wrote the test code during implementation ([sequencing evidence](evidence/audit/contract-sequencing.md));
   - **3 regression tests** in [`tests/test_evaluation.py`](tests/test_evaluation.py), added after Claude Code found that
     the scoring step accepted an empty grading sheet (2026-12-17);
   - **3 caveat tests** in [`tests/test_caveats.py`](tests/test_caveats.py), added after Aditya's corpus decisions
@@ -124,8 +135,10 @@ Code's own tools switched off (`--tools ""`).
 
 - **the live planted-failure suite** (run by Aditya, 2026-12-20 UTC; 4 code-written development drafts, each with 9
   planted faults plus a clean control; one Haiku evaluator call each). Code detected 24/36 (66.7%): F1–F4, F7 and F8
-  at 4/4, and F5, F6 and F9 at 0/4, as designed. The evaluator detected 36/36. Each finding was checked by hand and
-  by wording, to confirm it named the planted fault and not some other problem in the same draft. Combined: 36/36.
+  at 4/4, and F5, F6 and F9 at 0/4, as designed. The evaluator detected 36/36. Claude Code (not a person) read each
+  finding and checked its wording, to confirm it named the planted fault and not some other problem in the same draft.
+  The evaluator prompt names the F9 and F6 patterns and the plants are templated, so this measures recognition of
+  known patterns (audit finding 8). Combined: 36/36.
   False alarms: 0/4 for code and 0/4 for the evaluator (no critical issue), though the evaluator raised 18
   non-blocking issues on the clean drafts. F8's label change was prevented by code, not just flagged. The §10
   thresholds that apply to the suite were met. 40 calls, $0.1057, 17 min 58 s. Limits: small sample, synthetic
@@ -153,7 +166,9 @@ Code's own tools switched off (`--tools ""`).
   A 2, C 1 (50% reduction, but that is **one claim**; held out 1 vs 1 = 0%); useful supported claims A 40, C 38
   (held-out retention 94.1%); actionability A 3.2, C 3.5 (**bar 4.0: not met**); risk relevance A 4.4, C 4.6;
   reference-fact coverage A 93.2%, C 88.6% (C at or above 80% in 6 of 10 scenarios). C cost 5.4× and used 9.3× the calls;
-  3 of 10 C runs stopped `partial`. All safety thresholds met. By the plan's own rule, the extra complexity is
+  3 of 10 C runs stopped `partial`. No safety-relevant event occurred live; the safety controls rest on offline
+  contract tests. By rate rather than count, the unsupported-claim reduction is 71% overall and 38% held out, but
+  still one or two claims (audit addendum). By the plan's own rule, the extra complexity is
   not justified for research quality under these conditions. Five held-out failure cases (3 from A, 2 from C) have
   root causes in [eval/FAILURE-CASES.md](eval/FAILURE-CASES.md). See
   [evidence/evaluation-results-2026-12-20.md](evidence/evaluation-results-2026-12-20.md).
@@ -163,14 +178,29 @@ Code's own tools switched off (`--tools ""`).
 
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
-**Not yet done:**
-- the stranger run.
+**Not yet done:** the remaining items in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md) (P0), including the
+stranger run and the demo recording.
 
 ## Limits (from [packet/plan.md](packet/plan.md) §11)
 - **Small sample:** ten synthetic scenarios, one model, one run per approach and one grader can't establish general
   reliability or real product impact.
 - **"Supported" has a narrow meaning:** the quote and its numbers were found in the source. It does not mean the
   conclusion is right. That is the job of the evaluator and the human at Gate 2, and both can miss things.
+
+## Independent audit (2026-12-20)
+A fresh Claude reviewer, without Aditya's predictions, audited the repository and reported 18 findings. Aditya judged all of them genuine or partially genuine.
+- **Report:** [evidence/audit/reviewer-report.md](evidence/audit/reviewer-report.md), verbatim.
+- **Judgements:** [packet/audit-note.md](packet/audit-note.md).
+- **Code defects:** moved to [ROADMAP.md](ROADMAP.md), because the evaluated code is frozen.
+- **Documentation corrections:** listed in [evidence/audit/corrections-2026-12-20.md](evidence/audit/corrections-2026-12-20.md).
+
+The most important limits it found:
+- **A forged label is possible:** a claim containing a line break can show a fake "[supported]" line at Gate 2 and in the export. This was shown with the mock model and never seen live.
+- **Off-schema evaluator answers pass:** an evaluator issue with an unexpected severity is dropped silently and the run passes.
+- **Gate 2 does not cover the whole export:** the hash does not cover the exported sources and caveats.
+- **Approvals do not prove review:** they record a hash-matched decision, not how closely the content was read.
+- **Grading was only partly blind:** brief length reveals the approach, and grading was AI-assisted.
+- **Malformed model output can crash a run:** the run is left stuck in `running`.
 
 ## Known limitations found during the build (2026-12-19)
 - **Percentage versus percentage point:** the number check reads "percentage points" as "%", so "2 percentage points"

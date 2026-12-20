@@ -12,10 +12,10 @@ Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 po
 | 2 | [x] **At least 5 failure cases** from held-out briefs in `eval/FAILURE-CASES.md` | Evaluation: "at least five deliberate failure cases" | **Aditya** | in 1 |
 | 3 | [x] Commit the completed grades **before** unblinding; then Aditya runs `score`; then commit the key, checked against its hash `4a11ff37…` | Evaluation; honesty | Claude Code / **Aditya** (runs `score`) | 10 min |
 | 4 | [x] Results against `packet/plan.md` §10, unchanged: held-out and all-20 views; partial runs reported; fill in the after-unblinding failure-case fields from the logs | Evaluation: "claims no stronger than the evidence" | Claude Code drafts, **Aditya** checks | 45 min |
-| 5 | [ ] **Audit predictions**, written *before* the review | Controlled failure and audit (20) | **Aditya** | 15 min |
-| 6 | [ ] Independent review by a fresh reviewer subagent that is not given those predictions | same | Claude Code | 30 min |
-| 7 | [ ] **Judge each finding** (genuine or false positive) and write the **Gap Account** (what a reviewer of that kind could never reach) | same | **Aditya** | 30–45 min |
-| 8 | [ ] `packet/audit-note.md`: predictions, findings with his judgements, failed cases, Gap Account | same, plus packet | Claude Code assembles, **Aditya's** judgements and words | 20 min |
+| 5 | [x] **Audit predictions** (f0faab0), written *before* the review | Controlled failure and audit (20) | **Aditya** | 15 min |
+| 6 | [x] Independent review (18 findings, `evidence/audit/reviewer-report.md`) by a fresh reviewer subagent that is not given those predictions | same | Claude Code | 30 min |
+| 7 | [~] **Judge each finding** (genuine or false positive; **done** 2026-12-20, all genuine or partly) and write the **Gap Account** (**still to do**) (what a reviewer of that kind could never reach) | same | **Aditya** | 30–45 min |
+| 8 | [~] `packet/audit-note.md`: predictions, findings with his judgements, failed cases (done), Gap Account (waiting on 7); Aditya to check the §4 draft | same, plus packet | Claude Code assembles, **Aditya's** judgements and words | 20 min |
 | 9 | [ ] `packet/evidence.md`: exact commands and observed results, **separated into code inspection, fixture output, model output and human observation** | Packet | Claude Code drafts, **Aditya** checks | 45 min |
 | 10 | [ ] `packet/artifact.md`: the working system and the exact way to run it | Packet | Claude Code drafts, **Aditya** checks | 20 min |
 | 11 | [ ] **Sign-off**: what was checked and how, real **"Not checked"** entries, what is not claimed, signed or withheld. **Driver's seat**: what Claude did, what Aditya did, and why that part stays his | Packet integrity and decision (15) | Claude Code proposes a "not checked" list; **Aditya** writes and signs | 30 min |
@@ -24,7 +24,7 @@ Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 po
 | 14 | [ ] **`FRICTIONAL.md`**: specific attempts and what happened; what he checked, changed or learned, including what is unresolved; what he accepted, changed or rejected from Claude; links to commits, prompts and tests. Worth **25 points** | FRICTIONAL (25) | **Aditya** (Claude Code can list commit hashes to cite) | 45–60 min |
 | 15 | [ ] `SOURCES.md`: add **what Aditya wrote and what Claude contributed** (required by the rubric), plus "Other references" | Submit list; AI use | Claude Code drafts the contribution list from `DECISIONS.md`, **Aditya** confirms; Other references: **Aditya** | 20 min |
 | 16 | [ ] `README.md`: one line on how the project changed since the October pitch (pointing to `packet/brief.md` §9); recording link, filename and SHA-256; final what ran / what did not | Submit list; "say so in your README" | Claude Code | 15 min |
-| 17 | [ ] **Link check**: every link between documents opens and says what it claims | Packet integrity: "links hold" | Claude Code runs it, **Aditya** spot-checks | 20 min |
+| 17 | [~] **Link check** (104/104 relative links resolve, 2026-12-20; rerun at the end): every link between documents opens and says what it claims | Packet integrity: "links hold" | Claude Code runs it, **Aditya** spot-checks | 20 min |
 | 18 | [ ] **Demo**, 5 minutes or less, in his own voice, showing the system running and where the loop, tools and human gate are. MP4 kept out of git; upload it and get a link; record filename and SHA-256 | Demo (15); GitHub posting (7) | **Aditya** | 60 min |
 | 19 | [ ] **Course repo**: copy into `fall-2026/aditya-h/final-project/` (files, not history), commit and push, and note the commit hash | GitHub posting (25) | Claude Code copies; **Aditya** approves the push | 20 min |
 | 20 | [ ] **Zip** `Hasija_Aditya_INFO7375_FinalProject.zip` (no caches, credentials, `corpus_raw/`, `runs/`, `out/` or MP4) | Submit | Claude Code builds; **Aditya** checks | 10 min |
@@ -50,7 +50,8 @@ Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 po
 **Built system**
 - [x] Loop with exits and a budget (`productlens/loop.py`, `budget.py`); tools with an enforced permission policy (`policy.py`); state that survives a restart (`state.py`); a stop condition that is not "the model said done" (`Run.success_problems`); human gates bound to a SHA-256 of what was seen (`gates.py`)
 - [x] Contract tests T01–T50 plus 17 more (67 in all); mutation check 12/12; runs from a fresh clone (checked 2026-12-19 and 2026-12-20)
-- [x] `CONTRACT.md` with Aditya's signed gate (a484362), written before implementation
+- [x] `CONTRACT.md` with Aditya's signed gate (a484362), signed 67 s before the first implementation file was written (`evidence/audit/contract-sequencing.md`)
+- [x] Audit documentation corrections (`evidence/audit/corrections-2026-12-20.md`) and post-submission roadmap of code defects (`ROADMAP.md`)
 - [x] Six packet documents in Aditya's words: brief, data-boundary, action-surface map, plan, gates, pre-mortem
 
 **Evaluation**

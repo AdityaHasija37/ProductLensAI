@@ -45,7 +45,7 @@ There was also one interrupted F9 attempt, `r-20261220-035852-73a8`: Ctrl+C afte
 | Human at Gate 2 catches what the evaluator misses | Not tested: the evaluator did not miss it | Not tested |
 
 **What this shows.** In one live run each, the failure was:
-- predicted (Dec 15, before implementation);
+- predicted (dated December 15 by Aditya himself; first recorded in chat on 2026-12-17, before any implementation file was written: [sequencing evidence](audit/contract-sequencing.md));
 - triggered (planted claims entered as "supported");
 - caught by independent checks (F3 by deterministic code; F9 by the evaluator, after both code checks passed as designed);
 - recovered (revision, then re-checks and re-evaluation).

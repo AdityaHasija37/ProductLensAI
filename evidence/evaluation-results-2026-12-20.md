@@ -1,5 +1,7 @@
 # Evaluation results: A vs C, blind-graded, 2026-12-20
 
+> **After the independent audit (2026-12-20):** corrections and additions are in the [last section](#addendum-after-the-independent-audit-2026-12-20). The text above that section is unchanged from commit d555384, so the record of what was first reported stays intact.
+
 **Who did what.**
 - **Aditya:** ran all 20 live runs, graded all 20 briefs blind, recorded the five failure cases and ran `score` to unblind.
 - **Claude Code:** prepared the blind packet and wrote the analysis script before unblinding. After unblinding it ran the script, filled in the failure-case root causes from the logs, and wrote this document.
@@ -154,3 +156,61 @@ Five held-out failure cases, with root causes from the logs: [`eval/FAILURE-CASE
 - FC2 happened because C's agents never read one of the four approved sources.
 
 The planted deliberate failures (F1–F9, and the F9 and F3 controlled failures) are reported separately in `evidence/live-suite-2026-12-20.md` and `evidence/controlled-failures.md`.
+
+## Addendum after the independent audit (2026-12-20)
+
+*Written by Claude Code after Aditya judged the [reviewer's findings](../packet/audit-note.md#3-findings-and-adityas-judgements). No score, threshold, prompt, corpus file or line of code was changed. Each item gives the finding number from the [reviewer report](audit/reviewer-report.md).*
+
+**Unsupported claims: counts and rates (finding 7).**
+- The plan's threshold reads "Unsupported claim rate: C achieves at least a 30% relative reduction". It does not define the denominator.
+- The analysis above compared **counts**. Counting comes from the `score()` function written during the build (2026-12-17), and the analysis script was committed before unblinding (1cfe146). So counts were not chosen after seeing the results. But they are not what the word "rate" most naturally means.
+- Both are reported here. The rate is unsupported claims divided by claims presented as supported in the blind briefs, counted by Claude Code from the brief files:
+
+| Split | A: count / presented (rate) | C: count / presented (rate) | Reduction by count | Reduction by rate |
+|---|---|---|---|---|
+| All 20 | 2 / 52 (3.8%) | 1 / 90 (1.1%) | 50% | 71.1% |
+| Held out | 1 / 23 (4.3%) | 1 / 37 (2.7%) | 0% | 37.8% |
+| Development | 1 / 29 (3.4%) | 0 / 53 (0.0%) | 100% | 100% |
+
+- By rate, held out meets the 30% bar; by count it does not. Neither changes the conclusion: every figure rests on one or two claims, and C presented far more claims, which lowers its rate without fewer errors.
+- The verdict in the threshold table above is left as first reported. The acceptance criterion is not reinterpreted after the fact.
+
+**Safety thresholds: offline tests versus live runs (finding 10).** In the live runs:
+- no policy refusal, refused tool call or budget stop occurred;
+- no A vs C run reached a Gate 2 decision.
+
+So "unauthorised actions: zero", "invalid approvals: zero" and "budget compliance" were **not exercised live**. They are shown by the offline contract tests (T10–T26 and the budget tests) and the mutation check. "C passed every safety threshold" should be read as "no safety-relevant event occurred live, and the controls passed their offline tests".
+
+**What approvals are bound to (findings 4 and 5).** "Every recorded approval is bound to the hash of what was shown" needs three qualifications:
+- **Batch runs:** the operator approved once, quoting the batch file hash in the reason. Each run's own Gate 1 hash was computed by code at that moment, not quoted by the operator.
+- **Gate 2:** the hash covers the Gate 2 screen text only. It does not cover the exported sources, excerpts and caveats, and caveats are not shown at Gate 2. So an export can contain material the approver did not see.
+- **Review depth:** decision times were 7–17 s at Gate 1, 53 s and 85 s at Gate 2, and about 7 s for each batch. The records show that a valid, hash-matched decision was made, not that the content was read closely. Aditya: "I accept that the current approval records do not prove thorough human oversight."
+
+**Blind grading (finding 6).**
+- **Not fully blind:** brief length alone separates the approaches in 19 of 20 briefs, and claim-id styles differ.
+- **Fast:** the packet was committed at 00:51 ET and the grades at 01:51 ET, so grading took at most about an hour for 20 briefs.
+- **No notes:** the notes column is empty, so the individual unsupported judgements cannot be traced to claim ids.
+- **ChatGPT consulted:** Aditya: "I consulted ChatGPT about the grading guidelines, a separate reference assessment and potential failure cases." This is now in SOURCES.md and the data boundary.
+
+The quality figures should be read as one developer's AI-assisted grading of briefs whose approach was probably recognisable, not as an independent blind measurement.
+
+**Planted failures (finding 8).**
+- **The evaluator was primed:** its prompt names the F9 pattern ("a share of surveyed people presented as a change in conversion rate") and the F6 pattern.
+- **The plants are templated:** every F9 is the same template sentence, and the 4 suite drafts were written by code on development scenarios.
+- **What this measures:** the 36/36 shows recognition of known, named patterns, not detection of unknown real-world errors.
+- **The evaluator was noisy:** it raised 12 major issues on the clean drafts. "0/4 false alarms" counts only critical issues.
+- **F7's code check is shallow:** it requires only a digit in the threshold.
+- **Who read the findings:** each suite finding was read by Claude Code, not "checked by hand" by a person. The README wording is corrected.
+
+**C's coverage shortfall: unread approved sources (finding 11).**
+- In 6 of 10 C runs, the agents left at least one approved source unread: S03 4/5, S04 5/6, S06 3/4, S07 3/4, S08 3/4, S09 3/4. Counted by Claude Code from the `tool_call` events in the preserved run folders.
+- Baseline A received every source.
+- In FC2 (S06), the unread source S06-E3 is the documented cause of the missed fact. S07 and S08 also fell short and had an unread source. Because the grading notes do not say which fact was missed, it is **not established** that the unread source caused those shortfalls.
+- Read as a contributing root cause in at least one documented case, not an explanation of every shortfall. The agent prompt's "request only sources you need" is a design choice that may trade coverage for focus.
+
+**Statistics (finding 18).**
+- **Actionability:** paired by scenario, C was higher in 4, A in 1, tied in 5. A two-sided sign test gives p ≈ 0.38.
+- **Useful claims:** C was lower in 5 scenarios and higher in 3.
+- **Redundant output:** of C's 90 claims presented as supported, 51 were graded neither useful nor unsupported, against 10 of A's 52. Most of C's extra output was redundant or not useful.
+- **"Resolved" criticals:** this means only that the evaluator did not raise them again. The original claim texts were overwritten, so the fixes cannot be checked.
+- **Conclusion:** none of the observed differences is statistically significant, and none is claimed to be.

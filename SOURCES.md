@@ -169,6 +169,8 @@ Each source is stored as its URL, title, access date and an excerpt of 25 words 
 - **Python 3 standard library:** the whole program. There are no third-party packages.
 - **Claude Code CLI (`claude -p`, Anthropic):** the live model adapter. It ran `claude-haiku-5-5` in the development checks.
 - **Claude Code (Anthropic):** wrote the code, tests and drafts under Aditya's direction. Who decided what is recorded in `DECISIONS.md`, and which documents are Aditya's own words is stated in each document's provenance note.
+- **Claude subagent (Anthropic), independent reviewer:** a fresh Claude Code subagent audited the repository on 2026-12-20 without Aditya's predictions. Its report is in `evidence/audit/reviewer-report.md`.
+- **ChatGPT (OpenAI):** consulted by Aditya during blind grading. In his words: "I consulted ChatGPT about the grading guidelines, a separate reference assessment and potential failure cases." It did not run as part of ProductLens. What was shared with it, and which of its answers were used, was not recorded. See `packet/data-boundary.md` §6.
 
 ## Other references
 

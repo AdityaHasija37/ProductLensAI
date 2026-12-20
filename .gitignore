@@ -9,5 +9,5 @@ out/
 .DS_Store
 corpus_raw/
 
-# blind-grading key: committed only after grades are committed and scored
-eval/blind/.key.json
+# blind-grading key: committed on 2026-12-20 (351d0a2), after the grades were committed and scored.
+# It is tracked now, so this file no longer ignores it.

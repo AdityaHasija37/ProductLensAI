@@ -36,3 +36,27 @@ Full Claude Code transcripts will remain on my local machine. Only relevant, dat
 ## 5. People
 
 Individual customer and reviewer names, usernames, contact information and other identifying details should be excluded from the corpus. If removing identifying information changes a quotation's meaning or prevents reliable verification, I will exclude that excerpt entirely.
+
+## 6. Additions after the independent audit (Claude Code, 2026-12-20)
+
+*Not Aditya's words. Written by Claude Code at Aditya's instruction (audit finding 17): "Expand the data-boundary documentation to include the omitted data categories and external AI consultation. Record local Claude configuration loading as not checked rather than assuming it is safe." It records current practice and does not change sections 1–5.*
+
+**Data the inventory in section 1 did not list:**
+
+| Data | Label | Current handling |
+|---|---|---|
+| Operator names in gate records and exports | Personal (Aditya's own name) | Stored in the committed gate records of preserved runs and printed in approved exports ("Approved at Gate 2 by …"). Masked in everything Claude Code printed, and hidden from the reviewer. |
+| `corpus_raw/` full-page copies of public sources | Public, third-party copyright | Never committed (`.gitignore`); a temporary exception recorded in [DECISIONS.md](../DECISIONS.md); to be deleted after submission. |
+| Blind-grading key (`eval/blind/.key.json`) | Internal | Committed only after the grades, failure cases and analysis script (351d0a2), so the unblinding can be audited. |
+| Evaluation ledger (`eval/ledger.json`) | Internal | Committed. It holds call counts and reported costs, with no personal data. |
+| Independent reviewer report | Internal | Committed verbatim in [evidence/audit/](../evidence/audit/reviewer-report.md). The reviewer's probe scripts were in a session scratch folder and are not preserved. |
+
+**A recipient section 3 did not cover:**
+- **ChatGPT (OpenAI).** Aditya: "I consulted ChatGPT about the grading guidelines, a separate reference assessment and potential failure cases."
+- Section 3 authorises sending data only to Anthropic, so this consultation falls outside it, and it is disclosed here.
+- What was shared with ChatGPT was not recorded.
+
+**Not checked:**
+- Whether `claude -p` loads the user's or project's `CLAUDE.md`, settings or MCP servers in live mode.
+- ProductLens passes `--tools ""` and checks only the prompt it builds itself. Anything the CLI adds from local configuration is outside that check.
+- This is recorded as not checked, not assumed safe.
