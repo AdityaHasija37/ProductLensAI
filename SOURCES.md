@@ -172,6 +172,22 @@ Each source is stored as its URL, title, access date and an excerpt of 25 words 
 - **Claude subagent (Anthropic), independent reviewer:** a fresh Claude Code subagent audited the repository on 2026-12-20 without Aditya's predictions. Its report is in `evidence/audit/reviewer-report.md`.
 - **ChatGPT (OpenAI):** consulted by Aditya during blind grading. In his words: "I consulted ChatGPT about the grading guidelines, a separate reference assessment and potential failure cases." It did not run as part of ProductLens. What was shared with it, and which of its answers were used, was not recorded. See `packet/data-boundary.md` §6.
 
+## What Aditya wrote and what Claude contributed
+
+The full split is in [SIGN-OFF.md §5](SIGN-OFF.md) (driver's seat) and [DECISIONS.md](DECISIONS.md). In short:
+- **Aditya's own words:**
+  - the six gate documents (`packet/brief.md`, `data-boundary.md`, `action-surface-map.md`, `plan.md`, `gates.md`, `pre-mortem.md`) and `CONTRACT.md` §1–6, including the test list T01–T50, all copied word for word from his interview answers in `interview/`;
+  - the audit predictions, finding judgements and Gap Account in `packet/audit-note.md`;
+  - `FRICTIONAL.md`, `STRANGER-RUN.md`, `packet/transfer-reflection.md` §2–4 and the sign-off in `SIGN-OFF.md`.
+- **Aditya's decisions:** every threshold, the held-out split, F9, the grading rules, the corpus approvals, every live run and gate decision, the blind grades and the failure cases.
+- **Written by Claude Code (Anthropic), under Aditya's direction:**
+  - all code in `productlens/`, `tests/`, `tools/` and `eval/analyze_results.py`;
+  - the prompts in `productlens/prompts/`;
+  - the corpus excerpts and terms checks in `corpus/`;
+  - the build proposal, the README, the evidence documents in `evidence/`, `packet/evidence.md`, `packet/artifact.md`, the grading guide, the blind packet, the failure-case root causes, ROADMAP.md, and the headings and questions of every packet document.
+- **Independent audit:** a fresh Claude subagent (`evidence/audit/reviewer-report.md`).
+- **ChatGPT (OpenAI):** consulted by Aditya during grading; see "Software and models" above.
+
 ## Other references
 
 To be completed by Aditya: course readings, lecture material or other references he drew on.

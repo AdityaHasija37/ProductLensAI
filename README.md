@@ -17,6 +17,16 @@ It never makes the build/no-build decision. That stays with the PM.
 
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
+**How it changed since the October pitch:**
+- **14 October:** the pitch was the *AI Product Failure Lab*, a tool for spotting product failures.
+- **25 October:** it had become ProductLens AI, a research and decision-support tool for PMs.
+- **November:** the film and PRD expanded it into a web platform.
+- **Final project:** narrowed to a Python command-line tool, with a frozen evidence corpus, three research agents, code-based checks and two human gates. Aditya chose reliability, measurable evaluation and human control over a polished interface.
+
+See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why) (his words). A public web app is the post-submission plan ([ROADMAP.md](ROADMAP.md)).
+
+**Demo recording:** *link, filename and SHA-256 to be added after recording.*
+
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
 > controlled failures, the live planted-failure suite, and the development and held-out A vs C runs, and has blind-graded
 > all 20 briefs. **No safety-relevant event occurred in the live runs, and the safety controls passed their offline
