@@ -10,6 +10,8 @@ The rubric asks for four things here: predictions written before the critique; a
 3. Aditya judges each finding in section 3.
 4. Aditya writes the Gap Account in section 5.
 
+All four steps were completed on 2026-12-20: predictions f0faab0 → reviewer launched → judgements 93955fb → Gap Account (this commit).
+
 ## 1. Predictions before critique (Aditya, written before the reviewer runs)
 
 *Aditya's own words, typed in chat on 2026-12-20 before the reviewer was launched, copied word for word.*
@@ -89,7 +91,7 @@ The full text of each finding, with the reviewer's probes and suggested fixes, i
 
 ## 4. Predictions against findings
 
-*Which predictions were confirmed, which were missed, and which findings were not predicted. Claude Code drafts the comparison; Aditya checks it. Draft, not yet checked by Aditya.*
+*Which predictions were confirmed, which were missed, and which findings were not predicted. Drafted by Claude Code. Aditya made no changes to it before confirming the audit note on 2026-12-20; his own conclusions are in sections 3 and 5.*
 
 | Prediction | Confidence | Findings that bear on it | Outcome (draft) |
 |---|---|---|---|
@@ -105,7 +107,23 @@ The full text of each finding, with the reviewer's probes and suggested fixes, i
 
 ## 5. Gap Account (Aditya)
 
-*What a reviewer of this kind could never reach, however careful, and why. Aditya's own words.*
+*What a reviewer of this kind could never reach, however careful, and why. Aditya's own words, typed in chat on 2026-12-20 after judging the findings, and copied word for word (paragraph breaks added at his line breaks).*
+
+Although the independent reviewer identified several genuine issues, I do not consider its review a guarantee that the system is safe, reliable or ready for production.
+
+One of the biggest limitations is that Claude helped develop ProductLens, Claude powers its agents, and a Claude subagent conducted the independent review. Even though the reviewer worked in a separate context, these models could share similar biases, reasoning patterns and blind spots. Independence of context does not necessarily mean independence of judgment.
+
+The reviewer could inspect the implementation, documentation and recorded evidence, but it could not independently reproduce the live model behaviour, verify the local CLI configuration or examine the full original source material. Therefore, some conclusions remain dependent on the evidence we collected during development.
+
+Another important limitation is human oversight. The system can record my approvals, their timestamps and the content associated with them, but it cannot determine how carefully I reviewed the information. Similarly, the reviewer cannot establish whether my grading decisions were entirely free from personal bias. These are limitations that cannot be resolved through additional automated checks alone.
+
+Most importantly, the reviewer could not establish whether ProductLens actually helps product managers make better decisions. Our evaluation used controlled scenarios, a limited evidence corpus and predefined quality criteria. We did not conduct a real-world study involving independent product managers, actual business decisions or measurable business outcomes.
+
+This project has taught me the difference between verifying that a system follows its defined process and proving that the process delivers meaningful value. ProductLens demonstrated useful safety and control mechanisms, but that does not automatically justify its additional complexity.
+
+Before considering production deployment, I would want independent human evaluators, testing across different model families, a larger evaluation dataset, real product management use cases and stronger approval-integrity controls.
+
+The independent audit increased my understanding of the system's limitations rather than eliminating them. I remain responsible for deciding where the system should be trusted, where it requires supervision and where it should not be used.
 
 ## 6. Failed cases
 
