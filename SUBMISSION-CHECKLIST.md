@@ -1,83 +1,69 @@
-# Submission checklist (INFO 7375 final project, due 2026-12-20, 11:59 pm ET)
+# Submission checklist (INFO 7375 final project, due Sun 2026-12-20, 11:59 pm ET)
 
-Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the project. Updated 2026-12-20 UTC (evening of 2026-12-19 ET), after the held-out A vs C runs. "Aditya" means the item must be his own work or decision.
+Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 points: implementation and explanation 150, FRICTIONAL 25, GitHub posting 25, relative quartile 50). Updated 2026-12-20 (early morning ET), after the blind packet was prepared. **Aditya** marks work that must be his own words, actions or decisions. Times are estimates.
 
-## Built system (rubric: loop, tools, state, stop condition, human gate)
+---
 
-- [x] Loop with exits and a budget: `productlens/loop.py`, `budget.py`
-- [x] Tools with a permission policy enforced in code: `policy.py`
-- [x] State that survives a restart: `state.py`
-- [x] Stop condition that is not "the model said done": `Run.success_problems`
-- [x] Human gates bound to what was seen (sha256): `gates.py`
-- [x] Contract tests T01–T50 plus 17 more (67 in all), and the mutation check (12/12)
+## P0: mandatory, in working order (finish all of these before submitting)
 
-## Evaluation (in Aditya's agreed order)
+| # | Item | Rubric line | Owner | Est. |
+|---|---|---|---|---|
+| 1 | [ ] **Blind grading** of all 20 briefs in `eval/blind/grades.csv`, using `eval/GRADING-GUIDE.md`. No blanks, nothing excluded | Evaluation (30) | **Aditya** | 2–3 h |
+| 2 | [ ] **At least 5 failure cases** from held-out briefs in `eval/FAILURE-CASES.md` | Evaluation: "at least five deliberate failure cases" | **Aditya** | in 1 |
+| 3 | [ ] Commit the completed grades **before** unblinding; then Aditya runs `score`; then commit the key, checked against its hash `4a11ff37…` | Evaluation; honesty | Claude Code / **Aditya** (runs `score`) | 10 min |
+| 4 | [ ] Results against `packet/plan.md` §10, unchanged: held-out and all-20 views; partial runs reported; fill in the after-unblinding failure-case fields from the logs | Evaluation: "claims no stronger than the evidence" | Claude Code drafts, **Aditya** checks | 45 min |
+| 5 | [ ] **Audit predictions**, written *before* the review | Controlled failure and audit (20) | **Aditya** | 15 min |
+| 6 | [ ] Independent review by a fresh reviewer subagent that is not given those predictions | same | Claude Code | 30 min |
+| 7 | [ ] **Judge each finding** (genuine or false positive) and write the **Gap Account** (what a reviewer of that kind could never reach) | same | **Aditya** | 30–45 min |
+| 8 | [ ] `packet/audit-note.md`: predictions, findings with his judgements, failed cases, Gap Account | same, plus packet | Claude Code assembles, **Aditya's** judgements and words | 20 min |
+| 9 | [ ] `packet/evidence.md`: exact commands and observed results, **separated into code inspection, fixture output, model output and human observation** | Packet | Claude Code drafts, **Aditya** checks | 45 min |
+| 10 | [ ] `packet/artifact.md`: the working system and the exact way to run it | Packet | Claude Code drafts, **Aditya** checks | 20 min |
+| 11 | [ ] **Sign-off**: what was checked and how, real **"Not checked"** entries, what is not claimed, signed or withheld. **Driver's seat**: what Claude did, what Aditya did, and why that part stays his | Packet integrity and decision (15) | Claude Code proposes a "not checked" list; **Aditya** writes and signs | 30 min |
+| 12 | [ ] `packet/transfer-reflection.md`: what he will hand to an agent, what he will keep practising, and the **ship / narrow / defer / stop** decision with reasons from the evidence | same | **Aditya** | 30 min |
+| 13 | [ ] **Stranger run** and `STRANGER-RUN.md`: who, what they did, where they got stuck, what changed. If no one is available, the rubric allows saying so and describing a clean-clone test he did himself | Demo and stranger run (15) | **Aditya** (and the friend) | 30–60 min |
+| 14 | [ ] **`FRICTIONAL.md`**: specific attempts and what happened; what he checked, changed or learned, including what is unresolved; what he accepted, changed or rejected from Claude; links to commits, prompts and tests. Worth **25 points** | FRICTIONAL (25) | **Aditya** (Claude Code can list commit hashes to cite) | 45–60 min |
+| 15 | [ ] `SOURCES.md`: add **what Aditya wrote and what Claude contributed** (required by the rubric), plus "Other references" | Submit list; AI use | Claude Code drafts the contribution list from `DECISIONS.md`, **Aditya** confirms; Other references: **Aditya** | 20 min |
+| 16 | [ ] `README.md`: one line on how the project changed since the October pitch (pointing to `packet/brief.md` §9); recording link, filename and SHA-256; final what ran / what did not | Submit list; "say so in your README" | Claude Code | 15 min |
+| 17 | [ ] **Link check**: every link between documents opens and says what it claims | Packet integrity: "links hold" | Claude Code runs it, **Aditya** spot-checks | 20 min |
+| 18 | [ ] **Demo**, 5 minutes or less, in his own voice, showing the system running and where the loop, tools and human gate are. MP4 kept out of git; upload it and get a link; record filename and SHA-256 | Demo (15); GitHub posting (7) | **Aditya** | 60 min |
+| 19 | [ ] **Course repo**: copy into `fall-2026/aditya-h/final-project/` (files, not history), commit and push, and note the commit hash | GitHub posting (25) | Claude Code copies; **Aditya** approves the push | 20 min |
+| 20 | [ ] **Zip** `Hasija_Aditya_INFO7375_FinalProject.zip` (no caches, credentials, `corpus_raw/`, `runs/`, `out/` or MP4) | Submit | Claude Code builds; **Aditya** checks | 10 min |
+| 21 | [ ] **Canvas**: zip, GitHub folder link, exact commit hash, run instructions, recording link, filename and SHA-256 | GitHub posting | **Aditya** submits | 10 min |
 
+**Critical path:** grading (1–4) → audit (5–8) → packet and sign-off (9–12). The stranger run (13), FRICTIONAL (14) and demo (18) can happen in parallel, for example while the reviewer subagent runs. Then 15–17 → 19–21.
+
+## P1: commitments Aditya made (not rubric points, but must not be dropped)
+
+- [ ] After submission, delete `corpus_raw/`: the temporary data-boundary exception (`DECISIONS.md`).
+- [ ] The plain-language **final explanation document** Aditya asked for, covering: evolution and the 4 interview rounds, decisions, architecture, corpus and licensing, the source-permission mistake and history remediation, the number-check fix (50 → 56 → 67 tests), the mutation-testing correction, source caveats, controlled failures, evaluation results, limitations, lessons, roadmap, and how to present it in PM interviews. Do it after P0 if time is short. It can follow submission, because it is for Aditya, not the grader.
+
+## Optional: do not start before the deadline
+
+- Ask GitHub Support to purge the old pre-rewrite commits.
+- Fix the known limitations: years and document numbers read as statistics, "percentage points", claim-id reuse, no progress output, Ctrl+C state, the single-revision limit. **Roadmap only; any code change now would void the freezes.**
+- Approach B, repeat runs, another model family, HTML polish.
+
+---
+
+## Done
+
+**Built system**
+- [x] Loop with exits and a budget (`productlens/loop.py`, `budget.py`); tools with an enforced permission policy (`policy.py`); state that survives a restart (`state.py`); a stop condition that is not "the model said done" (`Run.success_problems`); human gates bound to a SHA-256 of what was seen (`gates.py`)
+- [x] Contract tests T01–T50 plus 17 more (67 in all); mutation check 12/12; runs from a fresh clone (checked 2026-12-19 and 2026-12-20)
+- [x] `CONTRACT.md` with Aditya's signed gate (a484362), written before implementation
+- [x] Six packet documents in Aditya's words: brief, data-boundary, action-surface map, plan, gates, pre-mortem
+
+**Evaluation**
 - [x] Corpus and reference facts approved and frozen (`corpus/FREEZE.json`, tag `corpus-freeze-2026-12-19` → 2771a2d)
-- [x] Live F9 controlled failure: `evidence/live-f9-2026-12-20.md`
-- [x] Live F3 controlled failure: `evidence/live-f3-2026-12-20.md`; combined in `evidence/controlled-failures.md`
-- [x] Live planted-failure suite (F1–F9 plus clean controls), run by Aditya: code 24/36, evaluator 36/36 (checked by wording), 0/4 false alarms for each; `evidence/live-suite-2026-12-20.md`
-- [x] Development A vs C (S01, S02, S03, S05, S07, S08), run by Aditya: 12/12 runs recorded (1 C run `partial` by the stop rule), $0.1505, no blocking problem; `evidence/ab-development-2026-12-20.md`. **Do not open the raw A vs C files before blind grading**
-- [x] Prompts and configuration frozen before the held-out runs: `eval/PROMPT-CONFIG-FREEZE.json` and `.sha256` (25 files; tag `prompts-config-freeze-2026-12-20`). Check with `shasum -a 256 -c eval/PROMPT-CONFIG-FREEZE.sha256` before running
-- [x] Held-out A vs C (S04, S06, S09, S10), run by Aditya after verifying the freezes: 8/8 runs recorded (2 C `partial` by the stop rule), $0.0969, within budget; `evidence/ab-held-out-2026-12-20.md`. **Do not open the raw A vs C files before blind grading**
-- [ ] Blind grading. The packet was prepared on 2026-12-20: 20 briefs in `eval/blind/`, guide `eval/GRADING-GUIDE.md`, key hash in `evidence/blind-packet-2026-12-20.md`.
-  - [ ] Aditya grades all 20 rows of `eval/blind/grades.csv` (no blanks; nothing excluded).
-  - [ ] Aditya records at least 5 held-out failure cases in `eval/FAILURE-CASES.md`.
-  - [ ] Claude Code commits the completed grades **before** unblinding.
-  - [ ] Aditya runs `python3 -m productlens.evaluation score`; Claude Code commits the key (checked against its hash) and fills in the after-unblinding fields from the logs.
-- [ ] Results against the thresholds in `packet/plan.md` §10, unchanged, reported honestly
+- [x] Controlled failures F9 and F3, run by Aditya: `evidence/controlled-failures.md`
+- [x] Live planted-failure suite (code 24/36, evaluator 36/36, 0/4 false alarms each): `evidence/live-suite-2026-12-20.md`
+- [x] Development A vs C, 12/12 runs recorded: `evidence/ab-development-2026-12-20.md`
+- [x] Prompts and configuration frozen (tag `prompts-config-freeze-2026-12-20`)
+- [x] Held-out A vs C, 8/8 runs recorded: `evidence/ab-held-out-2026-12-20.md`
+- [x] Blind packet prepared, 20/20 briefs including the 3 partial runs: `evidence/blind-packet-2026-12-20.md`
+- [x] Grading rules confirmed by Aditya (2026-12-20): `eval/GRADING-GUIDE.md`
 
-## Review (Aditya's judgement required)
+**Repository documents**
+- [x] `DECISIONS.md` kept current; `SOURCES.md` corpus credits and licences; `README.md` kept current
 
-- [ ] **Independent audit:**
-  - [ ] Aditya writes his predictions *before* the audit.
-  - [ ] A reviewer subagent audits the system.
-  - [ ] Aditya judges each finding: genuine or false positive.
-- [ ] **Gap Account:** what the audit found against what Aditya predicted, in his words
-- [ ] **Stranger run:** Aditya's friend runs it from the README alone; record what happened (`STRANGER-RUN.md`)
-- [ ] **Final sign-off and decision:** ship, narrow, defer or stop, in Aditya's words
-
-## Packet documents (10)
-
-- [x] `packet/brief.md` (Aditya)
-- [x] `packet/data-boundary.md` (Aditya)
-- [x] `packet/action-surface-map.md` (Aditya)
-- [x] `packet/plan.md` (Aditya)
-- [x] `packet/gates.md` (Aditya)
-- [x] `packet/pre-mortem.md` (Aditya)
-- [ ] `packet/evidence.md`: Claude Code drafts from the results, Aditya checks
-- [ ] `packet/artifact.md`: Claude Code drafts, Aditya checks
-- [ ] `packet/audit-note.md`: after the audit; Aditya's judgements
-- [ ] `packet/transfer-reflection.md`: **Aditya's own words**
-
-## Repository documents
-
-- [x] `CONTRACT.md` with Aditya's signed gate (a484362)
-- [x] `DECISIONS.md` (who decided what), kept current
-- [x] `SOURCES.md`: corpus credits and licences
-  - [ ] "Other references" section: **Aditya**
-- [ ] `FRICTIONAL.md` entries: **Aditya's own words**. The 2026-12-07 entry is still empty, and the build friction since then is not yet written up.
-- [x] `README.md`: what was built, how to run it, what ran, limitations; kept current
-
-## Demo and submission
-
-- [ ] Demo, 5 minutes or less, in Aditya's own voice. The MP4 stays out of git; record its SHA-256.
-- [ ] Copy into the course repo `fall-2026/aditya-h/final-project/` at submission (files, not history)
-- [ ] Zip named `Hasija_Aditya_INFO7375_FinalProject.zip`
-- [ ] Canvas gets: GitHub folder link, final commit hash, MP4 SHA-256
-- [ ] After submission: delete `corpus_raw/` (data-boundary exception), and optionally ask GitHub Support to purge the old pre-rewrite commits
-
-## Final explanation document (plain language, for Aditya)
-
-- [ ] Write it, covering:
-  - the project's evolution and the 4 interview rounds;
-  - decisions and their reasons;
-  - architecture;
-  - the corpus review and licensing;
-  - the source-permission mistake and the history remediation;
-  - the number-check fix (50 → 67 tests) and the mutation-testing correction;
-  - the controlled failures;
-  - evaluation results;
-  - limitations: UX, Ctrl+C, id collisions, percentage points, evaluator variability, thin evidence;
-  - the roadmap;
-  - how to present the project in PM interviews.
+**Do not open before grading is finished:** `eval/blind/.key.json`, `eval/results/ab-*-live.json`, `evidence/ab-development/`, `evidence/ab-held-out/`, `runs/`.

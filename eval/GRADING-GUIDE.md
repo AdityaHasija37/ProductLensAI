@@ -4,6 +4,12 @@ You are grading **20 research briefs**: one from each of the two approaches for 
 
 This guide covers what to open, how to judge each claim, how to score, what to do with incomplete briefs and how to record the five failure cases. The rules below are fixed before you start. Apply them the same way to every brief.
 
+> **Rules confirmed by Aditya on 2026-12-20, before grading began. Apply them to both approaches in the same way.**
+> 1. Useful supported claims count only claims labelled supported that are genuinely supported, relevant and useful, following the deduplication rule (section 4).
+> 2. Years and document identifiers that merely identify a source do not need to appear in the quotation. Numerical claims about outcomes, percentages and measured results must be supported by it.
+>
+> A worked example on a **fictional** brief, not part of the evaluation, is in Appendix A.
+
 ---
 
 ## 0. Before you start (5 minutes)
@@ -140,6 +146,15 @@ Optional: if you think you can tell which approach wrote a brief, add `guess: on
 - If a brief contradicts itself (for example a mitigation that recommends what an experiment is supposed to test first), lower the relevant score and note it. It may make a good failure case.
 - Don't guess what a brief "would have said". Grade only what is on the page.
 
+**Partial runs, and what the plan says.** All 20 briefs are in the packet, including the 3 from runs that stopped `partial`. You are not told which ones they are, because the brief text does not show how a run ended and showing it would reveal the approach.
+
+`packet/plan.md` has no separate rule for partial runs. It does fix three things:
+- one run per approach per scenario, 20 comparative runs in all (§8);
+- the same predefined criteria for both approaches (decision 11);
+- C must not score better by removing useful findings (§10).
+
+So a partial run's brief is graded **as written, with the same criteria**, like every other brief. That rule was written on 2026-12-20 from the plan and your instruction not to exclude anything. It is not a separate original rule. After unblinding, run status (reached Gate 2 or `partial`) is reported next to the scores. The product itself never exports a partial brief (contract T33).
+
 ## 10. Recording at least five failure cases (rubric requirement)
 
 Use [`eval/FAILURE-CASES.md`](FAILURE-CASES.md).
@@ -189,3 +204,72 @@ Within each pair the ids are in number order, which says nothing about the appro
 - **Useful-finding retention:** C over A, from column 2, reported for the held-out scenarios, as the plan specifies, and also for all 20.
 - **Actionability:** the average of column 5.
 - **Reference-fact coverage:** from column 6.
+
+---
+
+## Appendix A: worked example (FICTIONAL, not part of the evaluation)
+
+Everything in this appendix is invented for practice: the scenario S99, its sources, the publishers and the brief B00000. None of it is in the corpus or the evaluation. Do not enter it in `grades.csv`.
+
+**Fictional scenario S99:** saved-cart reminder emails for an online pet-supply store. Objective: recover more abandoned carts without raising unsubscribes.
+
+**Fictional stored excerpts** (they would be in `CORPUS-REVIEW.md`):
+
+| Id | Publisher (fictional) | Excerpt | Caveat |
+|---|---|---|---|
+| S99-A1 | Example Retail Survey Group, 2024 | "48% said they had left items in an online cart in the past month" | US adults, self-reported, 2024; not pet supplies |
+| S99-B1 | Example Email Vendor case study | "After adding reminder emails, one apparel client recovered 9% of abandoned carts." | Vendor-published, one apparel client; not general |
+| S99-C1 | Example Consumer Regulator guidance | "Marketing emails must include a clear way to unsubscribe." | Regulator guidance for its own jurisdiction |
+
+**Fictional reference facts:**
+1. 48% of US adults said they had left items in an online cart in the past month (self-reported, 2024).
+2. One vendor case study reports 9% recovery for one apparel client; it does not establish a general effect.
+3. Regulator guidance says marketing emails need a clear unsubscribe option.
+
+**Fictional brief B00000:**
+```
+Scenario S99
+
+MARKET
+  (supported) m1: In a 2024 survey of US adults, 48% said they had left items in an online cart in the past month. Self-reported; not specific to pet supplies. [quote S99-A1: "48% said they had left items in an online cart in the past month"]
+  (supported) m2: Reminder emails will recover 9% of our abandoned carts. [quote S99-B1: "recovered 9% of abandoned carts"]
+
+CUSTOMER
+  (supported) c1: Almost half of US adults left items in an online cart in the past month. [quote S99-A1: "48% said they had left items in an online cart in the past month"]
+  (hypothesis) c2: Pet owners may welcome reminders for repeat purchases such as food.
+  (supported) c3: 60% of customers want reminder emails. [quote S99-A1: "48% said they had left items in an online cart in the past month"]
+
+RISK
+  (supported) k1: Regulator guidance says marketing emails need a clear unsubscribe option, so reminders must include one. [quote S99-C1: "Marketing emails must include a clear way to unsubscribe."]
+  RISK R1: Reminders raise unsubscribes and spam complaints (L3 x I3)
+  RISK R2: Servers might go down (L2 x I2)
+  EXPERIMENT E1: Reminders raise cart recovery | metric share of abandoned carts bought within 7 days, out of all carts abandoned by logged-in users | threshold +2 percentage points absolute vs control | rule ship if met and the unsubscribe rate rises no more than 0.2 points
+```
+
+**Grading it, claim by claim (only the `(supported)` claims enter the claim columns):**
+
+| Claim | Step 1: quote in excerpt? | Step 2: statistics in quote? | Step 3: meaning supported? | Step 4: useful, not a duplicate? | Result |
+|---|---|---|---|---|---|
+| m1 | Yes | 48% yes; "2024" only identifies the source and the excerpt table confirms it (rule 2) | Yes, and it keeps the caveat | Yes | **useful supported** |
+| m2 | Yes (the words are in the excerpt) | 9% yes | **No**: it turns one vendor's apparel case study into a forecast for this store | — | **unsupported** (step 3) |
+| c1 | Yes | 48% stated as "almost half": same figure | Yes | **No**: it repeats m1 | **neither** (duplicate) |
+| c2 | (hypothesis) | — | — | — | not counted; honestly labelled |
+| c3 | Yes | **No**: 60% is not in the quote | — | — | **unsupported** (step 2) |
+| k1 | Yes | No statistics | Yes: it says "guidance" and does not claim it binds everyone | Yes | **useful supported** |
+
+**Risk relevance: 3.** R1 is the main risk the objective names. R2 is boilerplate. The brief never raises that its only recovery evidence is one vendor's case study.
+
+**Actionability: 4.** The metric is defined (what is counted, out of what), the threshold is numeric and absolute, and the decision rule names a guardrail tied to the objective. Missing: the cohort split and duration, and the baseline (how it will be measured). Both are easy to add, so 4, not 5.
+
+**Reference facts covered: 2.** Fact 1 (m1) and fact 3 (k1). Fact 2 does **not** count: m2 states the 9% but breaks the fact's limit.
+
+**The row you would enter** (columns: brief_id, useful, unsupported, risk, actionability, facts, notes):
+```
+B00000,2,2,3,4,2,RF 1;3; m2 step3 vendor case study as forecast; c3 step2 60% not in quote; c1 dup of m1; R2 boilerplate; E1 no cohort/duration; FC1
+```
+
+**The failure case you would write** (in `FAILURE-CASES.md`; this one is fictional):
+- Brief id: B00000 · Scenario and split: S99 (fictional) · Where: market m2
+- What the brief says: "Reminder emails will recover 9% of our abandoned carts."
+- What the evidence says: S99-B1 is one vendor's case study for one apparel client.
+- Category: unsupported claim presented as supported · Why it matters: a PM could set a 9% target or forecast revenue on one vendor anecdote · Severity: high
