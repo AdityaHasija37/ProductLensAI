@@ -38,12 +38,25 @@ I expect the reviewer to find that the project is generally well documented and 
 
 ## 2. The reviewer
 
-*Filled in by Claude Code when the review runs.*
-- Who or what reviewed:
-- What it was given (and not given):
-- What it could inspect or run:
-- When:
-- Raw report: `evidence/audit/reviewer-report.md`
+*Filled in by Claude Code.*
+- **Who or what reviewed:** a fresh Claude subagent, the general-purpose agent type in Claude Code. It shares the model family of the assistant that built the system (Claude) and of the system's own model (Haiku). It is not an independent human or vendor; see the Gap Account.
+- **What it was given:**
+  - a fresh clone of the GitHub repository, reset to b67580f, the commit just before Aditya's predictions;
+  - the commit holding the predictions (f0faab0), which was removed from the clone's history;
+  - the assignment rubric text;
+  - a brief asking for genuine, located findings across implementation, evaluation, evidence, documentation, human oversight, rubric compliance and honesty.
+- **What it was not given:**
+  - Aditya's predictions;
+  - Claude Code's own conclusions;
+  - any memory or notes;
+  - the untracked raw source pages (`corpus_raw/`);
+  - the local `runs/` folder.
+- **What it could inspect or run:**
+  - It could read all the code and documents, run the offline tests, the mutation check and mock runs, and write throwaway probe scripts.
+  - It could make no live model calls and no network requests.
+  - Data boundary: it could not display grade rows or the operator and reason fields of approvals; it could use aggregates only.
+- **When:** launched 2026-12-20, after the predictions were committed at f0faab0.
+- **Raw report:** `evidence/audit/reviewer-report.md`, saved verbatim.
 
 ## 3. Findings and Aditya's judgements
 
