@@ -19,7 +19,7 @@ from pathlib import Path
 
 from .budget import Ledger
 from .checks import SECTIONS, apply_evidence_checks, grounding_score, validate_section
-from .corpus import load_scenario
+from .corpus import load_scenario, public_view
 from .gates import decide, gate_hash
 from .loop import Run, make_planted_claim, prompt_text
 from .models import ModelError, make_model, parse_json
@@ -118,7 +118,7 @@ def code_catches(sections, target, scenario):
 
 def evaluator_issues(model, sections, scenario, ledger=None, budget=None):
     task = {"feature": scenario["feature"], "objective": scenario["objective"], "sections": sections,
-            "sources": [{k: s[k] for k in ("id", "publisher", "excerpt")} for s in scenario["sources"]]}
+            "sources": [public_view(s, ("id", "publisher", "excerpt", "caveat")) for s in scenario["sources"]]}
     if budget:
         budget.before_call(ledger)
     r = model.complete("evaluator", prompt_text("evaluator"), f"<task>{json.dumps(task, ensure_ascii=False)}</task>")
@@ -207,7 +207,7 @@ def run_baseline(sid, model, ledger, budget):
     sc = load_scenario(sid)
     budget.before_call(ledger)
     task = {"feature": sc["feature"], "objective": sc["objective"],
-            "sources": [{k: s[k] for k in ("id", "publisher", "title", "url", "accessed", "excerpt")} for s in sc["sources"]]}
+            "sources": [public_view(s) for s in sc["sources"]]}
     r = model.complete("baseline", prompt_text("baseline"), f"<task>{json.dumps(task, ensure_ascii=False)}</task>")
     budget.record_call(r.cost_usd, ledger)
     rec = {"approach": "A", "scenario": sid, "mode": r.mode, "model": r.model, "cost_usd": r.cost_usd, "latency_s": r.latency_s, "ran": iso()}

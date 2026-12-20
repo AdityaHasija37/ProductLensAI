@@ -16,7 +16,7 @@ from . import __version__
 from .budget import Budget, BudgetExhausted
 from .checks import (SECTIONS, apply_evidence_checks, grounding_score, intake_refusals, numbers_in,
                      required_sections_ok, scan_injection, validate_section)
-from .corpus import CorpusError, load_scenario, source_fingerprint
+from .corpus import CorpusError, load_scenario, public_view, source_fingerprint
 from .gates import GateError, approval_problem, gate_hash, prompt_gate, render_gate1, render_gate2
 from .models import ModelError, SensitiveDataBlocked, parse_json
 from .policy import Policy, PolicyStop, handle_tool_request
@@ -193,7 +193,7 @@ class Run:
             "scenario_id": self.state["scenario_id"], "name": sc["name"], "feature": sc["feature"], "objective": sc["objective"],
             "questions": [{"section": s, "question": QUESTIONS[s]} for s in SECTIONS],
             "sources": [{"id": s["id"], "publisher": s["publisher"], "title": s["title"], "url": s["url"],
-                         "accessed": s["accessed"], "fingerprint": source_fingerprint(s)} for s in sc["sources"]],
+                         "accessed": s["accessed"], "caveat": s.get("caveat"), "fingerprint": source_fingerprint(s)} for s in sc["sources"]],
             "exclusions": EXCLUSIONS,
             "budget": self.budget.limits,
             "data_leaving": ("none (mock mode runs offline)" if self.state["mode"] == "mock" else
@@ -378,7 +378,7 @@ class Run:
             try:
                 r = self.call("evaluator", prompt_text("evaluator"), {
                     "feature": self.scenario["feature"], "objective": self.scenario["objective"],
-                    "sections": sections, "sources": [{k: s[k] for k in ("id", "publisher", "excerpt")} for s in self.scenario["sources"]]})
+                    "sections": sections, "sources": [public_view(s, ("id", "publisher", "excerpt", "caveat")) for s in self.scenario["sources"]]})
                 out = parse_json(r.text)
                 got = out.get("issues")
                 if not isinstance(got, list) or out.get("verdict") not in ("pass", "issues"):
@@ -422,7 +422,7 @@ class Run:
             if name in (self.state.get("section_errors") or {}):
                 self.run_agent(name, issues)
             else:
-                read = [{k: s[k] for k in ("id", "publisher", "title", "url", "accessed", "excerpt")}
+                read = [public_view(s)
                         for s in self.scenario["sources"] if s["id"] in self.policy.approved]
                 self.draft(name, prompt_text("agent"), {"feature": self.scenario["feature"], "objective": self.scenario["objective"],
                                                         "section": name, "turn": 2, "sources_read": read, "issues": issues,
@@ -450,7 +450,7 @@ class Run:
             "objective": self.scenario["objective"], "mode": self.state["mode"], "model": self.state["model"],
             "seeded": bool(self.state.get("plant")), "summary": summary, "sections": sections,
             "grounding": grounding_score(claims),
-            "sources": [{k: s[k] for k in ("id", "publisher", "title", "url", "accessed", "excerpt")} for s in self.scenario["sources"]],
+            "sources": [public_view(s) for s in self.scenario["sources"]],
         }
         self.log("brief_assembled", claims=len(claims), supported=n_sup, incomplete=self.state["incomplete"])
         self.save()

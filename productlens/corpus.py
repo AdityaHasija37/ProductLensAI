@@ -71,10 +71,17 @@ def validate_scenario(data):
     return problems
 
 
+PUBLIC_FIELDS = ("id", "publisher", "title", "url", "accessed", "excerpt", "caveat")
+
+
+def public_view(source, fields=PUBLIC_FIELDS):
+    """The fields agents, the evaluator and the brief may see. `caveat` is included only when present."""
+    return {k: source[k] for k in fields if source.get(k) is not None}
+
+
 def source_fingerprint(source):
-    """Hash of the parts of a source an approval covers (T23)."""
-    keys = ("id", "publisher", "title", "url", "accessed", "excerpt")
-    return sha256_obj({k: source.get(k) for k in keys})
+    """Hash of the parts of a source an approval covers, caveat included (T23)."""
+    return sha256_obj({k: source.get(k) for k in PUBLIC_FIELDS})
 
 
 def list_scenarios(root=None):

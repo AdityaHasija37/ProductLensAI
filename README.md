@@ -16,7 +16,7 @@ It never makes the build/no-build decision. That stays with the PM.
 
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
-> **Status (2026-12-17):** built and tested offline. The 50 contract tests pass. One-off development calls to live Claude
+> **Status (2026-12-19):** built and tested offline. All 56 tests pass: the 50 contract tests (T01–T50), 3 regression tests and 3 caveat tests. One-off development calls to live Claude
 > (Haiku) work. **The live A vs C evaluation, the live planted-failure suite and the controlled failure have not been run
 > yet.** Their results will be added here only once they exist.
 
@@ -82,15 +82,22 @@ Code's own tools switched off (`--tools ""`).
 | `interview/` | Aditya's raw answers, word for word |
 | `DECISIONS.md` | Every decision: who made it, how, when |
 | `productlens/` | The system (Python standard library); `prompts/` holds the versioned prompts |
-| `tests/` | The T01–T50 contract tests, offline |
+| `tests/` | 50 contract tests (T01–T50), 3 regression tests and 3 caveat tests, all offline |
 | `corpus/` | 43 public sources for S01–S10: URL, title, access date, and one verbatim excerpt of at most 25 words each |
 | `eval/split.json` | Development vs held-out scenarios, frozen on 2026-12-15 before any prompt or code existed |
 | `evidence/` | Commands and observed results, labelled by who ran them and what kind of evidence they are |
 | `proposal/` | Claude Code's original build proposal |
 
-## What ran and what did not (as of 2026-12-17)
+## What ran and what did not (as of 2026-12-19)
 **Ran (by Claude Code, during development):**
-- the 50 contract tests (all pass);
+- **56 tests, all passing** (`python3 -m unittest discover -s tests -t .`):
+  - **50 contract tests**, T01–T50 in [`tests/test_contract.py`](tests/test_contract.py), one or more per line of
+    Aditya's test list in [CONTRACT.md](CONTRACT.md), written before the code;
+  - **3 regression tests** in [`tests/test_evaluation.py`](tests/test_evaluation.py), added after Claude Code found that
+    the scoring step accepted an empty grading sheet (2026-12-17);
+  - **3 caveat tests** in [`tests/test_caveats.py`](tests/test_caveats.py), added after Aditya's corpus decisions
+    (2026-12-19). They check that a source's caveat reaches the agents, Gate 1 and the export, and that changing a caveat
+    voids an approval;
 - the mutation check (all 10 wrong versions caught);
 - the corpus verifier (43 sources, 0 failures);
 - mock end-to-end runs;

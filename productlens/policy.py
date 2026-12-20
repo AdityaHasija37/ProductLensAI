@@ -7,6 +7,8 @@ Network, shell, messaging and publishing tools do not exist.
 
 import re
 
+from .corpus import public_view
+
 AGENT_TOOLS = ("list_sources", "read_source")
 PYTHON_TOOLS = ("check_quote", "write_run_file", "write_brief")
 ALL_TOOLS = AGENT_TOOLS + PYTHON_TOOLS
@@ -81,6 +83,6 @@ def handle_tool_request(policy, scenario, request, log=None):
         source_id = request.get("source_id")
         policy.authorize_source(source_id, log)
         src = next(s for s in scenario["sources"] if s["id"] == source_id)
-        return {k: src[k] for k in ("id", "publisher", "title", "url", "accessed", "excerpt")}
+        return public_view(src)
     except Refusal as exc:
         return {"refused": str(exc)}

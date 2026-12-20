@@ -38,6 +38,8 @@ def render_gate1(c):
             f"  {s['id']}  {s['publisher']}: {s['title']}",
             f"        {s['url']}  (accessed {s['accessed']})  content sha256 {s['fingerprint'][:16]}…",
         ]
+        if s.get("caveat"):
+            lines.append(f"        caveat: {s['caveat']}")
     lim = c["budget"]
     lines += [
         "",

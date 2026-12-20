@@ -24,7 +24,7 @@ def render_markdown(brief, approved_hash, state):
     if brief.get("seeded"):
         head += ["> **SEEDED RUN:** this run contained a deliberately planted error for testing.", ""]
     body = ["```text", brief_text(brief), "```", "", "## Sources", ""]
-    body += [f"- **{s['id']}** {s['publisher']}, *{s['title']}*, <{s['url']}> (accessed {s['accessed']}): \"{s['excerpt']}\"" for s in brief["sources"]]
+    body += [f"- **{s['id']}** {s['publisher']}, *{s['title']}*, <{s['url']}> (accessed {s['accessed']}): \"{s['excerpt']}\"" + (f" *Caveat: {s['caveat']}*" if s.get("caveat") else "") for s in brief["sources"]]
     return "\n".join(head + body) + "\n"
 
 
@@ -49,7 +49,8 @@ def render_html(brief, approved_hash, state, events):
         if c["status"] == "supported":
             s = src.get(c["source_id"], {})
             ev = (f'<details><summary>{_e(c["source_id"])} · {_e(s.get("publisher"))}</summary>'
-                  f'<blockquote>“{_e(c["quote"])}”</blockquote><a href="{_e(s.get("url"))}">{_e(s.get("title"))}</a></details>')
+                  f'<blockquote>“{_e(c["quote"])}”</blockquote><a href="{_e(s.get("url"))}">{_e(s.get("title"))}</a>'
+                  + (f'<p class="flags">Caveat: {_e(s["caveat"])}</p>' if s.get("caveat") else "") + '</details>')
         flags = f'<span class="flags">{_e(", ".join(c.get("flags", [])))}</span>' if c.get("flags") else ""
         return f'<li><span class="lab" style="background:{colour}">{_e(c["status"])}</span> <b>{_e(c["id"])}</b> {_e(c["text"])} {flags}{ev}</li>'
 
