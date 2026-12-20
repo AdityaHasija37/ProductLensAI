@@ -91,7 +91,7 @@ The full text of each finding, with the reviewer's probes and suggested fixes, i
 
 ## 4. Predictions against findings
 
-*Which predictions were confirmed, which were missed, and which findings were not predicted. Drafted by Claude Code. Aditya made no changes to it before confirming the audit note on 2026-12-20; his own conclusions are in sections 3 and 5.*
+*Which predictions were confirmed, which were missed, and which findings were not predicted. Drafted by Claude Code. Aditya did not edit it; his own conclusions are in sections 3 and 5.*
 
 | Prediction | Confidence | Findings that bear on it | Outcome (draft) |
 |---|---|---|---|
