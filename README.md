@@ -16,7 +16,7 @@ It never makes the build/no-build decision. That stays with the PM.
 
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
-> **Status (2026-12-19):** built and tested offline. All 56 tests pass: the 50 contract tests (T01–T50), 3 regression tests and 3 caveat tests. One-off development calls to live Claude
+> **Status (2026-12-19):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. One-off development calls to live Claude
 > (Haiku) work. **The live A vs C evaluation, the live planted-failure suite and the controlled failure have not been run
 > yet.** Their results will be added here only once they exist.
 
@@ -61,7 +61,7 @@ Code's own tools switched off (`--tools ""`).
 | `python3 -m productlens.evaluation suite [--model claude-cli]` | Planted failures F1–F9 plus clean drafts |
 | `python3 -m productlens.evaluation ab --split development\|held_out` | A (one prompt) vs C (full workflow), live |
 | `python3 -m productlens.evaluation blind` / `score` | Randomly labelled briefs for blind grading, then unblind and score |
-| `python3 tools/mutation_check.py` | Ten deliberately wrong versions of the code: does the test suite catch each one? |
+| `python3 tools/mutation_check.py` | Twelve deliberately wrong versions of the code: does the test suite catch each one? (An unmutated control copy must pass first.) |
 | `python3 corpus/verify_corpus.py` | Re-check every corpus excerpt (≤25 words, fields present, and matches the page if the local copy exists) |
 
 ## Where the agentic parts live
@@ -82,7 +82,7 @@ Code's own tools switched off (`--tools ""`).
 | `interview/` | Aditya's raw answers, word for word |
 | `DECISIONS.md` | Every decision: who made it, how, when |
 | `productlens/` | The system (Python standard library); `prompts/` holds the versioned prompts |
-| `tests/` | 50 contract tests (T01–T50), 3 regression tests and 3 caveat tests, all offline |
+| `tests/` | 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests, all offline |
 | `corpus/` | 43 public sources for S01–S10: URL, title, access date, and one verbatim excerpt of at most 25 words each |
 | `eval/split.json` | Development vs held-out scenarios, frozen on 2026-12-15 before any prompt or code existed |
 | `evidence/` | Commands and observed results, labelled by who ran them and what kind of evidence they are |
@@ -90,7 +90,7 @@ Code's own tools switched off (`--tools ""`).
 
 ## What ran and what did not (as of 2026-12-19)
 **Ran (by Claude Code, during development):**
-- **56 tests, all passing** (`python3 -m unittest discover -s tests -t .`):
+- **67 tests, all passing** (`python3 -m unittest discover -s tests -t .`):
   - **50 contract tests**, T01–T50 in [`tests/test_contract.py`](tests/test_contract.py), one or more per line of
     Aditya's test list in [CONTRACT.md](CONTRACT.md), written before the code;
   - **3 regression tests** in [`tests/test_evaluation.py`](tests/test_evaluation.py), added after Claude Code found that
@@ -98,8 +98,14 @@ Code's own tools switched off (`--tools ""`).
   - **3 caveat tests** in [`tests/test_caveats.py`](tests/test_caveats.py), added after Aditya's corpus decisions
     (2026-12-19). They check that a source's caveat reaches the agents, Gate 1 and the export, and that changing a caveat
     voids an approval;
-- the mutation check (all 10 wrong versions caught);
-- the corpus verifier (44 sources after the 2026-12-19 terms review, 0 failures; see `corpus/CORPUS-REVIEW.md`);
+  - **8 number-check tests** in [`tests/test_number_words.py`](tests/test_number_words.py), added after Aditya's corpus
+    approval (2026-12-19): "Sixty-three percent" and "63%" match, a wrong number is caught in digits or words, A and C
+    use the same check, and the planted F3/F9 claims keep their failure mechanisms;
+  - **3 attribution tests** in [`tests/test_attribution.py`](tests/test_attribution.py) (2026-12-19): each source's
+    credit and licence appear at Gate 1 and beside excerpts in both exports, changing them voids an approval, and the
+    model never receives them;
+- the mutation check (all 12 wrong versions caught, after an unmutated control copy passes);
+- the corpus verifier (44 sources after the 2026-12-19 terms review, 0 failures; it also checks licences, terms verdicts, blocked hosts and the freeze record; see `corpus/CORPUS-REVIEW.md` and `corpus/FREEZE.json`);
 - mock end-to-end runs;
 - 7 one-off live Haiku calls to check the adapter and the prompt formats on S01, a development scenario (`evidence/`).
 

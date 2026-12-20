@@ -25,14 +25,20 @@ MUTATIONS = [
     ("export with stale approval (the contract's wrong version)", "productlens/loop.py", "        if problem:\n            self.log(\"export_refused\"", "        if False:\n            self.log(\"export_refused\""),
     ("evaluator failure read as a pass", "productlens/loop.py", '"severity": "critical", "kind": "evaluator_failed"', '"severity": "minor", "kind": "evaluator_failed"'),
     ("labels trusted from the model", "productlens/checks.py", '        c["status"] = final\n', '        c["status"] = proposed\n'),
+    ("exports drop credit and licence (added 2026-12-19)", "productlens/loop.py", '"sources": [public_view(s, EXPORT_FIELDS) for s in self.scenario["sources"]],', '"sources": [public_view(s) for s in self.scenario["sources"]],'),
+    ("spelled-out percentages ignored (added 2026-12-19)", "productlens/checks.py", "    for m in NUMBER.finditer(spelled_to_digits(text)):\n", "    for m in NUMBER.finditer(text or \"\"):\n"),
 ]
 
 
 def run_case(name, rel, old, new):
     tmp = Path(tempfile.mkdtemp(prefix="pl-mut-"))
     try:
-        for d in ("productlens", "tests"):
+        for d in ("productlens", "tests", "corpus"):  # corpus: tests that load a real scenario (S01 fixtures)
             shutil.copytree(ROOT / d, tmp / d)
+        if rel is None:  # control: the unmutated copy must pass, so a "catch" is never a broken sandbox
+            proc = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=tmp,
+                                  capture_output=True, text=True, timeout=300)
+            return name, "passes" if proc.returncode == 0 else "SANDBOX BROKEN:\n" + proc.stderr[-2000:]
         target = tmp / rel
         src = target.read_text()
         if src.count(old) != 1:
@@ -49,6 +55,10 @@ def run_case(name, rel, old, new):
 
 
 def main():
+    control = run_case("unmutated copy (control)", None, None, None)
+    print(f"- {control[0]}: {control[1]}")
+    if control[1] != "passes":
+        return 1
     results = [run_case(*m) for m in MUTATIONS]
     for name, outcome in results:
         print(f"- {name}: {outcome}")

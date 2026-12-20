@@ -16,7 +16,8 @@
       "excerpt_words": 19,
       "page_sha256": "ce73fb8a112f9e75e628a6c279aeb00d0f719b19d3bd3f3d97cd4e475af15d26",
       "terms_note": "PUBLIC DOMAIN: 'information on Board's website is in the public domain and may be copied and distributed without permission' per https://www.federalreserve.gov/disclaimer.htm (checked 2026-12-19)",
-      "caveat": "All US adults; general financial-resilience background only, not specific to international students."
+      "caveat": "All US adults; general financial-resilience background only, not specific to international students.",
+      "license": "Public domain (Federal Reserve Board)"
     },
     {
       "id": "S05-C1",
@@ -30,7 +31,8 @@
       "excerpt_words": 21,
       "page_sha256": "709e461b3f2ca9d28df14e0838d527042752e9ae4d6f8e6ac8fb24616bafb98f",
       "terms_note": "US federal government work (public domain); no quotation restriction found",
-      "caveat": "General US consumer guidance on international money transfers; not specific to students."
+      "caveat": "General US consumer guidance on international money transfers; not specific to students.",
+      "license": "Public domain (US federal government work)"
     },
     {
       "id": "S05-U1",
@@ -43,7 +45,8 @@
       "excerpt": "F-1 students may not work off-campus during the first academic year, but may accept on-campus employment subject to certain conditions and restrictions.",
       "excerpt_words": 22,
       "page_sha256": "8c3406d13b6cadb4ca4cae56ac1a95c70b676b9dde2e885311e611ba68c83e62",
-      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)"
+      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)",
+      "license": "Public domain (US federal government work)"
     },
     {
       "id": "S05-D1",
@@ -56,7 +59,8 @@
       "excerpt": "F-1 students must prove they have the financial ability (e.g., present bank statements) to pay for tuition and living expenses while studying.",
       "excerpt_words": 22,
       "page_sha256": "152061d67eda528000215e694375c7123a4c7871a19118f6cb507fd7c4308b74",
-      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)"
+      "terms_note": "US federal government work (public domain); no copyright notice found on page (checked 2026-12-19)",
+      "license": "Public domain (US federal government work)"
     }
   ]
 }

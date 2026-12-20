@@ -32,3 +32,24 @@ Run by Claude Code and two subagents, applying Aditya's rule: "replace where quo
 - **Planted claims on S01:** F9 now uses S01-E1's "12%" and passes the code checks ('supported', no flags), as the pre-mortem predicts. F3 uses "35%" and is downgraded with `number_not_in_quote:35%`.
 - **Frozen files** (`eval/split.json`, `packet/*`, `CONTRACT.md`) have no changes.
 - **Found:** the number check reads digits only. S05-F1 and S09-F1 state their figures in words, so a correct claim citing them as "63%" or "14%" would be downgraded. This is not fixed; it is open decision 2 in `corpus/CORPUS-REVIEW.md`.
+
+## Final verification before the freeze (after Aditya's approval with corrections)
+
+Run by Claude Code on 2026-12-19 (ET). Aditya has not re-run these himself.
+
+| Check | Result |
+|---|---|
+| `python3 corpus/verify_corpus.py` | 10 scenarios, 44 sources, 0 failures; all 44 raw-verified; licences, terms verdicts and blocked hosts checked |
+| `python3 -m unittest discover -s tests -t .` | 67 tests, OK: 50 contract (T01–T50), 3 scoring regression, 3 caveat, 8 number-check, 3 attribution |
+| `python3 tools/mutation_check.py` | Unmutated control passes; 12/12 wrong versions caught, each by its own relevant tests |
+| Mock planted-fault suite (offline) | Code catches F1–F4, F7, F8 at 4/4; F5, F6, F9 left to the evaluator (0/4 in mock, expected); clean drafts 0 false alarms. Unchanged by the number-check change |
+| F9 fixture (S01-E1, "12%") | Quote and number checks pass: `('supported', [])`. This is the mechanism the pre-mortem predicts |
+| F3 fixture (S01-E1, "35%") | Downgraded: `('hypothesis', ['number_not_in_quote:35%'])` |
+| Offline mock S01 runs (plain, F9, F3) | All three succeeded with scripted gate answers (operator "Claude Code (offline mock check, not Aditya)"; not a human decision). Exports verified; each `brief.md` carries 4 credit and 4 licence lines. In the F9 run, the mock evaluator missed K9, as expected for mock |
+| Frozen earlier | `eval/split.json` = bc8232c, `packet/plan.md` and `packet/pre-mortem.md` = b18f001, `CONTRACT.md` = a484362, byte-identical |
+| No code reads `corpus_raw/` | `grep -rn corpus_raw productlens/` finds nothing |
+| Removed-source copies | None left locally (searched the repo, `corpus_raw/` and Claude Code's scratch area) |
+
+**Counts at freeze:** 10 scenarios, 44 sources, 44 reference facts, 67 tests, 12 mutations. The corpus went from 43 sources (12-17) to 44: 18 removed, 19 added.
+
+**Freeze:** `corpus/FREEZE.json`, `frozen_at` 2026-12-20T03:44:32+00:00 (10:44 pm ET, 2026-12-19). It holds the SHA-256 of 15 files: the 10 `sources.json` files, `REFERENCE-FACTS.md`, the split, the plan, the pre-mortem and the contract. The verifier fails if any of them changes.

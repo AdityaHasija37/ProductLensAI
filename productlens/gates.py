@@ -40,6 +40,10 @@ def render_gate1(c):
         ]
         if s.get("caveat"):
             lines.append(f"        caveat: {s['caveat']}")
+        if s.get("license"):
+            lines.append(f"        licence: {s['license']}")
+        if s.get("attribution"):
+            lines.append(f"        credit: {s['attribution']}")
     lim = c["budget"]
     lines += [
         "",

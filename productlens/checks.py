@@ -14,11 +14,38 @@ SECTIONS = ("market", "customer", "risk")
 
 NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*(?:\s?%|\s?percent)?", re.I)
 
+# Spelled-out percentages ("Sixty-three percent", "fourteen per cent", "one hundred percent") are rewritten
+# as digits before extraction, in claims and quotes alike, so "63%" and "Sixty-three percent" compare equal
+# and a wrong number written in words is still caught. Only words directly followed by "percent"/"per cent"
+# are converted; other number words ("one-try", "five firms") are left alone.
+_UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+          "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
+_WORD_PCT = re.compile(
+    r"\b(?:(?P<hundred>(?:one|a)[\s-]+hundred)"
+    r"|(?P<tens>" + "|".join(_TENS) + r")(?:[\s-]+(?P<unit>" + "|".join(_UNITS[1:10]) + r"))?"
+    r"|(?P<small>" + "|".join(_UNITS) + r"))"
+    r"(?P<sep>\s*-?\s*)(?P<pct>per\s?cent)\b", re.I)
+
+
+def _spelled_value(m):
+    if m.group("hundred"):
+        return 100
+    if m.group("tens"):
+        v = (_TENS.index(m.group("tens").lower()) + 2) * 10
+        return v + (_UNITS.index(m.group("unit").lower()) if m.group("unit") else 0)
+    return _UNITS.index(m.group("small").lower())
+
+
+def spelled_to_digits(text):
+    """'Sixty-three percent' -> '63 percent'. Leaves everything else unchanged."""
+    return _WORD_PCT.sub(lambda m: f"{_spelled_value(m)} percent", text or "")
+
 
 def numbers_in(text):
-    """Numbers as normalised tokens: '1,000' -> '1000', '35 percent' -> '35%'."""
+    """Numbers as normalised tokens: '1,000' -> '1000', '35 percent' -> '35%', 'Sixty-three percent' -> '63%'."""
     out = set()
-    for m in NUMBER.finditer(text or ""):
+    for m in NUMBER.finditer(spelled_to_digits(text)):
         tok = m.group(0).lower().replace(" ", "")
         pct = tok.endswith("%") or tok.endswith("percent")
         tok = tok.replace("percent", "").rstrip("%").replace(",", "")

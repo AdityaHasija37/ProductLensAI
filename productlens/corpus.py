@@ -72,6 +72,9 @@ def validate_scenario(data):
 
 
 PUBLIC_FIELDS = ("id", "publisher", "title", "url", "accessed", "excerpt", "caveat")
+# What exports and Gate 1 show: the model-facing fields plus licence and attribution, so every reproduced excerpt
+# carries the credit, notices and licence its terms require. Not sent to the model (prompts unchanged).
+EXPORT_FIELDS = PUBLIC_FIELDS + ("license", "attribution")
 
 
 def public_view(source, fields=PUBLIC_FIELDS):
@@ -81,7 +84,7 @@ def public_view(source, fields=PUBLIC_FIELDS):
 
 def source_fingerprint(source):
     """Hash of the parts of a source an approval covers, caveat included (T23)."""
-    return sha256_obj({k: source.get(k) for k in PUBLIC_FIELDS})
+    return sha256_obj({k: source.get(k) for k in EXPORT_FIELDS})
 
 
 def list_scenarios(root=None):

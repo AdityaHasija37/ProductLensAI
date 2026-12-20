@@ -16,7 +16,8 @@
       "excerpt_words": 24,
       "page_sha256": "33d5b242e82d0fd1d133cbf8f12801e40c021d867ec7a944ce0c30f5794fcdcc",
       "terms_note": "US federal government work (public domain); no quotation restriction found",
-      "caveat": "Data from the five BNPL firms in the CFPB's market inquiry, 2020 to 2021."
+      "caveat": "Data from the five BNPL firms in the CFPB's market inquiry, 2020 to 2021.",
+      "license": "Public domain (US federal government work)"
     },
     {
       "id": "S09-C2",
@@ -29,7 +30,8 @@
       "excerpt": "Lenders have typically not reported BNPL loans to the nationwide consumer reporting companies.",
       "excerpt_words": 13,
       "page_sha256": "52362d62190639ea6eaadadcc0e44e4cb0d8c9b52f99b0bd449afac04d10f171",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
+      "terms_note": "US federal government work (public domain); no quotation restriction found",
+      "license": "Public domain (US federal government work)"
     },
     {
       "id": "S09-N1",
@@ -43,7 +45,9 @@
       "excerpt_words": 18,
       "page_sha256": "2ff00e1776b11e50042546826bc8ab3ac2f24f09d7156a3303868f3ddeb72efb",
       "terms_note": "PERMITTED with conditions: licence to use, copy, distribute; link to post, keep notices, credit named authors, per https://www.newyorkfed.org/privacy/termsofuse (checked 2026-12-19)",
-      "caveat": "NY Fed survey respondents, June 2023; measures being offered BNPL, not using it."
+      "caveat": "NY Fed survey respondents, June 2023; measures being offered BNPL, not using it.",
+      "license": "Use, copying and distribution permitted with a link to the post, notices kept and named authors credited (NY Fed terms)",
+      "attribution": "Felix Aidala, Daniel Mangrum and Wilbert van der Klaauw, Federal Reserve Bank of New York, Liberty Street Economics, 2023-09-26. The views expressed are those of the authors and do not necessarily reflect the position of the Federal Reserve Bank of New York or the Federal Reserve System."
     },
     {
       "id": "S09-F1",
@@ -56,7 +60,8 @@
       "excerpt": "Fourteen percent of people used BNPL in the prior 12 months, up 2 percentage points from 2022.",
       "excerpt_words": 17,
       "page_sha256": "0a13c0b7c702fb537f39e697c696cb1de8757f780f4fc0b248f3c6f62aa81c82",
-      "terms_note": "PUBLIC DOMAIN: 'information on Board's website is in the public domain and may be copied and distributed without permission' per https://www.federalreserve.gov/disclaimer.htm (checked 2026-12-19)"
+      "terms_note": "PUBLIC DOMAIN: 'information on Board's website is in the public domain and may be copied and distributed without permission' per https://www.federalreserve.gov/disclaimer.htm (checked 2026-12-19)",
+      "license": "Public domain (Federal Reserve Board)"
     }
   ]
 }

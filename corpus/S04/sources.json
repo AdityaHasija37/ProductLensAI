@@ -17,7 +17,8 @@
       "page_sha256": "03d6ec81a4b5f80b40f775f5bc4e7c40463cced0e620edb4c97e5913430b0ccd",
       "terms_note": "PERMITTED (conditional): WebAIM Copyright & Terms of Use: content \"may be reproduced and distributed in print or electronic format only if offered at no cost to recipients\" with full credit to WebAIM, a link to webaim.org, and the \"© WebAIM\" notice intact, per https://webaim.org/copyright (checked 2026-12-19). Keep this project free of charge and keep the attribution field with the excerpt.",
       "attribution": "© WebAIM, https://webaim.org",
-      "caveat": "Automated detection on the home pages of the top million websites; automated tools cannot detect all failures, and these are not store-builder storefronts specifically."
+      "caveat": "Automated detection on the home pages of the top million websites; automated tools cannot detect all failures, and these are not store-builder storefronts specifically.",
+      "license": "Reproduction permitted only free of charge, with full credit, link and notice kept (WebAIM terms)"
     },
     {
       "id": "S04-A1",
@@ -30,7 +31,8 @@
       "excerpt": "A “clean” report does not necessarily mean everything is accessible.",
       "excerpt_words": 10,
       "page_sha256": "d74d9586044010bdfb950bbae9efe9cff283e24b6e981c8f2fb1c28df611dd22",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
+      "terms_note": "US federal government work (public domain); no quotation restriction found",
+      "license": "Public domain (US federal government work)"
     },
     {
       "id": "S04-A2",
@@ -44,7 +46,8 @@
       "excerpt_words": 24,
       "page_sha256": "a87a70ce897a9253fdd981aa2936164daf967ba9470dc7e0f587db14ad4ef7d0",
       "terms_note": "US federal government work (public domain, 17 U.S.C. 105); no quotation restriction found (checked 2026-12-19)",
-      "caveat": "The rule covers US state and local governments (ADA Title II), not private online stores."
+      "caveat": "The rule covers US state and local governments (ADA Title II), not private online stores.",
+      "license": "Public domain (US federal government work)"
     },
     {
       "id": "S04-G1",
@@ -58,7 +61,9 @@
       "excerpt_words": 23,
       "page_sha256": "a69d956fa5d6330ec6908064f8b20fe0a9875f53568af31162ed7ed0a806bc00",
       "terms_note": "PERMITTED: the saved page states \"All content is available under the Open Government Licence v3.0, except where otherwise stated\"; OGL v3 lets users \"copy, publish, distribute and transmit the Information\" per https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ (checked 2026-12-19). Attribution: Contains public sector information licensed under the Open Government Licence v3.0.",
-      "caveat": "A 2017 test of 10 tools on one deliberately inaccessible page built by GDS."
+      "caveat": "A 2017 test of 10 tools on one deliberately inaccessible page built by GDS.",
+      "license": "Open Government Licence v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0."
     },
     {
       "id": "S04-H1",
@@ -72,7 +77,9 @@
       "excerpt_words": 21,
       "page_sha256": "0f6810751a1bc10febfca2adf2c221c0844e4a02212348bab360ffa7378cef0e",
       "terms_note": "PERMITTED (conditional, non-commercial only): WHO copyright notice: \"Extracts of the information in the web site may be reviewed, reproduced or translated for research or private study but not for sale\" or commercial use; acknowledge WHO with the page URL; per https://www.who.int/about/policies/copyright-notice (checked 2026-12-19). Commercial use of this project would need WHO permission.",
-      "caveat": "Global estimate of all people with significant disability; not online shoppers specifically."
+      "caveat": "Global estimate of all people with significant disability; not online shoppers specifically.",
+      "license": "Extracts for research or private study, not for sale or commercial use, with acknowledgement (WHO copyright notice)",
+      "attribution": "© World Health Organization, https://www.who.int/news-room/fact-sheets/detail/disability-and-health"
     },
     {
       "id": "S04-S1",
@@ -85,7 +92,8 @@
       "excerpt": "Automated scanning tools cannot apply human subjectivity, and therefore either produce excessive false positives or—when configured to eliminate false positives—test for only a small portion",
       "excerpt_words": 25,
       "page_sha256": "9035fea04916d7deb81d7aecc8c6c83e79ee72373e8223f2b6055bbed6b5b272",
-      "terms_note": "US federal government work (public domain); no quotation restriction found"
+      "terms_note": "US federal government work (public domain); no quotation restriction found",
+      "license": "Public domain (US federal government work)"
     }
   ]
 }
