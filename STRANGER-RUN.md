@@ -112,7 +112,7 @@ Their eight points are listed in their order. Under each one, Claude Code says w
 - more consistent exports.
 
 ## What changed because of it
-**Documentation only.** The implementation is frozen, and no code, prompt, corpus file, grade, threshold or evaluation evidence was changed. The changes are in commit `STRANGER_RUN_COMMIT`, by Claude Code.
+**Documentation only.** The implementation is frozen, and no code, prompt, corpus file, grade, threshold or evaluation evidence was changed. The changes are in commit [f611214](https://github.com/AdityaHasija37/ProductLensAI/commit/f611214), by Claude Code.
 
 - **README Quick start:**
   - full examples of both gate prompts, including the reason prompt;
