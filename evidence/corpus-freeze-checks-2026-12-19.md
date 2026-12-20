@@ -55,3 +55,17 @@ Run by Claude Code on 2026-12-19 (ET). Aditya has not re-run these himself.
 **Freeze:** `corpus/FREEZE.json`, `frozen_at` 2026-12-20T03:44:32+00:00 (10:44 pm ET, 2026-12-19). It holds the SHA-256 of 15 files: the 10 `sources.json` files, `REFERENCE-FACTS.md`, the split, the plan, the pre-mortem and the contract. The verifier fails if any of them changes.
 
 **Freeze commit:** `2771a2dcd07408c68c73a74fd50656229a2c77b2` (tag `corpus-freeze-2026-12-19`). It was `2913ebf` until the 2026-12-19 history remediation, which left its files byte-identical; see `evidence/history-remediation-record.md`.
+
+## Checks after the history remediation (2026-12-19, ET)
+
+Run by Claude Code after the rewrite and force-push (`evidence/history-remediation-record.md`).
+
+| Check | Result |
+|---|---|
+| Fresh clone from GitHub (HEAD 4b89445, tag → 2771a2d) | None of the 17 removed strings appears in any of the clone's 15 commits |
+| Gate commits in the fresh clone | bc8232c, b18f001 and a484362 present, same hashes, ancestors of `main` |
+| Corpus verifier, fresh clone (no `corpus_raw/`) | 44 sources, 0 failures; FREEZE: all 15 frozen files match |
+| Corpus verifier, working copy (with `corpus_raw/`) | 44 sources, all raw-verified, 0 failures; FREEZE matches |
+| Tests, fresh clone | 67, OK |
+| Mutation check, fresh clone | Control passes; 12/12 caught |
+| Mock S01 run, fresh clone (scripted gates, operator "Claude Code (offline mock check, not Aditya)") | Succeeded; `python3 -m productlens verify` reports "export matches the Gate 2 approval"; `brief.md` carries 4 credit lines; `runs/` and `out/` stayed out of git |
