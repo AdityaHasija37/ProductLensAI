@@ -16,9 +16,9 @@ It never makes the build/no-build decision. That stays with the PM.
 
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
-> **Status (2026-12-19):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. One-off development calls to live Claude
-> (Haiku) work. **The live A vs C evaluation, the live planted-failure suite and the controlled failure have not been run
-> yet.** Their results will be added here only once they exist.
+> **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
+> controlled failures and the live planted-failure suite (results below). **The live A vs C evaluation and blind
+> grading have not been run yet.** Their results will be added here only once they exist.
 
 ---
 
@@ -121,10 +121,19 @@ Code's own tools switched off (`--tools ""`).
   removed it. Aditya approved both gates; he did not independently detect it. 9 calls, 92.4 s, $0.0165. F9 and F3
   compared: [evidence/controlled-failures.md](evidence/controlled-failures.md).
 
+- **the live planted-failure suite** (run by Aditya, 2026-12-20 UTC; 4 code-written development drafts, each with 9
+  planted faults plus a clean control; one Haiku evaluator call each). Code detected 24/36 (66.7%): F1–F4, F7 and F8
+  at 4/4, and F5, F6 and F9 at 0/4, as designed. The evaluator detected 36/36. Each finding was checked by hand and
+  by wording, to confirm it named the planted fault and not some other problem in the same draft. Combined: 36/36.
+  False alarms: 0/4 for code and 0/4 for the evaluator (no critical issue), though the evaluator raised 18
+  non-blocking issues on the clean drafts. F8's label change was prevented by code, not just flagged. The §10
+  thresholds that apply to the suite were met. 40 calls, $0.1057, 17 min 58 s. Limits: small sample, synthetic
+  faults, one model family, one run, and for code faults the evaluator partly relied on the code's flags. See
+  [evidence/live-suite-2026-12-20.md](evidence/live-suite-2026-12-20.md).
+
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
 **Not yet run:**
-- the live planted-failure suite;
 - the live A vs C evaluation;
 - blind grading;
 - the stranger run.

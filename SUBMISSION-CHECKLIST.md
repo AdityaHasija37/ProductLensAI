@@ -1,6 +1,6 @@
 # Submission checklist (INFO 7375 final project, due 2026-12-20, 11:59 pm ET)
 
-Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the project. Updated 2026-12-20 UTC (evening of 2026-12-19 ET). "Aditya" means the item must be his own work or decision.
+Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the project. Updated 2026-12-20 UTC (evening of 2026-12-19 ET), after the live suite. "Aditya" means the item must be his own work or decision.
 
 ## Built system (rubric: loop, tools, state, stop condition, human gate)
 
@@ -16,7 +16,7 @@ Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the pro
 - [x] Corpus and reference facts approved and frozen (`corpus/FREEZE.json`, tag `corpus-freeze-2026-12-19` → 2771a2d)
 - [x] Live F9 controlled failure: `evidence/live-f9-2026-12-20.md`
 - [x] Live F3 controlled failure: `evidence/live-f3-2026-12-20.md`; combined in `evidence/controlled-failures.md`
-- [ ] Live planted-failure suite (F1–F9 plus clean controls): run by Aditya
+- [x] Live planted-failure suite (F1–F9 plus clean controls), run by Aditya: code 24/36, evaluator 36/36 (checked by wording), 0/4 false alarms for each; `evidence/live-suite-2026-12-20.md`
 - [ ] Development A vs C (S01, S02, S03, S05, S07, S08): run by Aditya
 - [ ] Freeze prompts and configuration, before the held-out runs
 - [ ] Held-out A vs C (S04, S06, S09, S10): run by Aditya
