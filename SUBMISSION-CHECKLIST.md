@@ -18,7 +18,7 @@ Kept by Claude Code from the Canvas rubric Aditya pasted at the start of the pro
 - [x] Live F3 controlled failure: `evidence/live-f3-2026-12-20.md`; combined in `evidence/controlled-failures.md`
 - [x] Live planted-failure suite (F1–F9 plus clean controls), run by Aditya: code 24/36, evaluator 36/36 (checked by wording), 0/4 false alarms for each; `evidence/live-suite-2026-12-20.md`
 - [x] Development A vs C (S01, S02, S03, S05, S07, S08), run by Aditya: 12/12 runs recorded (1 C run `partial` by the stop rule), $0.1505, no blocking problem; `evidence/ab-development-2026-12-20.md`. **Do not open the raw A vs C files before blind grading**
-- [ ] Freeze prompts and configuration, before the held-out runs
+- [x] Prompts and configuration frozen before the held-out runs: `eval/PROMPT-CONFIG-FREEZE.json` and `.sha256` (25 files; tag `prompts-config-freeze-2026-12-20`). Check with `shasum -a 256 -c eval/PROMPT-CONFIG-FREEZE.sha256` before running
 - [ ] Held-out A vs C (S04, S06, S09, S10): run by Aditya
 - [ ] Blind grading (`blind`, then grading by Aditya, then `score`). At least 5 documented failure cases on held-out runs
 - [ ] Results against the thresholds in `packet/plan.md` §10, unchanged, reported honestly

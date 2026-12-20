@@ -139,6 +139,9 @@ Code's own tools switched off (`--tools ""`).
   downgraded), and claim ids are reused across sections. Quality comparisons wait for blind grading. See
   [evidence/ab-development-2026-12-20.md](evidence/ab-development-2026-12-20.md) (blind-safe summary).
 
+- **prompts and configuration frozen** (2026-12-20, before any held-out run): `eval/PROMPT-CONFIG-FREEZE.json`, checked
+  with `shasum -a 256 -c eval/PROMPT-CONFIG-FREEZE.sha256`; tag `prompts-config-freeze-2026-12-20`.
+
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
 **Not yet run:**
