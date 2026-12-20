@@ -23,7 +23,9 @@ Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*
 - **November:** the film and PRD expanded it into a web platform.
 - **Final project:** narrowed to a Python command-line tool, with a frozen evidence corpus, three research agents, code-based checks and two human gates. Aditya chose reliability, measurable evaluation and human control over a polished interface.
 
-See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why) (his words). A public web app is the post-submission plan ([ROADMAP.md](ROADMAP.md)).
+- **20 December, after the evaluation:** Aditya asked for a working web interface in the submission. Claude Code added it as a separate presentation layer over the unchanged CLI ([Web interface](#web-interface-added-2026-12-20-after-the-evaluation)). The evaluation results do not cover it.
+
+See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why) (his words). A publicly deployed web app remains the post-submission plan ([ROADMAP.md](ROADMAP.md)).
 
 **Demo recording:** *link, filename and SHA-256 to be added after recording.*
 
@@ -54,6 +56,32 @@ python3 -m productlens run S01
 The run stops at Gate 1 and again at Gate 2. At each one, type `a` (approve), `r` (refuse) or `d` (defer), then your
 name. The approved brief is written to `out/<run-id>/brief.md` and `brief.html`. Mock mode is the default, and every
 mock output is stamped **MOCK: not a model output**.
+
+## Web interface (added 2026-12-20, after the evaluation)
+A browser interface over the same backend. **The evaluation results in this repository were measured on the CLI before
+it existed and do not cover it.** Standard library only; nothing to install. From the project folder:
+```bash
+python3 -m productlens_web
+```
+Then open **http://127.0.0.1:8765/** in your browser. Stop the server with Ctrl+C.
+
+- **Home page:** what ProductLens is, how the workflow runs, the evaluation results and the known limits. **Launch ProductLens** opens the workspace.
+- **Workspace:** a one-click guided example (S01, mock), or **New research** to choose any of the 10 scenarios, preview its plan and sources, and pick a normal or seeded (F3/F9) run.
+- **Run page:** progress, both gates with approve, refuse or defer, findings with evidence labels and expandable quotes, risks, experiments, code checks and evaluator findings, model calls, cost and latency, the event log, the approval records, and HTML/Markdown export with `verify`.
+
+Every run and every gate decision goes through the unchanged CLI (`run --no-prompt`, `gate --seen`, `verify`), so the
+same checks apply, and runs started in the browser or the terminal share `runs/` and `out/`. Mock mode is the default,
+and every mock screen and export is labelled **MOCK**.
+
+| Option | What it does |
+|---|---|
+| `python3 -m productlens_web` | Local, mock only, http://127.0.0.1:8765/ |
+| `--port 8800` | Another port |
+| `--allow-live` | Also allow live runs, local only. The page asks for the same typed `yes` and name as the terminal |
+| `--public` | Mock-only demo mode for hosting: binds 0.0.0.0, never allows live runs, does not list runs, and caps new runs. **Not deployed** |
+| `python3 -m unittest discover -s web_tests -t .` | The interface's 22 integration tests (separate from the 67 backend tests) |
+
+What ran, what did not, and the interface's own limits: [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
 
 ## Live mode (optional, uses your Claude Code login)
 Needs the Claude Code CLI installed and signed in.
@@ -108,8 +136,12 @@ Code's own tools switched off (`--tools ""`).
 | `eval/split.json` | Development vs held-out scenarios, frozen on 2026-12-15 before any prompt or code existed |
 | `evidence/` | Commands and observed results, labelled by who ran them and what kind of evidence they are |
 | `proposal/` | Claude Code's original build proposal |
+| `productlens_web/` | The web interface (added 2026-12-20, after the evaluation): a presentation layer that drives the unchanged CLI |
+| `web_tests/` | 22 integration tests for the web interface, separate from `tests/` |
 
 ## What ran and what did not (as of 2026-12-20)
+**Web interface (added after the evaluation, by Claude Code, 2026-12-20):** 22 integration tests pass, and Claude Code walked through the whole journey in a browser in mock mode. No live run has gone through it, it is not deployed, and Aditya has not yet used it. See [evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md).
+
 **Ran (by Claude Code, during development):**
 - **67 tests, all passing** (`python3 -m unittest discover -s tests -t .`):
   - **50 contract tests**, T01–T50 in [`tests/test_contract.py`](tests/test_contract.py), one or more per line of

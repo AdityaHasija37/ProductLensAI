@@ -166,7 +166,8 @@ Each source is stored as its URL, title, access date and an excerpt of 25 words 
 
 ## Software and models
 
-- **Python 3 standard library:** the whole program. There are no third-party packages.
+- **Python 3 standard library:** the whole program, including the web interface (`http.server`). There are no third-party packages. The web interface loads no external fonts, scripts, images or styles; its logo is a hand-written SVG.
+- **Web interface content:** the home page quotes one Eurostat excerpt from the frozen corpus (S01-E1, CC BY 4.0, credited on the page), as a mock-run claim shown verbatim. Its evaluation figures come from `evidence/evaluation-results-2026-12-20.md`.
 - **Claude Code CLI (`claude -p`, Anthropic):** the live model adapter. It ran `claude-haiku-5-5` in the development checks.
 - **Claude Code (Anthropic):** wrote the code, tests and drafts under Aditya's direction. Who decided what is recorded in `DECISIONS.md`, and which documents are Aditya's own words is stated in each document's provenance note.
 - **Claude subagent (Anthropic), independent reviewer:** a fresh Claude Code subagent audited the repository on 2026-12-20 without Aditya's predictions. Its report is in `evidence/audit/reviewer-report.md`.
@@ -182,6 +183,7 @@ The full split is in [SIGN-OFF.md §5](SIGN-OFF.md) (driver's seat) and [DECISIO
 - **Aditya's decisions:** every threshold, the held-out split, F9, the grading rules, the corpus approvals, every live run and gate decision, the blind grades and the failure cases.
 - **Written by Claude Code (Anthropic), under Aditya's direction:**
   - all code in `productlens/`, `tests/`, `tools/` and `eval/analyze_results.py`;
+  - the web interface in `productlens_web/` (design, page text and code) and its tests in `web_tests/`, added on 2026-12-20 after the evaluation, at Aditya's request and within his constraints (`DECISIONS.md`);
   - the prompts in `productlens/prompts/`;
   - the corpus excerpts and terms checks in `corpus/`;
   - the build proposal, the README, the evidence documents in `evidence/`, `packet/evidence.md`, `packet/artifact.md`, the grading guide, the blind packet, the failure-case root causes, ROADMAP.md, and the headings and questions of every packet document.

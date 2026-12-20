@@ -123,6 +123,35 @@ Each brief contains:
 - a closing line that the decision stays with the PM;
 - a sources section with excerpts, caveats, credits and licences.
 
+## Web interface (added 2026-12-20, after the evaluation)
+Added by Claude Code at Aditya's request, after the evaluation and the independent audit. **The evaluation results do not cover it.**
+
+From the project folder:
+```bash
+python3 -m productlens_web
+```
+Then open http://127.0.0.1:8765/. It is mock-only unless started with `--allow-live`.
+
+The interface is a separate package, `productlens_web/`, standard library only:
+- every run, gate decision and verification goes through the unchanged CLI (`run --no-prompt`, `gate --seen <sha256>`, `verify`), so the same checks, gates, budget and stop conditions apply;
+- the page reads only the files the backend writes;
+- the gate screens show the exact gate text that the hash covers.
+
+Between model calls, the page shows progress from `events.jsonl`. The CLI itself still prints nothing during a call.
+
+Integration tests (22, separate from the 67 backend tests):
+```bash
+python3 -m unittest discover -s web_tests -t .
+```
+Observed by Claude Code, 2026-12-20: `Ran 22 tests`, `OK`.
+
+**Not checked:**
+- no live run through the interface;
+- no public deployment;
+- not yet used by Aditya or by a stranger.
+
+Details: [evidence/web-interface-2026-12-20.md](../evidence/web-interface-2026-12-20.md).
+
 ## Known limitations
 - **Not fully covered by Gate 2:** the hash does not cover the exported sources and caveats, and caveats are not shown at Gate 2.
 - **Forged labels:** a claim containing a line break can forge a "[supported]" line.

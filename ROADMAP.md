@@ -24,6 +24,14 @@ Each item gives the finding number from [evidence/audit/reviewer-report.md](evid
 | R10 | F7's code check passes any threshold containing a digit. The experiment schema checks only that fields exist. | 8, and the actionability results | Stricter experiment schema: metric numerator and denominator, baseline or measurement plan, cohort, duration, named guardrail. | Vague experiments are rejected. |
 | R11 | Agents may leave approved sources unread, and Gate 1 cannot narrow the source set. | 11 | Report unread approved sources at Gate 2, let the operator deselect sources at Gate 1, and test a "read all approved sources" option against coverage. | An unread source appears in the Gate 2 text. |
 
+## Web interface (added 2026-12-20, after the evaluation)
+Added as a presentation layer over the frozen backend ([evidence/web-interface-2026-12-20.md](evidence/web-interface-2026-12-20.md)). Not yet done:
+- **W1 Custom intake.** Let a PM enter their own product, feature and objective, with a source-approval and licence step before Gate 1. Today the 10 reviewed scenarios fix all three.
+- **W2 Real accountability at the gates.** Sign-in, so the recorded operator is an authenticated person rather than a typed name.
+- **W3 Public demo hardening.** The rate limit counts the client address, which behind a hosting proxy may be shared by every visitor; read a trusted forwarded-for header, and add clean-up for old runs.
+- **W4 Evaluate the interface itself.** A stranger run and a usability test on the web journey, an accessibility audit, and a check that live runs behave as in the CLI.
+- **Live mode publicly:** Aditya decided not to expose live execution publicly "until the relevant audit vulnerabilities have been addressed". Which ones count is his call; Claude Code's suggestion is R1–R4 and R8.
+
 ## Evaluation work, if the project continues
 - **Held-out plants:** paraphrased, model-generated planted errors on held-out scenarios, with an evaluator prompt that does not name them (finding 8).
 - **A second grader:** a grader who did not build the system, with briefs normalised in length and id style to reduce separability. Record a note for every unsupported judgement (finding 6).
