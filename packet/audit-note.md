@@ -12,15 +12,29 @@ The rubric asks for four things here: predictions written before the critique; a
 
 ## 1. Predictions before critique (Aditya, written before the reviewer runs)
 
-*Aditya's own words. Write what you expect an independent reviewer to find, and where. For each, say how confident you are (high / medium / low).*
+*Aditya's own words, typed in chat on 2026-12-20 before the reviewer was launched, copied word for word.*
 
-1.
-2.
-3.
-4.
-5.
+**Prediction 1 — Safety and permission controls | High confidence**
 
-*Committed at: (commit hash added when committed)*
+I expect the reviewer to find that the core permission boundaries, approval gates and budget controls are implemented properly. We spent considerable time defining these controls before development and tested them extensively. However, passing the tests does not guarantee that every possible edge case is covered.
+
+**Prediction 2 — Experiment quality and evaluator reliability | High confidence**
+
+I expect the reviewer to identify weaknesses in experiment actionability and evaluator consistency. The evaluation showed that experiments can pass structural checks while still lacking sufficient methodological detail. The evaluator also introduced new critical findings after revisions, causing some runs to stop as partial.
+
+**Prediction 3 — Evidence and evaluation limitations | High confidence**
+
+I expect the reviewer to question whether the evaluation provides enough evidence to justify the additional complexity of ProductLens. The unsupported-claim reduction is based on very small counts, the held-out evaluation shows no reduction, and the sample size is limited. Having one primary grader who also developed the product introduces potential bias.
+
+**Prediction 4 — Meaningful human oversight | Medium confidence**
+
+I expect the reviewer to distinguish between technically valid approval mechanisms and meaningful human review. The system records approvals and binds them to specific content, but it cannot establish how thoroughly a person reviewed that content before approving it.
+
+**Prediction 5 — Documentation and reproducibility | Medium confidence**
+
+I expect the reviewer to find that the project is generally well documented and reproducible, given the frozen corpus, checksums, preserved evidence and extensive tests. However, there may still be inconsistencies between documents, incomplete academic deliverables or claims that need more precise qualification.
+
+*Committed before the reviewer was launched; the commit hash is recorded in section 2.*
 
 ## 2. The reviewer
 
