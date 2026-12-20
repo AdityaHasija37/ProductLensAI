@@ -1,6 +1,6 @@
 # Removed excerpts in git history: assessment and remediation plan
 
-Written by Claude Code on 2026-12-19, at Aditya's request (decision 5). **Nothing here has been carried out.** History is not rewritten unless Aditya explicitly approves. This is not legal advice.
+Written by Claude Code on 2026-12-19, at Aditya's request (decision 5). **Carried out on 2026-12-19** with Aditya's authorisation. The outcome, old-to-new hashes and limitations are in `evidence/history-remediation-record.md`. The text below is the plan as written before he approved it. This is not legal advice.
 
 ## What is in the history
 

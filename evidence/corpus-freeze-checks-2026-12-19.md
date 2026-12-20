@@ -54,4 +54,4 @@ Run by Claude Code on 2026-12-19 (ET). Aditya has not re-run these himself.
 
 **Freeze:** `corpus/FREEZE.json`, `frozen_at` 2026-12-20T03:44:32+00:00 (10:44 pm ET, 2026-12-19). It holds the SHA-256 of 15 files: the 10 `sources.json` files, `REFERENCE-FACTS.md`, the split, the plan, the pre-mortem and the contract. The verifier fails if any of them changes.
 
-**Freeze commit:** `2913ebf12f8e5be11cbda47d4151bc4ed6e16da6` (tag `corpus-freeze-2026-12-19`).
+**Freeze commit:** `2771a2dcd07408c68c73a74fd50656229a2c77b2` (tag `corpus-freeze-2026-12-19`). It was `2913ebf` until the 2026-12-19 history remediation, which left its files byte-identical; see `evidence/history-remediation-record.md`.

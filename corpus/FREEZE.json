@@ -2,7 +2,7 @@
   "frozen_at": "2026-12-20T03:44:32+00:00",
   "approved_by": "Aditya Hasija, in chat on 2026-12-19: approved the revised reference facts and the corpus freeze, subject to corrections (decisions 1-8 in DECISIONS.md)",
   "recorded_by": "Claude Code, after applying the corrections and re-running the checks listed in evidence/corpus-freeze-checks-2026-12-19.md",
-  "commit": "the commit that adds this file; its hash is recorded in DECISIONS.md and evidence/corpus-freeze-checks-2026-12-19.md, and tagged corpus-freeze-2026-12-19",
+  "commit": "2771a2dcd07408c68c73a74fd50656229a2c77b2 (tag corpus-freeze-2026-12-19). Originally 2913ebf; re-hashed by the 2026-12-19 history remediation with identical files (evidence/history-remediation-record.md)",
   "counts": {
     "scenarios": 10,
     "sources": 44,

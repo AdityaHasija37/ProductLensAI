@@ -121,3 +121,18 @@ Code's own tools switched off (`--tools ""`).
   reliability or real product impact.
 - **"Supported" has a narrow meaning:** the quote and its numbers were found in the source. It does not mean the
   conclusion is right. That is the job of the evaluator and the human at Gate 2, and both can miss things.
+
+## Known limitations found during the build (2026-12-19)
+- **Percentage versus percentage point:** the number check reads "percentage points" as "%", so "2 percentage points"
+  and "2%" compare equal. A claim that confuses the two can pass the number check. Only the evaluator or Gate 2 would
+  catch it. Recorded, not fixed (Aditya: scope closed).
+- **What the controlled failure tests:** the planted F9 (and F3) claim is injected by code into the risk section after
+  the risk agent writes its draft. The run tests the quote and number checks, the evaluator and the human at Gate 2. It
+  does not test whether the research agent would produce such a misleading claim on its own. See
+  [eval/PLANTED-FIXTURES.md](eval/PLANTED-FIXTURES.md).
+- **Thin evidence in some scenarios:** after the terms review, several scenarios have partial evidence. For example,
+  no permitted checkout-abandonment rate (S01) and no international-student count (S05). A good brief has to label
+  such claims as hypotheses. See [corpus/CORPUS-REVIEW.md](corpus/CORPUS-REVIEW.md).
+- **Old commits on GitHub:** the 2026-12-19 history rewrite removed prohibited excerpts from every branch and tag.
+  GitHub still serves the old commits by direct hash until GitHub Support purges them. See
+  [evidence/history-remediation-record.md](evidence/history-remediation-record.md).
