@@ -2,7 +2,7 @@
 
 Aditya Hasija · packet document 10 of 10 · links: [evaluation results](../evidence/evaluation-results-2026-12-20.md), [audit note](audit-note.md), [roadmap](../ROADMAP.md), [sign-off](../SIGN-OFF.md)
 
-> **How this was made:** the evidence summary in section 1 was compiled by Claude Code on 2026-12-20. Sections 2–4 are Aditya's own words, and the prompts in grey are to be deleted once he has answered them.
+> **How this was made:** the evidence summary in section 1 was compiled by Claude Code on 2026-12-20. Sections 2–4 are Aditya's own words, typed in chat on 2026-12-20 and copied word for word.
 
 ## 1. What the evidence says (Claude Code's summary, for reference)
 
@@ -17,12 +17,30 @@ Aditya Hasija · packet document 10 of 10 · links: [evaluation results](../evid
 
 ## 2. What I would hand to an agent, and what I would not
 
-> Your words. Based on this project, which tasks would you give an agent next time with little supervision (for example drafting code against a contract you wrote, running offline checks, compiling evidence), and which need you watching closely (corpus permissions, anything that leaves the machine)? Give one example where handing work over went well, and one where it went wrong or nearly did (for example the automated fetching, the dishonest mutation check, the "checked by hand" wording).
+*Aditya's own words, typed in chat on 2026-12-20 and copied word for word.*
+
+I would be comfortable delegating tasks like coding, running test cases, analyzing logs and organizing documentation to AI agents, provided the requirements are clearly defined.
+
+However, I would want to be more involved in tasks related to data permissions, evaluation and important product decisions. The corpus licensing incident was a good example of why we cannot blindly trust agents, even when they seem to be doing their job well.
 
 ## 3. What I will keep practising myself
 
-> Your words. Which skills do you want to keep doing by hand rather than delegate (for example writing acceptance thresholds before seeing results, judging claims against sources, reading gate content properly before approving)? Why? Is the 7-second approval relevant here?
+*Aditya's own words, typed in chat on 2026-12-20 and copied word for word.*
+
+I want to get better at defining success metrics, designing test cases and evaluating AI-generated outputs. I think these are particularly important skills for a product manager.
+
+As AI becomes more capable, it is easy to become overly dependent on it. I want to use AI to improve my productivity without losing my ability to think critically and independently review its work.
 
 ## 4. Decision: ship, narrow, defer or stop
 
-> Your decision, with reasons from the evidence in section 1. Say what you will do, what you will not do, and what evidence would change your mind. If it is relevant, mention the post-submission plan, the public web app, and which roadmap items must come first.
+*Aditya's own words, typed in chat on 2026-12-20 and copied word for word.*
+
+**Final decision — Narrow**
+
+I would choose to narrow the scope of ProductLens AI. I expected the multi-agent system to perform much better than a single prompt, but the results did not fully justify the additional cost and complexity.
+
+That does not mean the entire approach was unsuccessful. I still see value in the verification mechanisms, human approval gates and structured research process.
+
+I want to continue working on ProductLens after submission and eventually turn it into a web application for my portfolio. However, I would first address the major audit findings and improve the quality of the research and experiment recommendations.
+
+A larger evaluation with independent graders and actual product managers would help me decide whether the multi-agent approach is worth expanding.

@@ -2,7 +2,7 @@
 
 Aditya Hasija · INFO 7375 final project · links: [evidence](packet/evidence.md), [audit note](packet/audit-note.md), [roadmap](ROADMAP.md)
 
-> **How this was made:** Claude Code proposed the factual lists in sections 1–3 and 5 from the evidence files, on 2026-12-20. Aditya accepts, edits or deletes each line. Sections 4 and 6 are Aditya's own words. Nothing here counts as signed until section 4 is filled in.
+> **How this was made:** Claude Code proposed the factual lists in sections 1–3 and 5 from the evidence files, on 2026-12-20. Aditya accepted them as written on 2026-12-20. Sections 4 and 6 are Aditya's own words.
 
 ## 1. What was checked, how, and by whom
 
@@ -49,7 +49,17 @@ Aditya Hasija · INFO 7375 final project · links: [evidence](packet/evidence.md
 
 ## 4. Signed or withheld (Aditya)
 
-> Your decision and your words. Either sign: "Signed: <name>, <date>. I sign for what sections 1–3 say, and for nothing beyond it.". Or withhold, and say why. Say which of the "not checked" items worries you most.
+**Decision (Aditya, typed in chat on 2026-12-20, copied word for word):**
+
+Signed: Aditya Hasija, 2026-12-20. I sign for what sections 1–3 say, and for nothing beyond it.
+
+He accepted the lists in sections 1–3 and 5 as written, in the same message.
+
+**The "not checked" item that concerns me most:**
+
+*Aditya's own words, typed in chat on 2026-12-20 and copied word for word.*
+
+What concerns me most is the effectiveness of human approvals. Having an approval gate does not necessarily mean that everything has been thoroughly reviewed. I want to make sure that the person approving has all the relevant information and understands what they are approving.
 
 ## 5. Driver's seat: who did what
 
@@ -77,4 +87,10 @@ Aditya Hasija · INFO 7375 final project · links: [evidence](packet/evidence.md
 
 ## 6. Why that part stays mine (Aditya)
 
-> Your words. Why should the thresholds, the gate decisions, the grading, the judgement of findings and the final decision stay with you, rather than with Claude? What would go wrong if an agent did them? Name one concrete moment from this project where it mattered.
+*Aditya's own words, typed in chat on 2026-12-20 and copied word for word.*
+
+As a product manager, I believe AI should help me make better decisions, not make those decisions for me. I should remain responsible for defining what success looks like, evaluating the results and deciding what is acceptable.
+
+The final evaluation was a good example. I expected ProductLens to perform better, but the actual results forced me to reconsider some of my assumptions. It would have been easy to focus only on the positive metrics and overlook the shortcomings.
+
+One of my biggest takeaways from this project is that using AI effectively requires being more involved and critical, not less. Ultimately, I am responsible for the product and its outcomes.
