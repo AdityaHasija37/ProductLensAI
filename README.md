@@ -109,10 +109,17 @@ Code's own tools switched off (`--tools ""`).
 - mock end-to-end runs;
 - 7 one-off live Haiku calls to check the adapter and the prompt formats on S01, a development scenario (`evidence/`).
 
+- **the live F9 controlled failure** (run by Aditya, 2026-12-20 UTC, `r-20261220-040001-abda`): the planted claim
+  K9 passed the quote and number checks, the evaluator flagged it **critical**, the revision rewrote it as non-causal
+  context, and the rewritten claim passed the checks and re-evaluation. Aditya approved both gates; he did not
+  independently detect K9, which was already corrected at Gate 2. 9 calls, 93.5 s, $0.0172. An earlier attempt
+  (`r-20261220-035852-73a8`) was interrupted with Ctrl+C after 5 calls and is kept as an interrupted run, not a result.
+  See [evidence/live-f9-2026-12-20.md](evidence/live-f9-2026-12-20.md).
+
 **Not yet run:**
 - the live planted-failure suite;
 - the live A vs C evaluation;
-- the F9 and F3 controlled failures in live mode;
+- the F3 controlled failure in live mode;
 - blind grading;
 - the stranger run.
 
@@ -136,3 +143,6 @@ Code's own tools switched off (`--tools ""`).
 - **Old commits on GitHub:** the 2026-12-19 history rewrite removed prohibited excerpts from every branch and tag.
   GitHub still serves the old commits by direct hash until GitHub Support purges them. See
   [evidence/history-remediation-record.md](evidence/history-remediation-record.md).
+- **No progress output, and Ctrl+C not recorded:** the CLI prints nothing while a model call runs (waits of up to
+  ~21 s in the live F9 run), so the terminal can look stuck. Ctrl+C is not caught, so an interrupted run stays marked
+  `running` and the cost of the call in flight is not recorded. Found in the live F9 run; recorded, not fixed.
