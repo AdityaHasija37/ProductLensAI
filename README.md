@@ -17,8 +17,8 @@ It never makes the build/no-build decision. That stays with the PM.
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
-> controlled failures, the live planted-failure suite and the development A vs C runs (results below). **The held-out
-> A vs C runs and blind grading have not been run yet.** Their results will be added here only once they exist.
+> controlled failures, the live planted-failure suite, and the development and held-out A vs C runs (results below).
+> **Blind grading has not been done yet**, so no quality comparison of A and C exists yet. It will be added only once it does.
 
 ---
 
@@ -139,13 +139,20 @@ Code's own tools switched off (`--tools ""`).
   downgraded), and claim ids are reused across sections. Quality comparisons wait for blind grading. See
   [evidence/ab-development-2026-12-20.md](evidence/ab-development-2026-12-20.md) (blind-safe summary).
 
+- **the held-out A vs C runs** (run by Aditya, 2026-12-20 UTC; S04, S06, S09, S10; batch Gate 1 approval bound to
+  sha256 `3fde330c…`; prompt, configuration and corpus freezes verified before and after). All 8 runs were recorded:
+  4 A completed; of the 4 C runs, 2 reached Gate 2 and 2 stopped `partial`. 40 calls, $0.0969, within every budget.
+  No fabricated quote reached a C brief. Across both splits, 3 of 10 C runs stopped `partial`, each on a blocking
+  issue first raised after the one allowed revision. Recorded limitation: years and document numbers in a claim are
+  read as statistics (5 accurate claims downgraded across both splits). See
+  [evidence/ab-held-out-2026-12-20.md](evidence/ab-held-out-2026-12-20.md) (blind-safe).
+
 - **prompts and configuration frozen** (2026-12-20, before any held-out run): `eval/PROMPT-CONFIG-FREEZE.json`, checked
   with `shasum -a 256 -c eval/PROMPT-CONFIG-FREEZE.sha256`; tag `prompts-config-freeze-2026-12-20`.
 
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
-**Not yet run:**
-- the held-out A vs C runs;
+**Not yet done:**
 - blind grading;
 - the stranger run.
 
