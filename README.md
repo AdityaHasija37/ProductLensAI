@@ -38,7 +38,7 @@ See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why
 
 **Hosted demo (mock only):** https://productlens-ai-demo.onrender.com/ · added 2026-12-20, after the evaluation, and not covered by its results. A free Render service: the first visit after 15 idle minutes takes about a minute. Live runs are not available there.
 
-**Demo recording (4:38, recorded and narrated by Aditya on 2026-12-20):** *upload link to be added*
+**Demo recording (4:38, recorded and narrated by Aditya on 2026-12-20):** <https://drive.google.com/file/d/1L2PKFg15axD5Cs0HhQPpHLp5K4Vd06ml/view?usp=sharing>
 - **Filename:** `Hasija_Aditya_INFO7375_FinalProject_demo.mp4` (kept out of git)
 - **SHA-256:** `93c9046261ba6e40113f0eed6110c3aaa9c1b13d02479cbc7cfb72c44d1cba53`
 - **Format:** H.264 2560×1440 at 60 fps with AAC audio, 278.0 s, 184,404,529 bytes. It is a stream copy of his QuickTime recording, not re-encoded.
