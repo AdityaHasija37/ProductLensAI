@@ -17,6 +17,15 @@ It never makes the build/no-build decision. That stays with the PM.
 
 Aditya Hasija · final project, INFO 7375 *Prompt Engineering for Generative AI*, Northeastern University, Fall 2026.
 
+**Language and toolchain:**
+- **Language:** Python 3.11 or later (tested on 3.13). It uses the standard library only, so there are no packages to install.
+- **Tests:** `unittest`.
+- **Live mode (optional):** the Claude Code CLI (`claude -p`, `claude-haiku-5-5`).
+- **Version control:** Git and GitHub.
+- **How it was built:** with Claude Code (see [SOURCES.md](SOURCES.md)).
+
+Exact commands are in [Quick start](#quick-start-offline-no-account-needed) and [Commands](#commands), and what ran and what did not in [What ran and what did not](#what-ran-and-what-did-not-as-of-2026-12-20).
+
 **How it changed since the October pitch:**
 - **14 October:** the pitch was the *AI Product Failure Lab*, a tool for spotting product failures.
 - **25 October:** it had become ProductLens AI, a research and decision-support tool for PMs.
