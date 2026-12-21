@@ -35,7 +35,7 @@ Kept by Claude Code against the Canvas rubric Aditya pasted at the start (250 po
 
 ## P1: commitments Aditya made (not rubric points, but must not be dropped)
 
-- [ ] After submission, delete `corpus_raw/`: the temporary data-boundary exception (`DECISIONS.md`).
+- [x] After submission, delete `corpus_raw/`: the temporary data-boundary exception (`DECISIONS.md`). Deleted on 2026-12-20, after the Canvas submission, at Aditya's instruction. The corpus check still passed afterwards (15/15 frozen files, 44 sources).
 - [ ] The plain-language **final explanation document** Aditya asked for, covering: evolution and the 4 interview rounds, decisions, architecture, corpus and licensing, the source-permission mistake and history remediation, the number-check fix (50 → 56 → 67 tests), the mutation-testing correction, source caveats, controlled failures, evaluation results, limitations, lessons, roadmap, and how to present it in PM interviews. Do it after P0 if time is short. It can follow submission, because it is for Aditya, not the grader.
 
 ## Optional: do not start before the deadline
