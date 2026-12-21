@@ -29,7 +29,11 @@ See [packet/brief.md §9](packet/brief.md#9-what-changed-since-the-pitch-and-why
 
 **Hosted demo (mock only):** https://productlens-ai-demo.onrender.com/ · added 2026-12-20, after the evaluation, and not covered by its results. A free Render service: the first visit after 15 idle minutes takes about a minute. Live runs are not available there.
 
-**Demo recording:** *link, filename and SHA-256 to be added after recording.*
+**Demo recording (4:38, recorded and narrated by Aditya on 2026-12-20):** *upload link to be added*
+- **Filename:** `Hasija_Aditya_INFO7375_FinalProject_demo.mp4` (kept out of git)
+- **SHA-256:** `93c9046261ba6e40113f0eed6110c3aaa9c1b13d02479cbc7cfb72c44d1cba53`
+- **Format:** H.264 2560×1440 at 60 fps with AAC audio, 278.0 s, 184,404,529 bytes. It is a stream copy of his QuickTime recording, not re-encoded.
+- **What it covers:** Aditya recorded it following a demo script. The script shows the hosted mock demo running S01 with a planted F3 error through both gates and export verification, and points out where the loop, tools and gates are in the code. It then shows a wrong-hash approval refused in the terminal, and closes with the evaluation results, the audit, the limits and his decision. Claude Code checked the file's duration, format, decoding and checksum, but did not watch it.
 
 > **Status (2026-12-20 UTC):** built and tested offline. All 67 tests pass: the 50 contract tests (T01–T50), 3 scoring regression tests, 3 caveat tests, 8 number-check tests and 3 attribution tests. Aditya has run the live F9 and F3
 > controlled failures, the live planted-failure suite, and the development and held-out A vs C runs, and has blind-graded
@@ -270,8 +274,8 @@ tests and the web tests, ran S01 through both gates and checked the export. What
 
 Outstanding work is tracked in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
-**Not yet done:** the remaining items in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md) (P0), including the
-stranger run and the demo recording.
+**Done on 2026-12-20:** the stranger run ([STRANGER-RUN.md](STRANGER-RUN.md)) and the demo recording (details at the top of
+this README). What remains is listed in [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
 
 ## Limits (from [packet/plan.md](packet/plan.md) §11)
 - **Small sample:** ten synthetic scenarios, one model, one run per approach and one grader can't establish general

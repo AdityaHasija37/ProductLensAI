@@ -194,4 +194,13 @@ The full split is in [SIGN-OFF.md §5](SIGN-OFF.md) (driver's seat) and [DECISIO
 
 ## Other references
 
-To be completed by Aditya: course readings, lecture material or other references he drew on.
+Course materials that the project's documents cite or follow, all from the INFO 7375 course repository (https://github.com/nikbearbrown/info-7375-prompt-engineering-for-generative-ai):
+- **The final-project assignment and its rubric on Canvas:** the deliverables, the stranger run, the demo and the ten-document packet.
+- **Chapter 15, "Supervised capstone"** (`chapters/15-supervised-capstone.md`): its rule "Claude proposes, Python constrains" is quoted in `proposal/BUILD-PROPOSAL.md`.
+- **`prerequisites/frictional.md`:** the format of `FRICTIONAL.md`.
+- **`prerequisites/github-submission.md`:** the course-repository folder and the commit hash in Canvas.
+- **`prerequisites/relative-quartile.md`:** linked from the rubric.
+
+## Recording tools
+- **macOS screen recording (⌘⇧5) and QuickTime Player (trim):** used by Aditya to record the demo.
+- **ffmpeg:** used by Claude Code to copy the recording into an MP4 container without re-encoding, and to check its duration and that it decodes. `shasum` gave the SHA-256.
