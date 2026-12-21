@@ -15,6 +15,25 @@ from .text import similarity
 FINAL_KINDS = ("verified", "interpretation", "hypothesis", "unknown")
 PREFIX = {"market": "M", "customer": "C", "risk": "K"}
 DUPLICATE_THRESHOLD = 0.8
+_FLAG_TEXT = {
+    "evidence_failed_checks": "a cited quote failed the exact-match check",
+    "no_evidence_cited": "no evidence was cited",
+    "not_semantically_checked": "it was not semantically checked",
+    "semantic_contradicts": "the source appears to say otherwise",
+    "semantic_unrelated": "the quote does not address the claim",
+    "no_verified_basis": "none of its evidence passed the checks",
+    "partial_support": "the quote supports only part of it",
+}
+
+
+def flag_text(flag):
+    """Plain-language reason for a flag, used in issue messages."""
+    name, _, detail = flag.partition(":")
+    if name == "number_not_in_quote":
+        return f"{detail} is not in the cited quote"
+    if name == "unknown_evidence":
+        return f"it cites evidence that does not exist ({detail})"
+    return _FLAG_TEXT.get(name, flag)
 
 
 def dedupe(findings):
@@ -85,11 +104,12 @@ def label_findings(findings, evidence, verdicts):
 
         if verdict == "contradicts":
             issues.append({"type": "contradiction", "refs": [f["id"]],
-                           "message": f"{f['id']}: the cited source appears to contradict this finding; "
-                                      f"labelled {final} by code."})
+                           "message": f"{f['id']}: the cited source appears to contradict this finding, "
+                                      f"so it is labelled {final}."})
         elif f["kind"] in ("evidence", "interpretation") and final == "hypothesis":
             issues.append({"type": "downgraded", "refs": [f["id"]],
-                           "message": f"{f['id']}: proposed as {f['kind']}, labelled hypothesis by code ({'; '.join(flags)})."})
+                           "message": f"{f['id']} was proposed as {f['kind']} but labelled hypothesis: "
+                                      f"{'; '.join(flag_text(x) for x in flags)}."})
         labelled.append(dict(f, label=final, flags=flags, evidence=passed if f["kind"] == "evidence" else [],
                              builds_on=passed if f["kind"] == "interpretation" else []))
     return labelled, issues

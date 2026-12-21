@@ -15,3 +15,5 @@ corpus_raw/
 # ProductLens 2.0 local output
 out_v2/
 runs_v2/
+web_v2/node_modules/
+web_v2/dist/
