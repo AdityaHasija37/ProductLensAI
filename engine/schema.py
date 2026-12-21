@@ -153,3 +153,28 @@ EXPERIMENTS = O(experiments=L(O(
     baseline=S(200), threshold=S(120), duration_days=I(1, 120),
     guardrails=L(S(160), 1, 4), decision_rule=S(300),
 ), 1, 4))
+
+
+def to_json_schema(spec):
+    """The JSON Schema sent to the model's structured-output mode. Length and range limits are not supported
+    there, so they are left out; `validate` still enforces every limit on what comes back."""
+    kind = spec[0]
+    if kind == "str":
+        return {"type": "string"}
+    if kind == "enum":
+        return {"type": "string", "enum": list(spec[1])}
+    if kind == "int":
+        return {"type": "integer"}
+    if kind == "date":
+        return {"anyOf": [{"type": "string", "format": "date"}, {"type": "null"}]}
+    if kind == "list":
+        return {"type": "array", "items": to_json_schema(spec[1])}
+    if kind == "obj":
+        props, required = {}, []
+        for name, fspec in spec[1].items():
+            optional = isinstance(fspec, _Opt)
+            props[name] = to_json_schema(fspec.spec if optional else fspec)
+            if not optional:
+                required.append(name)
+        return {"type": "object", "properties": props, "required": required, "additionalProperties": False}
+    raise AssertionError(f"unknown spec {spec!r}")

@@ -455,9 +455,24 @@ class TestS3ExportParity(Base):
 
 
 class TestNoNetworkInEngine(unittest.TestCase):
+    def test_network_modules_import_lazily(self):
+        for name in self.NETWORK_MODULES:
+            tree = ast.parse((ROOT / "engine" / name).read_text())
+            top = [n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))]
+            mods = [a.name for n in top if isinstance(n, ast.Import) for a in n.names] + \
+                   [n.module or "" for n in top if isinstance(n, ast.ImportFrom)]
+            self.assertFalse([m for m in mods if m.split(".")[0] in ("anthropic", "socket", "http")]
+                             or "urllib.request" in mods, name)
+
+    # Only these two modules may reach the network, and both do it lazily behind an injected or locked path:
+    # robots.py (free robots.txt reads) and claude_provider.py (paid calls, locked by default).
+    NETWORK_MODULES = {"robots.py", "claude_provider.py"}
+
     def test_engine_imports_no_network_modules(self):
         banned = {"socket", "urllib.request", "http.client", "requests", "httpx", "aiohttp", "anthropic"}
         for path in (ROOT / "engine").glob("*.py"):
+            if path.name in self.NETWORK_MODULES:
+                continue
             tree = ast.parse(path.read_text())
             for node in ast.walk(tree):
                 names = []
