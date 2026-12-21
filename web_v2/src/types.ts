@@ -141,4 +141,26 @@ export interface Config {
   live: { enabled: boolean; reason: string };
   links: { github: string; portfolio: string; academic: string; academic_release: string };
   creator: { name: string; url: string };
+  accounts: { enabled: false } | { enabled: true; url: string; publishable_key: string };
+}
+
+/** An item saved to a signed-in visitor's account (server copy). */
+export interface SavedItem {
+  id: string;
+  kind: "draft" | "brief";
+  title: string;
+  status: "draft" | "needs_review" | "finalized";
+  example_id: string | null;
+  created_at: string;
+  updated_at: string;
+  shared?: boolean;
+  request?: ResearchRequest | null;
+  brief?: Brief | null;
+}
+
+export interface ShareLink {
+  token: string;
+  research_id?: string;
+  created_at: string;
+  path?: string;
 }

@@ -19,6 +19,8 @@ from engine.render import to_html, to_markdown
 from engine.schema import REQUEST, SchemaError, validate
 
 from .academic import ACADEMIC_PATHS, Academic
+from .accounts import (MAX_ACTIVE_SHARES_PER_USER, MAX_ITEMS_PER_USER, TOKEN_RE, UUID_RE, AccountError,
+                       WriteLimiter, is_finalized_example, new_share_token)
 from .examples import build_examples, summary
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,17 +33,25 @@ LINKS = {"github": "https://github.com/AdityaHasija37/ProductLensAI",
 LIVE = {"enabled": False,
         "reason": "Live research is switched off in this public version. It needs a paid AI service, "
                   "and this portfolio project is run at no cost. The example shows the full workflow."}
-SPA_CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-           "connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+
+
+def spa_csp(extra_connect=""):
+    return ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+            f"connect-src 'self'{(' ' + extra_connect) if extra_connect else ''}; font-src 'self'; "
+            "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
 
 
 def _now():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
-def create_app(*, dist=DIST, academic=True, academic_root=None):
+def create_app(*, dist=DIST, academic=True, academic_root=None, accounts=None):
+    """accounts: None (sign-in off) or a dict with `auth` (has .user(token)), `repo` (storage) and `public`
+    (what the browser may know: the Supabase URL and publishable key)."""
     examples = build_examples()
     acad = Academic(academic_root) if academic else None
+    limiter = WriteLimiter()
+    csp = spa_csp(accounts["public"]["url"] if accounts else "")
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -72,9 +82,13 @@ def create_app(*, dist=DIST, academic=True, academic_root=None):
         resp.headers.setdefault("Referrer-Policy", "no-referrer")
         resp.headers.setdefault("X-Frame-Options", "DENY")
         if resp.headers.get("content-type", "").startswith("text/html"):
-            resp.headers.setdefault("Content-Security-Policy", SPA_CSP)
+            resp.headers.setdefault("Content-Security-Policy", csp)
         if path.startswith("/v2/api/"):
             resp.headers.setdefault("Cache-Control", "no-store")
+        if path.startswith(("/s/", "/auth/", "/research/", "/v2/api/shared/")):
+            # share links, sign-in links and private pages: never indexed, never cached
+            resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+            resp.headers["Cache-Control"] = "no-store"
         return resp
 
     # ---- API
@@ -86,7 +100,8 @@ def create_app(*, dist=DIST, academic=True, academic_root=None):
     @app.get("/v2/api/config")
     def config():
         return {"version": ENGINE_VERSION, "live": LIVE, "links": LINKS,
-                "creator": {"name": "Aditya Hasija", "url": LINKS["portfolio"]}}
+                "creator": {"name": "Aditya Hasija", "url": LINKS["portfolio"]},
+                "accounts": ({"enabled": True, **accounts["public"]} if accounts else {"enabled": False})}
 
     @app.get("/v2/api/examples")
     def list_examples():
@@ -142,6 +157,153 @@ def create_app(*, dist=DIST, academic=True, academic_root=None):
     @app.post("/v2/api/research")
     def start_research():
         raise HTTPException(403, LIVE["reason"])
+
+    # ---- accounts: saved research and share links (all scoped to the signed-in visitor)
+
+    async def _user(request: Request):
+        if not accounts:
+            raise HTTPException(503, "accounts are not set up on this server")
+        auth = request.headers.get("authorization", "")
+        token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+        try:
+            return await run_in_threadpool(accounts["auth"].user, token)
+        except AccountError as e:
+            raise HTTPException(e.status, e.message)
+
+    async def _repo(fn, *args):
+        try:
+            return await run_in_threadpool(fn, *args)
+        except AccountError as e:
+            raise HTTPException(e.status, e.message)
+
+    def _write(uid):
+        try:
+            limiter.check(uid)
+        except AccountError as e:
+            raise HTTPException(e.status, e.message)
+
+    def _rid(rid):
+        if not UUID_RE.match(rid):
+            raise HTTPException(404, "not found")
+        return rid
+
+    def _row_in(body):
+        """Validate a saved item. Drafts carry a request; briefs must be a finalized example (see accounts.py)."""
+        kind = body.get("kind")
+        if kind == "draft":
+            req = body.get("request")
+            if not isinstance(req, dict):
+                raise HTTPException(422, "a draft needs a request")
+            clean = {k: v for k, v in req.items() if not (k in ("audience", "constraints") and not str(v).strip())}
+            try:
+                req = validate(clean, REQUEST, "request")
+            except SchemaError as e:
+                raise HTTPException(422, str(e))
+            return {"kind": "draft", "title": req["product"], "status": "draft", "request": req, "brief": None,
+                    "example_id": None}
+        if kind == "brief":
+            slug = is_finalized_example(body.get("brief"), examples)
+            if not slug:
+                raise HTTPException(422, "only a finalized example brief can be saved while live research is off")
+            b = body["brief"]
+            return {"kind": "brief", "title": b["request"]["product"][:200], "status": "finalized",
+                    "request": None, "brief": b, "example_id": slug}
+        raise HTTPException(422, "kind must be draft or brief")
+
+    @app.get("/v2/api/me")
+    async def me(request: Request):
+        return await _user(request)
+
+    @app.get("/v2/api/me/research")
+    async def my_research(request: Request):
+        u = await _user(request)
+        items = await _repo(accounts["repo"].list_research, u["id"])
+        shares = await _repo(accounts["repo"].list_shares, u["id"])
+        shared = {s["research_id"] for s in shares}
+        return [dict(i, shared=i["id"] in shared) for i in items]
+
+    @app.post("/v2/api/me/research")
+    async def save_research(request: Request):
+        u = await _user(request)
+        row = _row_in(await _json(request))
+        _write(u["id"])
+        existing = await _repo(accounts["repo"].list_research, u["id"])
+        if len(existing) >= MAX_ITEMS_PER_USER:
+            raise HTTPException(409, f"you can keep up to {MAX_ITEMS_PER_USER} items; delete some first")
+        if row["kind"] == "brief":
+            same = next((i for i in existing if i["kind"] == "brief" and i["example_id"] == row["example_id"]), None)
+            if same:  # one saved copy per example: replace it
+                return await _repo(accounts["repo"].update_research, u["id"], same["id"],
+                                   {"brief": row["brief"], "title": row["title"], "status": "finalized"})
+        return await _repo(accounts["repo"].insert_research, u["id"], row)
+
+    @app.get("/v2/api/me/research/{rid}")
+    async def get_my_research(rid: str, request: Request):
+        u = await _user(request)
+        item = await _repo(accounts["repo"].get_research, u["id"], _rid(rid))
+        if not item:
+            raise HTTPException(404, "not found")
+        return item
+
+    @app.put("/v2/api/me/research/{rid}")
+    async def update_my_draft(rid: str, request: Request):
+        u = await _user(request)
+        row = _row_in(await _json(request))
+        if row["kind"] != "draft":
+            raise HTTPException(422, "only drafts can be edited")
+        _write(u["id"])
+        item = await _repo(accounts["repo"].get_research, u["id"], _rid(rid))
+        if not item or item["kind"] != "draft":
+            raise HTTPException(404, "not found")
+        return await _repo(accounts["repo"].update_research, u["id"], rid,
+                           {"request": row["request"], "title": row["title"]})
+
+    @app.delete("/v2/api/me/research/{rid}")
+    async def delete_my_research(rid: str, request: Request):
+        u = await _user(request)
+        _write(u["id"])
+        if not await _repo(accounts["repo"].delete_research, u["id"], _rid(rid)):
+            raise HTTPException(404, "not found")
+        return {"deleted": True}
+
+    @app.get("/v2/api/me/research/{rid}/shares")
+    async def list_my_shares(rid: str, request: Request):
+        u = await _user(request)
+        return await _repo(accounts["repo"].list_shares, u["id"], _rid(rid))
+
+    @app.post("/v2/api/me/research/{rid}/shares")
+    async def create_share(rid: str, request: Request):
+        u = await _user(request)
+        _write(u["id"])
+        item = await _repo(accounts["repo"].get_research, u["id"], _rid(rid))
+        if not item:
+            raise HTTPException(404, "not found")
+        if item["kind"] != "brief" or item["status"] != "finalized":
+            raise HTTPException(422, "only a finalized brief can be shared")
+        if len(await _repo(accounts["repo"].list_shares, u["id"])) >= MAX_ACTIVE_SHARES_PER_USER:
+            raise HTTPException(409, f"you can have up to {MAX_ACTIVE_SHARES_PER_USER} active links; revoke some first")
+        share = await _repo(accounts["repo"].insert_share, u["id"], rid, new_share_token())
+        return {"token": share["token"], "created_at": share["created_at"], "path": f"/s/{share['token']}"}
+
+    @app.delete("/v2/api/me/shares/{token}")
+    async def revoke_share(token: str, request: Request):
+        u = await _user(request)
+        if not TOKEN_RE.match(token):
+            raise HTTPException(404, "not found")
+        _write(u["id"])
+        if not await _repo(accounts["repo"].revoke_share, u["id"], token):
+            raise HTTPException(404, "not found")
+        return {"revoked": True}
+
+    @app.get("/v2/api/shared/{token}")
+    async def shared(token: str):
+        """Public, read-only. Returns only the brief and the date it was shared: never the owner."""
+        if not accounts or not TOKEN_RE.match(token):
+            raise HTTPException(404, "this link does not exist or was revoked")
+        s = await _repo(accounts["repo"].get_shared, token)
+        if not s or s["kind"] != "brief" or s["status"] != "finalized" or not hash_ok(s["brief"] or {}):
+            raise HTTPException(404, "this link does not exist or was revoked")
+        return {"shared_at": s["shared_at"], "brief": s["brief"]}
 
     @app.api_route("/v2/api/{rest:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
     def api_404(rest: str):

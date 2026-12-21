@@ -1,8 +1,30 @@
 import argparse
+import os
+from pathlib import Path
 
 import uvicorn
 
+from .accounts import SupabaseAuth, SupabaseConfig, SupabaseRepo
 from .main import create_app
+
+
+def load_dotenv(path):
+    """Read KEY=VALUE lines from a local .env (git-ignored) without printing anything."""
+    env = dict(os.environ)
+    if path.is_file():
+        for line in path.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                env.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    return env
+
+
+def accounts_from_env(env):
+    cfg = SupabaseConfig.from_env(env)
+    if not cfg:
+        return None
+    return {"auth": SupabaseAuth(cfg), "repo": SupabaseRepo(cfg), "public": cfg.public()}
 
 
 def main():
@@ -11,7 +33,10 @@ def main():
     p.add_argument("--port", type=int, default=8780)
     p.add_argument("--no-academic", action="store_true", help="do not serve the academic demo at /academic/")
     a = p.parse_args()
-    uvicorn.run(create_app(academic=not a.no_academic), host=a.host, port=a.port, log_level="info")
+    accounts = accounts_from_env(load_dotenv(Path(__file__).resolve().parent.parent / ".env"))
+    print(f"accounts: {'on (Supabase)' if accounts else 'off (no SUPABASE_* settings)'}")
+    uvicorn.run(create_app(academic=not a.no_academic, accounts=accounts), host=a.host, port=a.port,
+                log_level="info")
 
 
 if __name__ == "__main__":

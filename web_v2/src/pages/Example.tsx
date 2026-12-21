@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { BriefView } from "../components/BriefView";
 import { Dialog, ErrorState, Field, Skeleton, StepList, useToast } from "../components/ui";
 import type { Step } from "../components/ui";
-import { api, downloadBlob, research, useLoad } from "../lib";
+import { useSession } from "../auth";
+import { api, downloadBlob, me, navigate, research, useLoad } from "../lib";
 import type { Brief } from "../types";
 
 function journey(brief: Brief): Step[] {
@@ -23,6 +24,8 @@ export function ExamplePage({ id }: { id: string }) {
   const saved = research.get(`example-${id}`);
   const [brief, setBrief] = useState<Brief | null>(null);
   const [open, setOpen] = useState(false);
+  const [accountId, setAccountId] = useState<string | null>(null);
+  const session = useSession();
   const toast = useToast();
 
   useEffect(() => {
@@ -49,9 +52,14 @@ export function ExamplePage({ id }: { id: string }) {
   }
 
   function startOver() {
-    research.remove(`example-${id}`);
     setBrief(example);
-    toast("Back to the review draft. Your finalized copy was removed from My Research.");
+    if (accountId) {
+      setAccountId(null);
+      toast("Back to the review draft. Your saved copy stays in your account until you delete it.");
+    } else {
+      research.remove(`example-${id}`);
+      toast("Back to the review draft. Your finalized copy was removed from My Research.");
+    }
   }
 
   const actions = (
@@ -62,6 +70,7 @@ export function ExamplePage({ id }: { id: string }) {
         <button className="btn btn-secondary" onClick={() => download("brief.md")}>Markdown</button>
         <button className="btn btn-secondary" onClick={() => download("brief.html")}>HTML</button>
         <button className="btn btn-secondary" onClick={() => window.print()}>Print or save as PDF</button>
+        {final && accountId && <button className="btn btn-secondary" onClick={() => navigate(`/research/${accountId}`)}>Open in your account to share</button>}
         {final && <button className="btn btn-ghost" onClick={startOver}>Start the review again</button>}
       </div>
       {!final && <p className="small muted">This is the review draft. Finalizing asks you to acknowledge each open issue, as a real reviewer would.</p>}
@@ -76,12 +85,23 @@ export function ExamplePage({ id }: { id: string }) {
           brief={brief}
           open={open}
           onClose={() => setOpen(false)}
-          onDone={(b) => {
+          onDone={async (b) => {
             setBrief(b);
             setOpen(false);
-            research.save({ id: `example-${id}`, title: b.request.product, status: "finalized", updated: new Date().toISOString(), exampleId: id, brief: b });
-            toast("Brief finalized and saved to My Research in this browser.");
             window.scrollTo({ top: 0, behavior: "smooth" });
+            if (session) {
+              try {
+                const item = await me.saveBrief(b);
+                setAccountId(item.id);
+                toast("Brief finalized and saved to your account.");
+                return;
+              } catch (e) {
+                toast(`Finalized, but not saved to your account: ${(e as Error).message} Kept in this browser instead.`);
+              }
+            } else {
+              toast("Brief finalized and saved to My Research in this browser.");
+            }
+            research.save({ id: `example-${id}`, title: b.request.product, status: "finalized", updated: new Date().toISOString(), exampleId: id, brief: b });
           }}
           exampleId={id}
         />

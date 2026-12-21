@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
 import type { Brief, Excerpt, Finding, SectionKey, Source } from "../types";
-import { flagText, fmtDate, fmtDateTime } from "../lib";
+import { flagText, fmtDate, fmtDateTime, safeUrl } from "../lib";
 import { Disclosure, EvidenceLabel, Legend } from "./ui";
 
 export const SECTION_TITLE: Record<SectionKey, string> = { market: "Market", customer: "Customers", risk: "Risks" };
@@ -51,7 +51,7 @@ function Quote({ id, ev }: { id: string; ev: EvidenceMap }) {
       <blockquote className="quote">“{e.excerpt.quote}”</blockquote>
       <div className="quote-meta">
         <span className="ref">{id}</span> · <span className="ref">{e.source.id}</span>{" "}
-        <a href={e.source.url} target="_blank" rel="noopener noreferrer nofollow">{e.source.title}</a>
+        <a href={safeUrl(e.source.url)} target="_blank" rel="noopener noreferrer nofollow">{e.source.title}</a>
         {e.source.published ? ` · published ${fmtDate(e.source.published)}` : " · publication date unknown"}
       </div>
     </div>
@@ -158,7 +158,7 @@ function SummaryCard({ brief }: { brief: Brief }) {
   );
 }
 
-export function BriefView({ brief, actions }: { brief: Brief; actions?: ReactNode }) {
+export function BriefView({ brief, actions, notice }: { brief: Brief; actions?: ReactNode; notice?: ReactNode }) {
   usePrintOpensDetails();
   const ev = useMemo(() => evidenceMap(brief), [brief]);
   const synthetic = brief.meta.mode === "fixture";
@@ -179,6 +179,7 @@ export function BriefView({ brief, actions }: { brief: Brief; actions?: ReactNod
         {toc.map(([id, t]) => <a key={id} href={`#${id}`}>{t}</a>)}
       </nav>
       <article className="stack-lg">
+        {notice}
         {synthetic && <SyntheticBanner />}
         <header className="brief-head stack">
           <div className="row">
@@ -278,7 +279,7 @@ export function BriefView({ brief, actions }: { brief: Brief; actions?: ReactNod
                 <div className="row between" style={{ alignItems: "flex-start" }}>
                   <div>
                     <span className="ref">{s.id}</span>{" "}
-                    <a href={s.url} target="_blank" rel="noopener noreferrer nofollow" style={{ fontWeight: 600 }}>{s.title}</a>
+                    <a href={safeUrl(s.url)} target="_blank" rel="noopener noreferrer nofollow" style={{ fontWeight: 600 }}>{s.title}</a>
                     <div className="small muted">
                       {s.publisher} · {s.published ? `published ${fmtDate(s.published)}` : "publication date unknown"} · read {fmtDate(s.accessed)}
                     </div>

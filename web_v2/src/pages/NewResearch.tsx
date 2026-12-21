@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { ButtonLink, Field, Link, useToast } from "../components/ui";
-import { api, navigate, research, useLoad } from "../lib";
+import { useSession } from "../auth";
+import { ButtonLink, ErrorState, Field, Link, Skeleton, useToast } from "../components/ui";
+import { api, me, navigate, research, useLoad } from "../lib";
 import type { ResearchRequest } from "../types";
 
 const LIMITS = { product: 120, feature: 400, objective: 300, audience: 200, constraints: 300 };
@@ -27,14 +28,34 @@ const TEMPLATES: Record<string, { label: string; req: ResearchRequest }> = {
 
 const EMPTY: ResearchRequest = { product: "", feature: "", objective: "", audience: "", constraints: "" };
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
 export function NewResearchPage({ draftId }: { draftId?: string }) {
+  const session = useSession();
+  // Drafts saved to an account have UUID ids; drafts kept in this browser have short local ids.
+  const inAccount = !!draftId && UUID_RE.test(draftId);
+  const [remote, remoteError, reload] = useLoad(
+    () => (inAccount ? (session ? me.get(draftId!) : Promise.reject(new Error("Sign in to open this draft."))) : Promise.resolve(null)),
+    [draftId, !!session],
+  );
+  if (inAccount) {
+    if (remoteError) return <div className="wrap page"><ErrorState message={remoteError} retry={session ? reload : undefined} /></div>;
+    if (!remote) return <div className="wrap page read"><Skeleton lines={6} /></div>;
+    return <Form key={remote.id} initial={remote.request || EMPTY} savedId={remote.id} where="account" />;
+  }
   const existing = draftId ? research.get(draftId) : undefined;
-  const [req, setReq] = useState<ResearchRequest>(existing?.request ? { ...EMPTY, ...existing.request } : EMPTY);
+  return <Form initial={existing?.request || EMPTY} savedId={existing?.id || null} where={session ? "account" : "browser"} />;
+}
+
+function Form({ initial, savedId, where }: { initial: ResearchRequest; savedId: string | null; where: "account" | "browser" }) {
+  const [req, setReq] = useState<ResearchRequest>({ ...EMPTY, ...initial });
   const [errors, setErrors] = useState<Partial<Record<keyof ResearchRequest, string>>>({});
   const [busy, setBusy] = useState(false);
-  const [saved, setSaved] = useState<string | null>(existing ? existing.id : null);
+  const [saved, setSaved] = useState<string | null>(savedId);
   const [config] = useLoad(() => api.config(), []);
   const toast = useToast();
+  // A browser draft stays in the browser; "Move to my account" on My Research moves it.
+  const toAccount = where === "account" && (!saved || UUID_RE.test(saved));
 
   useEffect(() => {
     document.title = "New research · ProductLens AI";
@@ -72,10 +93,17 @@ export function NewResearchPage({ draftId }: { draftId?: string }) {
         setErrors(field ? { [field]: res.error!.replace(/^request\.\w+:\s*/, "") } : { product: res.error });
         return;
       }
-      const id = saved || `draft-${research.newId()}`;
-      research.save({ id, title: req.product.trim(), status: "draft", updated: new Date().toISOString(), request: res.request });
-      setSaved(id);
-      toast("Draft saved in this browser.");
+      if (toAccount) {
+        const item = saved ? await me.updateDraft(saved, res.request!) : await me.saveDraft(res.request!);
+        if (!saved) navigate(`/new/${item.id}`, { replace: true });
+        setSaved(item.id);
+        toast("Draft saved to your account.");
+      } else {
+        const id = saved || `draft-${research.newId()}`;
+        research.save({ id, title: req.product.trim(), status: "draft", updated: new Date().toISOString(), request: res.request });
+        setSaved(id);
+        toast("Draft saved in this browser.");
+      }
     } catch (err) {
       toast((err as Error).message);
     } finally {
@@ -141,7 +169,9 @@ export function NewResearchPage({ draftId }: { draftId?: string }) {
           </div>
           {saved && (
             <div className="callout callout-info small">
-              Saved in <Link to="/research">My Research</Link>. It stays in this browser only; nothing is sent anywhere or stored on the server.{" "}
+              {toAccount
+                ? <>Saved to your account in <Link to="/research">My Research</Link>. Only you can see it.{" "}</>
+                : <>Saved in <Link to="/research">My Research</Link>. It stays in this browser only; nothing is sent anywhere or stored on the server.{" "}</>}
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate("/research")}>Go to My Research</button>
             </div>
           )}

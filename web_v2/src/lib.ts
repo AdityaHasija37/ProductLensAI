@@ -1,11 +1,16 @@
 // API client, client-side router, and the browser-only "My Research" store.
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { Brief, Config, ExampleSummary, ResearchRequest } from "./types";
+import { accessToken, configureAuth, signOut } from "./auth";
+import type { Brief, Config, ExampleSummary, ResearchRequest, SavedItem, ShareLink } from "./types";
 
 // ---------------------------------------------------------------- API
 
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  constructor(message: string, public status = 0) {
+    super(message);
+  }
+}
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(path, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers || {}) } });
@@ -18,13 +23,27 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   }
   if (!r.ok) {
     const d = data as { detail?: string; error?: string } | null;
-    throw new ApiError(d?.detail || d?.error || `Request failed (${r.status})`);
+    throw new ApiError(d?.detail || d?.error || `Request failed (${r.status})`, r.status);
   }
   return data as T;
 }
 
+let configPromise: Promise<Config> | null = null;
+
 export const api = {
-  config: () => call<Config>("/v2/api/config"),
+  /** Loaded once per visit; also switches sign-in on when the server has accounts set up. */
+  config: () =>
+    (configPromise ??= call<Config>("/v2/api/config").then(
+      (c) => {
+        configureAuth(c.accounts?.enabled ? { url: c.accounts.url, publishable_key: c.accounts.publishable_key } : null);
+        return c;
+      },
+      (e) => {
+        configPromise = null;
+        throw e;
+      },
+    )),
+  shared: (token: string) => call<{ shared_at: string; brief: Brief }>(`/v2/api/shared/${encodeURIComponent(token)}`),
   examples: () => call<ExampleSummary[]>("/v2/api/examples"),
   example: (id: string) => call<Brief>(`/v2/api/examples/${encodeURIComponent(id)}`),
   validate: (req: ResearchRequest) =>
@@ -43,6 +62,36 @@ export const api = {
     if (!r.ok) throw new ApiError("Could not prepare the download");
     return r.blob();
   },
+};
+
+// Signed-in calls: our server checks the token with Supabase, then reads or writes only this visitor's items.
+async function authed<T>(path: string, init?: RequestInit): Promise<T> {
+  for (const force of [false, true]) {
+    const token = await accessToken(force);
+    if (!token) break;
+    try {
+      return await call<T>(path, { ...init, headers: { Authorization: `Bearer ${token}` } });
+    } catch (e) {
+      if (!(e instanceof ApiError && e.status === 401)) throw e;
+    }
+  }
+  await signOut();
+  throw new ApiError("Your sign-in has expired. Please sign in again.", 401);
+}
+
+export const me = {
+  list: () => authed<SavedItem[]>("/v2/api/me/research"),
+  get: (id: string) => authed<SavedItem>(`/v2/api/me/research/${encodeURIComponent(id)}`),
+  saveDraft: (request: ResearchRequest) =>
+    authed<SavedItem>("/v2/api/me/research", { method: "POST", body: JSON.stringify({ kind: "draft", request }) }),
+  updateDraft: (id: string, request: ResearchRequest) =>
+    authed<SavedItem>(`/v2/api/me/research/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ kind: "draft", request }) }),
+  saveBrief: (brief: Brief) =>
+    authed<SavedItem>("/v2/api/me/research", { method: "POST", body: JSON.stringify({ kind: "brief", brief }) }),
+  remove: (id: string) => authed<{ deleted: boolean }>(`/v2/api/me/research/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  shares: (id: string) => authed<ShareLink[]>(`/v2/api/me/research/${encodeURIComponent(id)}/shares`),
+  share: (id: string) => authed<ShareLink>(`/v2/api/me/research/${encodeURIComponent(id)}/shares`, { method: "POST" }),
+  revoke: (token: string) => authed<{ revoked: boolean }>(`/v2/api/me/shares/${encodeURIComponent(token)}`, { method: "DELETE" }),
 };
 
 /** Load data once; returns [data, error, reload]. */
@@ -81,9 +130,10 @@ export function downloadBlob(blob: Blob, filename: string) {
 const listeners = new Set<() => void>();
 window.addEventListener("popstate", () => listeners.forEach((l) => l()));
 
-export function navigate(to: string) {
+export function navigate(to: string, opts?: { replace?: boolean }) {
   if (to === location.pathname + location.search) return;
-  history.pushState(null, "", to);
+  if (opts?.replace) history.replaceState(null, "", to);
+  else history.pushState(null, "", to);
   window.scrollTo(0, 0);
   listeners.forEach((l) => l());
 }
@@ -196,6 +246,16 @@ const FLAG_TEXT: [RegExp, (m: RegExpMatchArray) => string][] = [
   [/^date_in_future$/, () => "The publication date is after the date the page was read."],
   [/^question_out_of_range$/, () => "The quote was tied to a research question that does not exist."],
 ];
+
+/** Only http(s) links are ever rendered as hrefs. */
+export function safeUrl(url: string): string | undefined {
+  try {
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export function flagText(flag: string): string {
   for (const [re, f] of FLAG_TEXT) {
