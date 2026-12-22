@@ -3,7 +3,8 @@
 **Branch:** `portfolio-v2`. This is continued development, not part of the evaluated academic submission. Nothing
 is deployed: the live Render service still runs the frozen academic demo.
 
-All checks below were run by Claude on 2026-12-22. No paid service was used and nothing new was downloaded.
+All checks below were run by Claude on 2026-12-22. No paid service was used. Playwright, axe and one headless
+browser were downloaded with Aditya's approval (see "End-to-end and accessibility tests").
 
 ## Acceptance criteria (ASSESSMENT.md §12)
 
@@ -12,7 +13,7 @@ All checks below were run by Claude on 2026-12-22. No paid service was used and 
 | All suites pass | **Met.** See "Automated tests". |
 | 3+ new users finish a demo and a live run and explain the four labels | **Not yet run.** The guide is ready in `USABILITY-WALKTHROUGH.md`, for Aditya to run with three people. The live-run part waits until live research is unlocked. |
 | New evaluation reports quality, cost and time against a baseline, with limits | **Partly met.** The guardrail evaluation against a single-call baseline is done (`EVALUATION.md`). The live quality, cost and time comparison needs paid calls and hasn't been run. |
-| Phase 3 carry-overs: plain language on the main path; 375, 768 and 1280 px; AA contrast; no critical accessibility findings | **Met by the checks below, after fixes.** Automated axe scanning wasn't possible without a download (see "Not done"). |
+| Phase 3 carry-overs: plain language on the main path; 375, 768 and 1280 px; AA contrast; no critical accessibility findings | **Met, after fixes.** axe reports **zero** WCAG 2.2 A/AA violations of any severity on every page, at desktop and mobile size. |
 | Phase 4 carry-over: one user can't read another's research | **Met at the API level** (tests). Not yet checked on a live Supabase database. |
 
 ## Automated tests
@@ -25,6 +26,7 @@ All checks below were run by Claude on 2026-12-22. No paid service was used and 
 | Academic web `web_tests/` | 23, OK |
 | Frozen prompt files `eval/PROMPT-CONFIG-FREEZE.sha256` | 25 of 25 match |
 | Academic files compared with `main` | No differences |
+| End-to-end and accessibility (`web_v2/e2e`, Playwright and axe) | 44 tests on desktop and mobile, all passing (3 runs in a row) |
 
 New in this phase:
 - `tests_v2/test_security.py` (10 tests);
@@ -45,6 +47,7 @@ New in this phase:
 | 8 | Error states | Offline, a share link wrongly said "This link isn't available… revoked". | Only a real 404 shows that page. Other errors show the connection message and Try again. |
 | 9 | Tests | Two 413 tests were flaky (about 1 run in 8). The server answers early and closes while the test is still uploading. | These tests now send only the oversized length header. 40 runs in a row passed. |
 | 10 | Tests | Under system Python without FastAPI, the new security test file errored instead of skipping. | It now imports cleanly and skips. |
+| 11 | Accessibility (found by axe) | On every page, the logo link's visible text ("ProductLens AI 2.0 preview") wasn't part of its spoken name ("ProductLens AI home"). Speech-control users who say what they see couldn't use it (WCAG 2.5.3, rated serious). | The spoken name now comes from the visible text. |
 
 ## Browser checks (Claude, local, desktop and emulated mobile)
 
@@ -92,12 +95,32 @@ Supabase (PHASE-4.md). It wasn't repeated here, because no account code changed.
 - **Secrets:** the Anthropic key isn't used (live research is locked). The Supabase secret key is read only on
   the server from the git-ignored `.env`. A check of the committed changes found no keys.
 
+## End-to-end and accessibility tests
+
+Installed on 2026-12-22 with Aditya's approval, as pinned dev dependencies, with install scripts turned off:
+`@playwright/test` 1.66.1 (which pulls in `playwright` and `playwright-core`), `@axe-core/playwright` 4.14.1 and
+`axe-core` 4.14.1. Playwright's headless Chrome (103 MB download) was installed on its own, into
+`~/Library/Caches/ms-playwright`, outside the repo. The full Chrome and video tool were left out because the
+tests don't need them.
+
+`npm run e2e` builds the app and runs every test on a desktop (1280 px) and a mobile (375 px) browser. The servers
+come from `web_v2/e2e/serve_test_app.py`, which is test-only: the app with accounts off, the app with accounts on,
+and a fake sign-in service that keeps the "email" link for the test to read. No real Supabase project or email
+is involved.
+
+| File | What it checks |
+|---|---|
+| `e2e/app.spec.ts` | Home → example; labels and evidence drawers; finalize flow (button disabled until every issue is acknowledged) and the result in My Research; Markdown and HTML downloads; New Research validation, focus, save, edit and delete; `/academic/` still served; Page not found and a revoked link; offline message and recovery; navigation and no sideways scroll at each size |
+| `e2e/accounts.spec.ts` | Draft while signed out; email-link sign-in (token removed from the address); move the draft to the account; finalize while signed in; create a share link; a separate signed-out browser opens it and doesn't see the owner's email; revoke, after which that browser sees "This link isn't available"; sign out clears the session; a used sign-in link is refused |
+| `e2e/a11y.spec.ts` | axe (WCAG 2.0, 2.1 and 2.2, levels A and AA, colour contrast included) on every page, plus the open evidence drawer, the finalize dialog, the form with errors, and sign-in with accounts on. Any violation fails. |
+
+The first run found one real issue (finding 11) and three mistakes in the new tests, all fixed. Copy-to-clipboard
+still isn't confirmed: headless browsers block clipboard access.
+
 ## Not done in Phase 5, and why
 
 | Item | Why | What it needs |
 |---|---|---|
-| Playwright end-to-end tests | Not installed. It needs a download. | Approval to download `@playwright/test` and `playwright-core` (about 14 MB) plus one browser engine (Chromium, roughly 100–200 MB; exact size confirmed before downloading). |
-| axe automated accessibility scan | Not installed. It needs a download. | Approval to download `axe-core` (3.4 MB) and `@axe-core/playwright` (small), used with Playwright. |
 | Usability walkthrough with 3 new users | Needs real people | Aditya runs `USABILITY-WALKTHROUGH.md`. Results go in `USABILITY-RESULTS.md`. |
 | Live pipeline vs single-call evaluation, with cost and time | Needs paid calls (no-spending rule) | A spending decision. Estimated $1.50–2.50 for 5 topics (estimate, not measured). |
 | Accounts against a real Supabase project | Needs the free project | Aditya's setup in PHASE-4.md |
@@ -114,4 +137,8 @@ python3 -m eval_v2.run_eval --print
 
 ```bash
 cd web_v2 && npm run build
+```
+
+```bash
+cd web_v2 && npm run e2e
 ```

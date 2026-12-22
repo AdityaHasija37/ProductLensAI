@@ -106,7 +106,7 @@ export function App() {
       </div>
       <header className="header">
         <div className="wrap" style={{ position: "relative" }}>
-          <Link to="/" className="brand" aria-label="ProductLens AI home">
+          <Link to="/" className="brand">
             <Logo /> ProductLens AI <small>2.0 preview</small>
           </Link>
           <button className="btn btn-ghost btn-sm menu-btn" aria-expanded={menu} aria-controls="nav" onClick={() => setMenu((m) => !m)}>
