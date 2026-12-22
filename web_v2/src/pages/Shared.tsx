@@ -1,18 +1,27 @@
 import { useEffect } from "react";
 import { BriefView } from "../components/BriefView";
-import { ButtonLink, Skeleton, useToast } from "../components/ui";
-import { api, downloadBlob, fmtDate, useLoad } from "../lib";
+import { ButtonLink, ErrorState, Skeleton, useToast } from "../components/ui";
+import { api, ApiError, downloadBlob, fmtDate, useLoad } from "../lib";
 
 /** Public, read-only view of a brief someone shared: /s/<token>. */
 export function SharedPage({ token }: { token: string }) {
-  const [data, error] = useLoad(() => api.shared(token), [token]);
+  // A 404 means the link is gone; anything else (offline, server error) can be retried.
+  const [result, error, reload] = useLoad(
+    () => api.shared(token).catch((e) => {
+      if (e instanceof ApiError && e.status === 404) return "gone" as const;
+      throw e;
+    }),
+    [token],
+  );
+  const data = result && result !== "gone" ? result : null;
   const toast = useToast();
 
   useEffect(() => {
     document.title = data ? `${data.brief.request.product} (shared) · ProductLens AI` : "Shared brief · ProductLens AI";
   }, [data]);
 
-  if (error)
+  if (error) return <div className="wrap page"><ErrorState message={error} retry={reload} /></div>;
+  if (result === "gone")
     return (
       <div className="wrap page read stack">
         <h1 className="h1">This link isn't available</h1>

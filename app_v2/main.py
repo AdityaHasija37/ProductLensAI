@@ -69,15 +69,17 @@ def create_app(*, dist=DIST, academic=True, academic_root=None, accounts=None):
         if acad and (path.startswith(ACADEMIC_PATHS) and not path.startswith("/v2/")):
             if path == "/academic":
                 return RedirectResponse("/academic/", status_code=308)
-            body = await request.body()
-            if len(body) > MAX_BODY:
+            try:
+                body = await _read_capped(request)
+            except HTTPException:
                 return JSONResponse({"error": "request too large"}, status_code=413)
             status, headers, data = await run_in_threadpool(
                 acad.forward, request.method, path, request.url.query, dict(request.headers), body)
             return Response(content=data, status_code=status, headers=dict(headers))
         if int(request.headers.get("content-length") or 0) > MAX_BODY:
-            return JSONResponse({"error": "request too large"}, status_code=413)
-        resp = await call_next(request)
+            resp = JSONResponse({"error": "request too large"}, status_code=413)
+        else:
+            resp = await call_next(request)
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
         resp.headers.setdefault("Referrer-Policy", "no-referrer")
         resp.headers.setdefault("X-Frame-Options", "DENY")
@@ -327,9 +329,21 @@ def create_app(*, dist=DIST, academic=True, academic_root=None, accounts=None):
     return app
 
 
+async def _read_capped(request: Request):
+    """Read the body, stopping at MAX_BODY even when no Content-Length was sent (chunked uploads)."""
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BODY:
+            raise HTTPException(413, "request too large")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
 async def _json(request: Request):
+    raw = await _read_capped(request)
     try:
-        data = json.loads(await request.body() or b"{}")
+        data = json.loads(raw or b"{}")
     except ValueError:
         raise HTTPException(400, "send JSON")
     if not isinstance(data, dict):

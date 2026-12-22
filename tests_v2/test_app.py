@@ -19,6 +19,21 @@ except ImportError:  # pragma: no cover
     uvicorn = None
 
 
+def oversized(port, path, size=600 * 1024):
+    """POST that declares a too-large body without sending it: the server must answer 413 from the header alone.
+    (Sending the bytes races the server closing the connection after its early 413.)"""
+    import http.client
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    conn.putrequest("POST", path)
+    conn.putheader("Content-Type", "application/json")
+    conn.putheader("Content-Length", str(size))
+    conn.endheaders()
+    resp = conn.getresponse()
+    out = resp.status, {k.lower(): v for k, v in resp.getheaders()}
+    conn.close()
+    return out
+
+
 def free_port():
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -109,7 +124,7 @@ class TestApp(unittest.TestCase):
     def test_bad_json_and_oversized_bodies(self):
         self.assertEqual(self.req("/v2/api/research/validate", method="POST", raw=b"{nope")[0], 400)
         self.assertEqual(self.req("/v2/api/research/validate", method="POST", raw=b"[1]")[0], 400)
-        self.assertEqual(self.req("/v2/api/render/brief.md", method="POST", raw=b"x" * (600 * 1024))[0], 413)
+        self.assertEqual(oversized(self.port, "/v2/api/render/brief.md")[0], 413)
 
     # ---- finalize and render (audit R9, R3, S3)
 

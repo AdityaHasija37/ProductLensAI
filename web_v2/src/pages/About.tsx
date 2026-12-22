@@ -30,7 +30,7 @@ export function AboutPage() {
             <li><strong>Synthesize.</strong> A model proposes findings, each marked as evidence, interpretation, hypothesis or unknown and citing quote ids. Code merges duplicates and assigns ids.</li>
             <li><strong>Check.</strong> Code confirms every number in a finding appears in its quotes. A strict semantic check asks whether the quotes support the claim. Code then decides the final label.</li>
             <li><strong>Experiments.</strong> A model drafts tests. Code checks each has a measurable threshold, a decision rule that uses it, and guardrails that differ from the main metric.</li>
-            <li><strong>Review.</strong> You acknowledge every open issue before the brief is finalized. The brief carries a SHA-256 hash, and the Markdown, HTML and printed versions all come from the same data.</li>
+            <li><strong>Review.</strong> You acknowledge every open issue before the brief is finalized. The brief carries a digital fingerprint (a SHA-256 hash), so any change after review shows up, and the Markdown, HTML and printed versions all come from the same data.</li>
           </ol>
         </section>
 

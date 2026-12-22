@@ -88,7 +88,7 @@ class TestPipeline(Base):
 
     def test_ids_are_assigned_by_code(self):
         prov = FixtureProvider()
-        prov.data["synthesis"]["findings"][0]["text"] = "[M9] In the fixture panel, about 24% of grocery app sessions with items in the cart ended without checkout."
+        prov.data["synthesis"]["findings"][0]["text"] = "[M9] In the sample panel, about 24% of grocery app sessions with items in the cart ended without checkout."
         _, _, brief = self.run_to_review(provider=prov)
         self.assertEqual([f["id"] for f in brief["sections"]["market"]], ["M1", "M2", "M3", "M4"])
 

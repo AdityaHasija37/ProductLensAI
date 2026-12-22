@@ -12,8 +12,15 @@ export class ApiError extends Error {
   }
 }
 
+const OFFLINE = "Couldn't reach ProductLens. Check your connection and try again.";
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(path, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers || {}) } });
+  let r: Response;
+  try {
+    r = await fetch(path, { ...init, headers: { "Content-Type": "application/json", ...(init?.headers || {}) } });
+  } catch {
+    throw new ApiError(OFFLINE, 0);
+  }
   const text = await r.text();
   let data: unknown = null;
   try {
@@ -54,11 +61,16 @@ export const api = {
   finalize: (id: string, body: { reviewer: string; review_seconds: number; acknowledgements: Record<string, string> }) =>
     call<Brief>(`/v2/api/examples/${encodeURIComponent(id)}/finalize`, { method: "POST", body: JSON.stringify(body) }),
   async render(brief: Brief, name: "brief.md" | "brief.html" | "brief.json"): Promise<Blob> {
-    const r = await fetch(`/v2/api/render/${name}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(brief),
-    });
+    let r: Response;
+    try {
+      r = await fetch(`/v2/api/render/${name}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(brief),
+      });
+    } catch {
+      throw new ApiError(OFFLINE, 0);
+    }
     if (!r.ok) throw new ApiError("Could not prepare the download");
     return r.blob();
   },

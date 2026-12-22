@@ -136,7 +136,7 @@ def assemble(state, steps, partial=None):
             "engine_version": __version__, "created_at": state["created_at"], "assembled_at": assembled_at,
             "provider": state["provider"], "models": state["models"], "prompt_pins": state["prompt_pins"],
             "plan_approved_by": state["plan_approved_by"],
-            "note": ("Fixture dry run: synthetic data used to test the engine. Nothing in it is real research."
+            "note": ("Example run: synthetic data used to test the engine. Nothing in it is real research."
                      if state["mode"] == "fixture" else None),
         },
         "request": state["request"],
