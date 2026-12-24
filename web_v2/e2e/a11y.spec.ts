@@ -53,3 +53,14 @@ test("axe: sign-in page with accounts on", async ({ page }, info) => {
   await expect(page.getByLabel("Email")).toBeVisible();
   await scan(page, info, "sign-in-on");
 });
+
+test("axe: signed-in My Research and the delete-account dialog", async ({ page, request }, info) => {
+  const email = `a11y-${info.project.name}@example.com`;
+  const { link } = await (await request.get(`http://127.0.0.1:8791/test/implicit-link?email=${email}`)).json();
+  await page.goto(`http://127.0.0.1:8783${link}`);
+  await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
+  await scan(page, info, "my-research-signed-in");
+  await page.getByRole("button", { name: "Delete account…" }).click();
+  await expect(page.getByRole("dialog", { name: "Delete your account?" })).toBeVisible();
+  await scan(page, info, "delete-account-dialog");
+});

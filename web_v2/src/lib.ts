@@ -92,6 +92,7 @@ async function authed<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const me = {
+  deleteAccount: () => authed<{ deleted: boolean }>("/v2/api/me", { method: "DELETE", body: JSON.stringify({ confirm: true }) }),
   list: () => authed<SavedItem[]>("/v2/api/me/research"),
   get: (id: string) => authed<SavedItem>(`/v2/api/me/research/${encodeURIComponent(id)}`),
   saveDraft: (request: ResearchRequest) =>

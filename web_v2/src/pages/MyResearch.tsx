@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { useSession } from "../auth";
+import { clearSession, signOut, useSession } from "../auth";
 import { StatusChip } from "../components/BriefView";
 import { ButtonLink, Dialog, ErrorState, Link, Skeleton, useToast } from "../components/ui";
-import { api, fmtDateTime, me, research, useLoad, useResearch } from "../lib";
+import { api, fmtDateTime, me, navigate, research, useLoad, useResearch } from "../lib";
 import type { ResearchItem } from "../lib";
 import type { SavedItem } from "../types";
 
@@ -127,6 +127,7 @@ export function MyResearchPage() {
             <Table rows={localRows} onDelete={setConfirm} empty={null} />
           </section>
         )}
+        {session && <AccountSection email={session.user.email} />}
       </div>
 
       <Dialog
@@ -197,5 +198,62 @@ function Table({ rows, onDelete, empty }: { rows: Row[]; onDelete: (r: Row) => v
         </tbody>
       </table>
     </div>
+  );
+}
+
+function AccountSection({ email }: { email: string }) {
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [typed, setTyped] = useState("");
+  const toast = useToast();
+
+  async function remove() {
+    setBusy(true);
+    try {
+      await me.deleteAccount();
+      clearSession();
+      setOpen(false);
+      navigate("/");
+      toast("Your account and everything saved in it were deleted.");
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card-flat stack-sm" aria-labelledby="account-title">
+      <h2 id="account-title" className="h3">Your account</h2>
+      <p className="small muted">Signed in as <strong>{email}</strong>. <Link to="/about#privacy">What is stored and why</Link></p>
+      <div className="row">
+        <button className="btn btn-secondary btn-sm" onClick={async () => { await signOut(); navigate("/"); }}>Sign out</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => { setTyped(""); setOpen(true); }}>Delete account…</button>
+      </div>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        labelledBy="delete-account-title"
+        title="Delete your account?"
+        footer={
+          <>
+            <button className="btn btn-ghost" onClick={() => setOpen(false)}>Cancel</button>
+            <button className="btn btn-danger" disabled={busy || typed.trim().toLowerCase() !== "delete"} onClick={remove}>
+              {busy ? "Deleting…" : "Delete account"}
+            </button>
+          </>
+        }
+      >
+        <div className="stack-sm">
+          <p>This deletes your sign-in, every draft and brief saved to your account, and every share link. People
+            with a link will see that it no longer exists. This can't be undone.</p>
+          <p className="small muted">Anything saved only in this browser stays here until you delete it.</p>
+          <label className="stack-sm" htmlFor="confirm-delete">
+            <span className="small">Type <strong>delete</strong> to confirm</span>
+            <input id="confirm-delete" className="input" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} />
+          </label>
+        </div>
+      </Dialog>
+    </section>
   );
 }

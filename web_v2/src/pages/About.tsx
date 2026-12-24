@@ -6,6 +6,7 @@ export function AboutPage() {
   const [config] = useLoad(() => api.config(), []);
   useEffect(() => {
     document.title = "About · ProductLens AI";
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
   const links = config?.links;
 
@@ -52,6 +53,23 @@ export function AboutPage() {
             <li>Source types are only classified for government, academic and forum sites. Others show as “not classified” rather than being guessed.</li>
             <li>No paywalled, private or company-internal data, and no market sizing from paid databases.</li>
             <li>Live research is switched off in this public version because it needs a paid AI service. The example uses synthetic data.</li>
+          </ul>
+        </section>
+
+        <section className="stack" id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title" className="h3">Privacy</h2>
+          <ul className="stack-sm">
+            <li><strong>Without an account,</strong> what you save stays in this browser. The server checks a form when
+              you save it and builds the finalized copy when you finish a review, but it doesn't keep either.</li>
+            <li><strong>With an account,</strong> your email address and sign-in are handled by Supabase, which also stores
+              your saved drafts, finalized briefs and share links. Only this site's server reads that data, and only for
+              you. A share link makes that one brief readable to anyone who has the link, without your email.</li>
+            <li><strong>Sign-in emails</strong> are sent by Supabase. Your email is used for nothing else.</li>
+            <li><strong>No tracking:</strong> no analytics, no advertising and no cookies. The server's logs record which
+              pages were requested, without the form contents or the codes in sign-in links. The hosting service keeps its
+              own standard request logs.</li>
+            <li><strong>Deleting:</strong> delete any item from My Research. To delete your account and everything in it,
+              go to My Research, then "Your account".</li>
           </ul>
         </section>
 

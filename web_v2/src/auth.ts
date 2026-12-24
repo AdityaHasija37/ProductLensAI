@@ -99,19 +99,83 @@ function toSession(d: any): Session {
   return { access_token: d.access_token, refresh_token: d.refresh_token, expires_at, user: { id: d.user.id, email: d.user.email || "" } };
 }
 
-/** Email a one-time sign-in link. The link opens /auth/confirm on this site. */
-export async function sendSignInLink(email: string) {
-  await gotrue("otp", { email, create_user: true });
+// PKCE: the link in the email carries a one-time code that is useless without this browser's secret verifier,
+// so a leaked or forwarded link can't sign anyone else in. The verifier never leaves this browser.
+const PKCE_KEY = "productlens.v2.pkce";
+
+function base64url(bytes: Uint8Array) {
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-/** Exchange the token from the email link for a session. */
-export async function confirmSignIn(tokenHash: string, type: string) {
-  let data;
+async function pkcePair() {
+  const verifier = base64url(crypto.getRandomValues(new Uint8Array(48)));
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  return { verifier, challenge: base64url(digest) };
+}
+
+/** Email a one-time sign-in link. Supabase's default email works: the link returns to /auth/confirm here. */
+export async function sendSignInLink(email: string) {
+  const { verifier, challenge } = await pkcePair();
   try {
-    data = await gotrue("verify", { type: type === "magiclink" ? "magiclink" : "email", token_hash: tokenHash });
-  } catch (e) {
-    if (type !== "email") throw e;
-    data = await gotrue("verify", { type: "magiclink", token_hash: tokenHash }); // older projects use this type
+    localStorage.setItem(PKCE_KEY, verifier);
+  } catch {
+    throw new AuthError("This browser is blocking storage, which sign-in needs. Allow site data and try again.");
+  }
+  const redirect = encodeURIComponent(`${location.origin}/auth/confirm`);
+  await gotrue(`otp?redirect_to=${redirect}`, { email, create_user: true, code_challenge: challenge, code_challenge_method: "s256" });
+}
+
+/** What the email link brought back in the address. */
+export type SignInReturn =
+  | { kind: "code"; code: string }
+  | { kind: "token_hash"; tokenHash: string; type: string }
+  | { kind: "session"; data: Record<string, unknown> }
+  | { kind: "error"; message: string }
+  | { kind: "none" };
+
+export function readSignInReturn(search: string, hash: string): SignInReturn {
+  const q = new URLSearchParams(search);
+  const h = new URLSearchParams(hash.replace(/^#/, ""));
+  const err = q.get("error_description") || h.get("error_description") || q.get("error") || h.get("error");
+  if (err) return { kind: "error", message: err.replace(/\+/g, " ") };
+  if (q.get("code")) return { kind: "code", code: q.get("code")! };
+  if (q.get("token_hash")) return { kind: "token_hash", tokenHash: q.get("token_hash")!, type: q.get("type") || "email" };
+  if (h.get("access_token") && h.get("refresh_token")) {
+    return { kind: "session", data: { access_token: h.get("access_token"), refresh_token: h.get("refresh_token"),
+      expires_in: Number(h.get("expires_in") || 3600), expires_at: h.get("expires_at") ? Number(h.get("expires_at")) : undefined } };
+  }
+  return { kind: "none" };
+}
+
+async function fetchUser(accessToken: string) {
+  if (!config) throw new AuthError("Accounts are not switched on for this site.");
+  const r = await fetch(`${config.url}/auth/v1/user`, { headers: { apikey: config.publishable_key, Authorization: `Bearer ${accessToken}` } });
+  if (!r.ok) throw new AuthError("This sign-in link didn't work.");
+  return r.json();
+}
+
+/** Finish sign-in from whatever the email link brought back. */
+export async function confirmSignIn(ret: SignInReturn) {
+  let data: any;
+  if (ret.kind === "code") {
+    const verifier = localStorage.getItem(PKCE_KEY);
+    if (!verifier) throw new AuthError("Open the link in the same browser you asked for it from.");
+    data = await gotrue("token?grant_type=pkce", { auth_code: ret.code, code_verifier: verifier });
+    localStorage.removeItem(PKCE_KEY);
+  } else if (ret.kind === "token_hash") {
+    // used only if the project's email template is customised to link here with {{ .TokenHash }}
+    try {
+      data = await gotrue("verify", { type: ret.type === "magiclink" ? "magiclink" : "email", token_hash: ret.tokenHash });
+    } catch (e) {
+      if (ret.type !== "email") throw e;
+      data = await gotrue("verify", { type: "magiclink", token_hash: ret.tokenHash });
+    }
+  } else if (ret.kind === "session") {
+    data = { ...ret.data, user: await fetchUser(String(ret.data.access_token)) };
+  } else if (ret.kind === "error") {
+    throw new AuthError(ret.message);
+  } else {
+    throw new AuthError("This sign-in link is incomplete.");
   }
   store(toSession(data));
 }
@@ -140,6 +204,11 @@ export async function accessToken(force = false): Promise<string | null> {
     return (await refreshing)?.access_token ?? null;
   }
   return session.access_token;
+}
+
+/** Forget the session in this browser without calling Supabase (used after the account is deleted). */
+export function clearSession() {
+  store(null);
 }
 
 export async function signOut() {

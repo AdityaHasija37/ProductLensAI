@@ -216,6 +216,21 @@ def create_app(*, dist=DIST, academic=True, academic_root=None, accounts=None):
     async def me(request: Request):
         return await _user(request)
 
+    @app.delete("/v2/api/me")
+    async def delete_account(request: Request):
+        """Delete every saved item, every share link, and the sign-in account. Needs {"confirm": true}."""
+        u = await _user(request)
+        if (await _json(request)).get("confirm") is not True:
+            raise HTTPException(422, 'send {"confirm": true} to delete the account')
+        _write(u["id"])
+        await _repo(accounts["repo"].delete_all, u["id"])
+        await _repo(accounts["auth"].delete_user, u["id"])
+        token = request.headers.get("authorization", "")[7:].strip()
+        forget = getattr(accounts["auth"], "forget", None)
+        if forget:
+            forget(token)
+        return {"deleted": True}
+
     @app.get("/v2/api/me/research")
     async def my_research(request: Request):
         u = await _user(request)

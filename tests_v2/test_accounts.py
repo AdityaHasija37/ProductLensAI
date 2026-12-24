@@ -31,12 +31,17 @@ URL = "https://abcdefghijklmnop.supabase.co"
 
 
 class FakeAuth:
-    tokens = {"tok-alice": ALICE, "tok-bob": BOB}
+    tokens = {"tok-alice": ALICE, "tok-bob": BOB, "tok-carol": {"id": "44444444-4444-4444-8444-444444444444",
+                                                                "email": "carol@example.com"}}
+    deleted = []
 
     def user(self, token):
-        if token not in self.tokens:
+        if token not in self.tokens or self.tokens[token]["id"] in self.deleted:
             raise AccountError(401, "sign in again")
         return dict(self.tokens[token])
+
+    def delete_user(self, uid):
+        self.deleted.append(uid)
 
 
 def finalized_example(reviewer="Tester"):
@@ -210,6 +215,25 @@ class TestAccountsApi(unittest.TestCase):
         self.assertEqual(self.call("/v2/api/shared/" + "a" * 32)[0], 404)
         self.assertEqual(self.call("/v2/api/shared/short")[0], 404)
 
+    # ---- deleting an account
+
+    def test_delete_account_removes_everything_and_needs_confirmation(self):
+        carol = "tok-carol"
+        rid = self.save_brief(carol)[1]["id"]
+        token = self.call(f"/v2/api/me/research/{rid}/shares", "POST", token=carol)[1]["token"]
+        self.call("/v2/api/me/research", "POST", {"kind": "draft", "request": DRAFT}, carol)
+        alice_item = self.save_brief("tok-alice")[1]
+        self.assertEqual(self.call("/v2/api/me", "DELETE", {}, carol)[0], 422)          # no confirmation
+        self.assertEqual(self.call("/v2/api/me", "DELETE", {"confirm": "yes"}, carol)[0], 422)
+        self.assertEqual(self.call("/v2/api/me", "DELETE", {"confirm": True}, carol)[0], 200)
+        self.assertIn(FakeAuth.tokens[carol]["id"], FakeAuth.deleted)
+        self.assertEqual(self.call(f"/v2/api/shared/{token}")[0], 404)
+        self.assertFalse([r for r in self.repo.research.values() if r["user_id"] == FakeAuth.tokens[carol]["id"]])
+        self.assertEqual(self.call("/v2/api/me", token=carol)[0], 401)
+        # other accounts are untouched
+        self.assertEqual(self.call(f"/v2/api/me/research/{alice_item['id']}", token="tok-alice")[0], 200)
+        self.assertEqual(self.call("/v2/api/me", "DELETE", {"confirm": True})[0], 401)  # not signed in
+
     # ---- quotas
 
     def test_item_quota(self):
@@ -285,6 +309,40 @@ class TestSupabaseAdapters(unittest.TestCase):
         clock[0] = 61
         auth.user("jwt-1")
         self.assertEqual(len(http.calls), 2)  # cache expired
+
+    def test_config_refuses_swapped_keys(self):
+        base = {"SUPABASE_URL": URL}
+        for pub, sec in (("sb_secret_a", "sb_secret_b"), ("sb_publishable_a", "sb_publishable_b"), ("same", "same")):
+            with self.assertRaises(ValueError):
+                SupabaseConfig.from_env(dict(base, SUPABASE_PUBLISHABLE_KEY=pub, SUPABASE_SECRET_KEY=sec))
+
+    def test_delete_user_uses_the_admin_api_with_the_secret_key(self):
+        http = FakeHttp([(200, {})])
+        SupabaseAuth(self.cfg, http=http).delete_user(ALICE["id"])
+        method, url, headers, _ = http.calls[0]
+        self.assertEqual((method, url), ("DELETE", f"{URL}/auth/v1/admin/users/{ALICE['id']}"))
+        self.assertEqual(headers, {"apikey": "sb_secret_sec"})
+        with self.assertRaises(AccountError):
+            SupabaseAuth(self.cfg, http=FakeHttp([])).delete_user("not-a-uuid")
+        with self.assertRaises(AccountError) as e:
+            SupabaseAuth(self.cfg, http=FakeHttp([(500, None)])).delete_user(ALICE["id"])
+        self.assertEqual(e.exception.status, 502)
+
+    def test_repo_delete_all_is_scoped_to_the_user(self):
+        http = FakeHttp([(200, None), (200, None)])
+        SupabaseRepo(self.cfg, http=http).delete_all(ALICE["id"])
+        self.assertEqual([c[0] for c in http.calls], ["DELETE", "DELETE"])
+        for c in http.calls:
+            self.assertIn(f"user_id=eq.{ALICE['id']}", c[1])
+
+    def test_access_log_drops_query_strings(self):
+        import logging
+        from app_v2.__main__ import DropQueryStrings
+        r = logging.LogRecord("uvicorn.access", 20, "", 0, '%s - "%s %s HTTP/%s" %d',
+                              ("1.2.3.4:5", "GET", "/auth/confirm?code=one-time-secret", "1.1", 200), None)
+        DropQueryStrings().filter(r)
+        self.assertNotIn("one-time-secret", r.getMessage())
+        self.assertIn("/auth/confirm", r.getMessage())
 
     def test_auth_refuses_bad_tokens(self):
         for resp in ((401, {"msg": "bad jwt"}), (200, {"id": "not-a-uuid"}), (200, None)):

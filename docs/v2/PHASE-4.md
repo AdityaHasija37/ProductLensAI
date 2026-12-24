@@ -19,10 +19,14 @@ Cost: **$0.** No paid service is used. The free tier's limits are listed under "
 
 ## How it works
 
-1. **Sign-in.** The visitor enters their email. The browser calls Supabase Auth (`POST /auth/v1/otp`) with the
-   *publishable* key. The email link opens `/auth/confirm?token_hash=…`, and the browser exchanges the token
-   (`POST /auth/v1/verify`) for a session. The token is removed from the address bar straight away. The session
-   is kept in `localStorage` and refreshed a minute before it expires.
+1. **Sign-in.** The visitor enters their email. The browser makes a one-time PKCE pair and keeps the secret half
+   in `localStorage`. It calls Supabase Auth (`POST /auth/v1/otp`) with the *publishable* key and the other half.
+   Supabase's **default** email link goes through Supabase and back to `/auth/confirm?code=…`. The browser
+   exchanges the code and its stored secret (`POST /auth/v1/token?grant_type=pkce`) for a session. A link opened
+   in a different browser can't sign anyone in, because that browser doesn't hold the secret. The code is removed
+   from the address bar straight away. The session is kept in `localStorage` and refreshed a minute before it
+   expires. (Updated 2026-12-24: the first version needed an edited email template, and new free Supabase
+   projects can no longer edit templates while using the built-in email.)
 2. **Every account request** to our server carries `Authorization: Bearer <access token>`. The server asks
    Supabase who the token belongs to (`GET /auth/v1/user`) and caches the answer for 60 seconds, keyed by a hash of
    the token.
@@ -82,24 +86,21 @@ return 404.
 
 ## Setting it up (to be done by Aditya; Claude doesn't create accounts or handle keys)
 
-1. **Create a free Supabase project** at supabase.com (no card needed). Pick a region near your users and keep the
-   database password somewhere safe.
-2. **Create the tables:** Dashboard > SQL Editor > New query. Paste
-   `supabase/migrations/0001_productlens_v2.sql` and run it.
-3. **Sign-in settings:** Authentication > Sign In / Providers. Keep **Email** on and leave "Confirm email" on (the default).
-4. **Addresses:** Authentication > URL Configuration.
-   - **Site URL:** `http://127.0.0.1:8780` for local testing. Change it to the Render address at deploy time
-     (Phase 6).
-   - **Redirect URLs:** add `http://127.0.0.1:8780/**`.
-5. **Email template:** Authentication > Emails > **Magic Link**. Change the link to:
-   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`
-   Do the same in the **Confirm signup** template, because first-time visitors get that email instead.
-6. **Keys:** Project Settings > API Keys. Copy `.env.example` to `.env` in the repo folder (it's git-ignored) and
-   fill in:
-   - `SUPABASE_URL`, for example `https://abcdefghijklmnop.supabase.co`;
-   - `SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`);
-   - `SUPABASE_SECRET_KEY` (`sb_secret_…`), which is **server-side only**.
-7. Start the app with `.venv/bin/python -m app_v2 --port 8780`. It prints `accounts: on (Supabase)`.
+Follow [SUPABASE-SETUP.md](SUPABASE-SETUP.md). It covers the project, the SQL, the sign-in settings, the
+addresses, the keys in `.env`, and the setup checker (`.venv/bin/python -m app_v2.check_supabase`). The checker
+only reads and never prints a key. No email template needs editing.
+
+## Deleting an account (added 2026-12-24)
+
+My Research shows a "Your account" section when signed in, with Sign out and **Delete account…**. The dialog
+needs the word `delete` typed. The server (`DELETE /v2/api/me` with `{"confirm": true}`) removes the visitor's
+share links, then their saved research, then the sign-in record itself (Supabase's admin API, with the secret
+key). Open share links stop working at once. The About page has a Privacy section saying what is stored and how
+to delete it.
+
+Other changes the same day:
+- The server refuses to start if the two keys look swapped (a secret key in the publishable slot, or the reverse).
+- The access log drops query strings, so sign-in codes never reach the log.
 
 ## Limits on the free tier
 

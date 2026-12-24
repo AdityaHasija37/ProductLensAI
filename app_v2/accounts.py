@@ -58,6 +58,11 @@ class SupabaseConfig:
             return None
         if not re.match(r"^https://[a-z0-9-]+\.supabase\.(co|in)$", url.rstrip("/")):
             raise ValueError("SUPABASE_URL must look like https://<project-ref>.supabase.co")
+        if pub.startswith("sb_secret_") or pub == sec:
+            # the publishable key is sent to every browser: refuse to start rather than leak the secret key
+            raise ValueError("SUPABASE_PUBLISHABLE_KEY holds a secret key; use the publishable (sb_publishable_...) key")
+        if sec.startswith("sb_publishable_"):
+            raise ValueError("SUPABASE_SECRET_KEY holds the publishable key; use the secret (sb_secret_...) key")
         return cls(url, pub, sec)
 
     def public(self):
@@ -113,6 +118,23 @@ class SupabaseAuth:
                 self.cache.clear()
             self.cache[key] = (self.clock() + TOKEN_CACHE_SECONDS, user)
         return user
+
+    def forget(self, token):
+        with self.lock:
+            self.cache.pop(sha256((token or "").encode()).hexdigest(), None)
+
+    def delete_user(self, uid):
+        """Delete the sign-in account itself (Auth admin API, secret key). Saved research is deleted first by the
+        caller; the tables also reference auth.users with ON DELETE CASCADE."""
+        if not UUID_RE.match(uid or ""):
+            raise AccountError(400, "bad user id")
+        key = self.config.secret_key
+        headers = {"apikey": key}
+        if not key.startswith("sb_secret_"):
+            headers["Authorization"] = f"Bearer {key}"
+        status, _ = self.http("DELETE", f"{self.config.url}/auth/v1/admin/users/{uid}", headers)
+        if status not in (200, 204, 404):
+            raise AccountError(502, "the sign-in service could not delete the account; try again")
 
 
 # ---------------------------------------------------------------- storage
@@ -173,6 +195,10 @@ class SupabaseRepo:
         rows = self._call("PATCH", f"shares?token=eq.{token}&user_id=eq.{uid}&revoked_at=is.null",
                           {"revoked_at": now_iso()}, prefer="return=representation")
         return bool(rows)
+
+    def delete_all(self, uid):
+        self._call("DELETE", f"shares?user_id=eq.{uid}")
+        self._call("DELETE", f"research?user_id=eq.{uid}")
 
     def get_shared(self, token):
         rows = self._call("GET", f"shares?select=created_at,research(kind,status,brief)&token=eq.{token}"
@@ -239,6 +265,13 @@ class MemoryRepo:
             return False
         s["revoked_at"] = now_iso()
         return True
+
+    def delete_all(self, uid):
+        with self.lock:
+            for t in [t for t, s in self.shares.items() if s["user_id"] == uid]:
+                del self.shares[t]
+            for r in [r for r, row in self.research.items() if row["user_id"] == uid]:
+                del self.research[r]
 
     def get_shared(self, token):
         s = self.shares.get(token)

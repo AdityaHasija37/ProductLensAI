@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import { confirmSignIn, sendSignInLink, useSession } from "../auth";
+import { confirmSignIn, readSignInReturn, sendSignInLink, useSession } from "../auth";
 import { ButtonLink, ErrorState, Field, Link, Skeleton } from "../components/ui";
 import { api, navigate, useLoad } from "../lib";
 
@@ -65,7 +65,7 @@ export function SignInPage() {
       ) : sentTo ? (
         <div className="card stack" role="status">
           <h2 className="h3">Check your email</h2>
-          <p>We sent a sign-in link to <strong>{sentTo}</strong>. Open it on this device to finish signing in.</p>
+          <p>We sent a sign-in link to <strong>{sentTo}</strong>. Open it in this browser, on this device, to finish signing in.</p>
           <p className="small muted">
             It can take a minute to arrive, so check spam too. This free setup can only send a few sign-in emails each
             hour, so if nothing arrives, please wait a while before asking for another.
@@ -98,18 +98,15 @@ export function AuthConfirmPage() {
     document.title = "Signing in · ProductLens AI";
     if (started.current) return;
     started.current = true;
-    const params = new URLSearchParams(location.search);
-    const hash = new URLSearchParams(location.hash.slice(1));
-    const tokenHash = params.get("token_hash");
-    const type = params.get("type") || "email";
-    history.replaceState(null, "", "/auth/confirm"); // keep the one-time token out of history
-    if (!tokenHash) {
-      setError(hash.get("error_description") || "This sign-in link is incomplete.");
+    const ret = readSignInReturn(location.search, location.hash);
+    history.replaceState(null, "", "/auth/confirm"); // keep one-time codes and tokens out of history
+    if (ret.kind === "error" || ret.kind === "none") {
+      setError(ret.kind === "error" ? ret.message : "This sign-in link is incomplete.");
       return;
     }
     api
       .config()
-      .then(() => confirmSignIn(tokenHash, type))
+      .then(() => confirmSignIn(ret))
       .then(() => navigate("/research", { replace: true }))
       .catch((e: Error) => setError(e.message || "This sign-in link didn't work."));
   }, []);

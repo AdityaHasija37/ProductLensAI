@@ -142,3 +142,18 @@ cd web_v2 && npm run build
 ```bash
 cd web_v2 && npm run e2e
 ```
+
+## Update 2026-12-24 (run by Claude)
+
+New tests for the sign-in change and account deletion:
+- **End to end:** 52 tests on desktop and mobile, all passing twice in a row. Added:
+  - a link opened in a different browser doesn't sign in;
+  - an older-style link with tokens in the address fragment still works;
+  - delete the account, after which its share link shows "This link isn't available";
+  - axe on signed-in My Research and the delete-account dialog.
+- **Python:** 119 tests pass. Added:
+  - account deletion needs confirmation and removes everything;
+  - swapped keys are refused;
+  - the access log drops query strings;
+  - the setup checker (`tests_v2/test_supabase_setup.py`): it never prints a key, and it reports missing SQL,
+    open tables, email switched off and a paused project.
