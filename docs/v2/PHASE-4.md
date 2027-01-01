@@ -111,8 +111,17 @@ Other changes the same day:
   - the return from the email link logged without its code (`GET /auth/confirm?…`);
   - signed-in requests to `/v2/api/me/research` answered 200, so the server accepted the Supabase token and read
     the table with the secret key.
-- Not yet tried on the real project: saving, share links and deleting an account. The automated tests cover
-  these against a stand-in server.
+- Later the same day, **Claude** ran the server's database code against the real project
+  (`SupabaseRepo`, with the secret key from `.env`, printing no keys, emails or ids). On one test draft under
+  Aditya's account it checked, all passing:
+  - insert, list, read, update and delete;
+  - another user id can't read it;
+  - create a share link, open it (no owner id in the answer), revoke it, and the link stops opening;
+  - the account was left exactly as before.
+
+  The delete-everything query and the admin delete-user call were run for a made-up user id: both were accepted,
+  and no real account was deleted. Deleting a real account end to end has only been tested against the stand-in
+  server.
 
 ## Limits on the free tier
 

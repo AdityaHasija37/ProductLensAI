@@ -1,0 +1,25 @@
+# Keeps the free hosting awake (ASSESSMENT.md decision D6). Free for a public repository.
+# GitHub runs scheduled workflows only from the default branch, so this does nothing until portfolio-v2 is merged
+# into main (Phase 6). GitHub may delay scheduled runs, and it turns them off after 60 days without repository
+# activity; re-enable them from the Actions tab.
+name: keep-alive
+on:
+  schedule:
+    - cron: "*/14 * * * *"   # Render's free web service sleeps after 15 idle minutes
+    - cron: "17 9 * * 1"     # weekly: Supabase pauses a free project after 7 days of low activity
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wake the web service
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://productlens-ai-demo.onrender.com/v2/api/health
+      - name: Touch the database (weekly run only)
+        if: github.event.schedule == '17 9 * * 1' || github.event_name == 'workflow_dispatch'
+        # A share-link lookup runs one small database query. This made-up token never exists, so the answer is 404.
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 \
+            https://productlens-ai-demo.onrender.com/v2/api/shared/keepalive-probe-not-a-real-link)
+          echo "status $code"; test "$code" = 404
