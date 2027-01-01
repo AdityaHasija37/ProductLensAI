@@ -102,6 +102,18 @@ Other changes the same day:
 - The server refuses to start if the two keys look swapped (a secret key in the publishable slot, or the reverse).
 - The access log drops query strings, so sign-in codes never reach the log.
 
+## First check against a real Supabase project (2027-01-01)
+
+- **Aditya** created the free project, ran the SQL, set the addresses, filled in `.env`, and signed in with his
+  own email in his own browser. He reported that sign-in worked.
+- **Claude** ran `python -m app_v2.check_supabase`: every check passed, including that browsers can't read either
+  table with the public key. Claude also read the local server log, which showed:
+  - the return from the email link logged without its code (`GET /auth/confirm?…`);
+  - signed-in requests to `/v2/api/me/research` answered 200, so the server accepted the Supabase token and read
+    the table with the secret key.
+- Not yet tried on the real project: saving, share links and deleting an account. The automated tests cover
+  these against a stand-in server.
+
 ## Limits on the free tier
 
 - **Email:** Supabase's built-in sender is for testing. At the time of writing it allows only **2 emails per hour
