@@ -1,6 +1,7 @@
-# Render Blueprint for the public, mock-only ProductLens demo.
-# Prepared on 2026-12-20; NOT deployed. Deploying needs Aditya's approval and his own Render account (see DEPLOY.md).
-# --public forces mock mode: live execution cannot be enabled on this service.
+# Render Blueprint for ProductLens AI 2.0 (portfolio version), prepared 2027-01-01 on branch portfolio-v2.
+# NOT deployed. The live service still runs the academic demo from `main` (see DEPLOY.md).
+# Switching is Phase 6, after the grade is released: docs/v2/PHASE-6-DEPLOY.md has the steps.
+# Same service name, so the same URL. The academic demo keeps running inside it at /academic/.
 services:
   - type: web
     name: productlens-ai-demo
@@ -8,9 +9,19 @@ services:
     plan: free
     branch: main
     autoDeployTrigger: 'off'     # deploy only when started by hand, never on every push
-    buildCommand: 'true'         # nothing to build or install: standard library only
-    startCommand: python3 -m productlens_web --public
-    healthCheckPath: /api/config
+    buildCommand: pip install -r requirements-v2.txt && cd web_v2 && npm ci --ignore-scripts && npm run build
+    startCommand: python -m app_v2 --host 0.0.0.0 --port $PORT
+    healthCheckPath: /v2/api/health
     envVars:
       - key: PYTHON_VERSION
-        value: 3.13.5            # tests ran locally on 3.13.3 and 3.9.6; 3.13.5 itself is untested
+        value: 3.12.14           # the version every 2.0 test ran on locally
+      - key: NODE_VERSION
+        value: 23.2.0            # the version the web app was built and tested with locally
+      # Sign-in and saved research. Leave all three unset to run without accounts.
+      # Render fills sync:false values only when it creates a service; on the existing service, add them by hand.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false

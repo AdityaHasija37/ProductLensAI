@@ -1,5 +1,7 @@
 # Public, mock-only demo on Render
 
+> **2.0 switch (prepared 2027-01-01, not done):** see [docs/v2/PHASE-6-DEPLOY.md](docs/v2/PHASE-6-DEPLOY.md). This file records the academic deployment as it happened; on branch portfolio-v2, `render.yaml` already describes 2.0.
+
 **Status (2026-12-20, final):**
 - **Live:** https://productlens-ai-demo.onrender.com/, deployed by Aditya from his own Render account and redeployed by him at **647b9b2**. The live page files match that commit byte for byte.
 - **Checked:** Claude Code checked the site before and after the redeploy ([results](evidence/web-interface-2026-12-20.md#deployed-site-checks-2026-12-20)).
